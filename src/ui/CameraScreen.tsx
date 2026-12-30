@@ -6,7 +6,7 @@ import { useKeepAwake } from 'expo-keep-awake';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { CameraView, engine, Look, PhoneFacts, Setup, StageEvent } from '../../modules/pro-engine';
 import { tr } from '../i18n';
-import { autoMbps, filmShutter, filters, isPhoto, mainLens, Mode, modes, modesOf, pairOf, slowFor, videoFor, zoomName, zoomRange, zoomSteps } from '../logic';
+import { autoMbps, filmShutter, filters, isPhoto, mainLens, Mode, modes, modesOf, pairOf, phoneFor, slowFor, videoFor, zoomName, zoomRange, zoomSteps } from '../logic';
 import { pushStats, pushTilt } from '../meters';
 import type { Settings } from '../settings';
 import { Button, color, Round, T, touch, Turned, Upright } from './kit';
@@ -17,7 +17,7 @@ const wait = (ms: number) => new Promise<void>(r => setTimeout(r, ms));
 const wordsOf = (e: unknown) => e instanceof Error ? e.message.replace(/^.*?: (?=[А-ЯЁ])/s, '') : String(e);
 export interface Shared { s: Settings; patch: (p: Partial<Settings>) => void; latest: { current: Settings }; phone: PhoneFacts }
 
-export function CameraScreen({ s, patch, latest, phone, shown, onShots, onSettings, last, onTaken }: Shared & { shown: boolean; onShots: () => void; onSettings: () => void; last: string; onTaken: (uris: string[]) => void }) {
+export function CameraScreen({ s, patch, latest, phone: whole, shown, onShots, onSettings, last, onTaken }: Shared & { shown: boolean; onShots: () => void; onSettings: () => void; last: string; onTaken: (uris: string[]) => void }) {
     useKeepAwake();
     const insets = useSafeAreaInsets(), size = useWindowDimensions(), wide = size.width > size.height && size.height > 500;
     const [front, setFront] = useState(true), [again, setAgain] = useState(0), [granted, setGranted] = useState(() => ({ camera: engine.granted('CAMERA'), sound: engine.granted('RECORD_AUDIO') }));
@@ -29,7 +29,8 @@ export function CameraScreen({ s, patch, latest, phone, shown, onShots, onSettin
     const say = useCallback((words: string) => { setNotice(words); setTimeout(() => setNotice(n => n === words ? '' : n), 3500); }, []);
 
     // ---- what the phone is asked for
-    const available = useMemo(() => modesOf(phone), [phone]);
+    const phone = useMemo(() => phoneFor(whole, s.pro || s.mode === 'duo'), [whole, s.pro, s.mode]);
+    const available = useMemo(() => modesOf(whole), [whole]);
     const mode: Mode = available.includes(s.mode) ? s.mode : 'photo';
     const pair = mode === 'duo' ? pairOf(phone) : null;
     const main = mode === 'slow' ? phone.lenses.find(l => l.front === s.front && l.slow.length) ?? phone.lenses.find(l => l.slow.length)! : mainLens(phone, mode === 'duo' ? false : s.front);
@@ -60,7 +61,7 @@ export function CameraScreen({ s, patch, latest, phone, shown, onShots, onSettin
     useEffect(() => { const a = AppState.addEventListener('change', v => { setFront(v === 'active'); if (v === 'active') { setGranted({ camera: engine.granted('CAMERA'), sound: engine.granted('RECORD_AUDIO') }); setFree(engine.freeBytes()); } else { cancel.current = true; setReady(false); } }); return () => a.remove(); }, []);
     useEffect(() => { if (!granted.camera) return; if (film && !s.mute && !granted.sound) engine.ask(['RECORD_AUDIO']).then(() => setGranted(g => ({ ...g, sound: engine.granted('RECORD_AUDIO') }))).catch(() => undefined); }, [film, s.mute, granted.camera, granted.sound]);
     useEffect(() => { if (!filming) return; const t = setInterval(() => setFree(engine.freeBytes()), 5000); return () => clearInterval(t); }, [filming]);
-    useEffect(() => { setZoom(1); setLensKey(''); setSpot(null); }, [s.front, mode]);
+    useEffect(() => { setZoom(1); setLensKey(''); setSpot(null); }, [s.front, mode, phone]);
     const active = shown && front && granted.camera && again >= 0;
     const allow = async () => { await engine.ask(['CAMERA', 'RECORD_AUDIO']).catch(() => undefined); const now = { camera: engine.granted('CAMERA'), sound: engine.granted('RECORD_AUDIO') }; setGranted(now); if (!now.camera) void Linking.openSettings(); };
     const onStage = (e: { nativeEvent: StageEvent }) => {

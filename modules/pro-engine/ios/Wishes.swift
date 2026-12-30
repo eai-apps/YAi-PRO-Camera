@@ -1,0 +1,39 @@
+import Foundation
+
+struct Trouble: LocalizedError { let words: String; init(_ words: String) { self.words = words }; var errorDescription: String? { words } }
+
+/// What the person wants. The names, units and rules are those of Setup.kt; the shared contract is modules/pro-engine/index.ts.
+struct Setup {
+  private(set) var lens = "", second = "", mode = "photo", width = 1920, height = 1080, fps = 30, hevc = false, mbps = 0.0, shape = 4.0 / 3, every = 1.0
+  private(set) var steady = false, raw = false, sound = false, soft = false, mirror = false
+  init(_ m: [String: Any] = [:]) {
+    func n(_ k: String, _ d: Double) -> Double { (m[k] as? NSNumber)?.doubleValue ?? d }
+    func b(_ k: String) -> Bool { m[k] as? Bool ?? false }
+    lens = m["lens"] as? String ?? ""; second = m["second"] as? String ?? ""; mode = m["mode"] as? String ?? "photo"
+    width = Int(n("width", 1920)); height = Int(n("height", 1080)); fps = max(1, Int(n("fps", 30))); hevc = m["codec"] as? String == "hevc"; mbps = n("mbps", 0); shape = n("shape", 4.0 / 3); every = max(0.05, n("every", 1))
+    steady = b("steady"); raw = b("raw"); sound = b("sound"); soft = b("soft"); mirror = b("mirror")
+  }
+  var film: Bool { mode != "photo" }
+  var key: String { [lens, second, mode, "\(width)x\(height)", "\(fps)", "\(steady)"].joined(separator: "|") }
+}
+struct Hand {
+  var iso: Double?, ns: Double?, focus: Double?, kelvin: Double?, tint = 0.0, ev = 0.0, lockLight = false, lockColour = false, torch = false
+  init(_ m: [String: Any] = [:]) {
+    func n(_ k: String) -> Double? { (m[k] as? NSNumber)?.doubleValue }
+    iso = n("iso"); ns = n("ns"); focus = n("focus"); kelvin = n("kelvin"); tint = n("tint") ?? 0; ev = n("ev") ?? 0
+    lockLight = m["lockLight"] as? Bool ?? false; lockColour = m["lockColour"] as? Bool ?? false; torch = m["torch"] as? Bool ?? false
+  }
+}
+struct Look {
+  static let plain: [Float] = [1, 1, 1, 0, 0, 0, 1, 1, 1, 0, 0]
+  var grade = Look.plain, zebra: Float = 0, peak: Float = 0, heat = false, levels = false, melt: Float = 0, layout = "pip", x: Float = 1, y: Float = 0, swapped = false
+  var graded: Bool { grade != Look.plain }
+  init(_ m: [String: Any] = [:]) {
+    func n(_ k: String, _ d: Float) -> Float { (m[k] as? NSNumber)?.floatValue ?? d }
+    if let g = m["grade"] as? [Any], g.count == 11 { grade = g.map { ($0 as? NSNumber)?.floatValue ?? 0 } }
+    zebra = n("zebra", 0); peak = n("peak", 0); heat = m["heat"] as? Bool ?? false; levels = m["levels"] as? Bool ?? false; melt = min(1, max(0, n("melt", 0)))
+    layout = m["layout"] as? String ?? "pip"; x = min(1, max(0, n("x", 1))); y = min(1, max(0, n("y", 0))); swapped = m["swapped"] as? Bool ?? false
+  }
+}
+struct Hears { var on = false, clean = false, gain: Float = 1, device = ""
+  init(_ m: [String: Any] = [:]) { on = m["on"] as? Bool ?? false; clean = m["clean"] as? Bool ?? false; gain = (m["gain"] as? NSNumber)?.floatValue ?? 1; device = m["device"] as? String ?? "" } }

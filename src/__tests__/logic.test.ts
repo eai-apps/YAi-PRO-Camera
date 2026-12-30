@@ -1,5 +1,5 @@
 import type { LensFacts, PhoneFacts } from '../../modules/pro-engine';
-import { evList, isoList, minutesLeft, modesOf, pairOf, shutterList, shutterName, videoFor, zoomSteps } from '../logic';
+import { evList, isoList, mainLens, minutesLeft, modesOf, pairOf, phoneFor, shutterList, shutterName, videoFor, zoomSteps } from '../logic';
 import { defaults, parse } from '../settings';
 jest.mock('../../modules/pro-engine', () => ({ engine: {} }));
 jest.mock('react', () => ({}));
@@ -30,4 +30,9 @@ test('broken settings become defaults', () => {
     expect(parse('')).toEqual(defaults); expect(parse('[1]')).toEqual(defaults);
     const s = parse(JSON.stringify({ mode: 'nothing', height: -5, fps: 60, hand: { iso: 200, ns: 'x' }, presets: [{}], codec: 'hevc' }));
     expect(s.mode).toBe('photo'); expect(s.height).toBe(1080); expect(s.fps).toBe(60); expect(s.hand).toEqual({ iso: 200 }); expect(s.presets).toEqual(defaults.presets); expect(s.codec).toBe('hevc');
+});
+test('iPhone: a group of lenses for everyday, single ones by hand', () => {
+    const apple: PhoneFacts = { phone: 'iPhone', system: 'iOS', pairsKnown: true, pairs: [['w', 'f']], lenses: [lens({ key: 'all', virtual: true, manual: false, minZoom: .5 }), lens({ key: 'w', inner: true }), lens({ key: 'u', inner: true, ratio: .5 }), lens({ key: 't', inner: true, ratio: 5 }), lens({ key: 'f', front: true })] };
+    expect(zoomSteps(apple, false).map(s => [s.zoom, s.lens])).toEqual([[.5, 'all'], [1, 'all'], [2, 'all'], [5, 'all']]);
+    const pro = phoneFor(apple, true); expect(mainLens(pro, false).key).toBe('w'); expect(zoomSteps(pro, false).map(s => [s.zoom, s.lens])).toEqual([[.5, 'u'], [1, 'w'], [2, 'w'], [5, 't']]); expect(pairOf(apple)).toEqual(['w', 'f']);
 });

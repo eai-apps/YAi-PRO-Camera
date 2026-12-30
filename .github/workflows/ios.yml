@@ -1,0 +1,52 @@
+name: iPhone and iPad
+# Builds for the simulator and for real devices, tests the engine without a camera and looks at the first screen.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, 'test/**']
+    paths: ['modules/pro-engine/ios/**', 'modules/pro-engine/index.ts', 'src/**', 'App.tsx', 'app.json', 'package.json', 'plugins/**', 'tools/ios/**', '.github/workflows/ios.yml']
+permissions: { contents: read }
+concurrency: { group: 'ios-${{ github.ref }}', cancel-in-progress: true }
+env: { EXPO_NO_TELEMETRY: '1' }
+jobs:
+  engine:
+    runs-on: xcode-27
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: xcodebuild -version && xcrun simctl list runtimes
+      - name: Engine in a simulator
+        run: |
+          cd modules/pro-engine/ios && set -o pipefail
+          xcrun --sdk iphonesimulator swiftc -O -suppress-warnings -target arm64-apple-ios17.0-simulator -o /tmp/engine Wishes.swift Lens.swift Painter.swift Tape.swift Gallery.swift Stage.swift ../../../tools/ios/main.swift 2>&1 | tee /tmp/swift.log | grep -E 'error' -A6 | head -90 || true
+          test -x /tmp/engine
+          id=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print([x['udid'] for k in sorted(d) if 'iOS' in k for x in d[k] if x['name'].startswith('iPhone')][-1])")
+          xcrun simctl boot "$id" || true; xcrun simctl bootstatus "$id" -b >/dev/null; xcrun simctl spawn "$id" /tmp/engine | tee /tmp/engine.txt; grep -q 'engine works' /tmp/engine.txt
+  app:
+    runs-on: xcode-27
+    timeout-minutes: 120
+    permissions: { contents: write }
+    strategy: { fail-fast: false, matrix: { target: [simulator, device] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22', cache: npm }
+      - run: npm ci --no-audit --no-fund && npx expo prebuild --clean --platform ios --no-install && cd ios && pod install
+      - name: Build
+        run: |
+          cd ios && scheme=$(basename *.xcworkspace .xcworkspace); [ ${{ matrix.target }} = simulator ] && where='generic/platform=iOS Simulator' || where='generic/platform=iOS'
+          xcodebuild -workspace "$scheme.xcworkspace" -scheme "$scheme" -configuration Release -destination "$where" -derivedDataPath build CODE_SIGNING_ALLOWED=NO $([ ${{ matrix.target }} = simulator ] && echo ARCHS=arm64 ONLY_ACTIVE_ARCH=YES) > /tmp/xcode.log 2>&1 || { grep -E "[0-9]: (fatal )?error:|^(ld|error|clang|Undefined)" /tmp/xcode.log | sort -u | head -60; exit 1; }
+          app=$(ls -d build/Build/Products/Release-iphone*/*.app | head -1); echo "APP=$PWD/$app" >> "$GITHUB_ENV"; du -sh "$app"; ditto -c -k --keepParent "$app" /tmp/app.zip
+      - uses: actions/upload-artifact@v4
+        with: { name: 'ios-${{ matrix.target }}', path: /tmp/app.zip }
+      - name: First screens
+        if: matrix.target == 'simulator'
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          mkdir -p smoke-output
+          for kind in iPhone iPad; do
+            id=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print([x['udid'] for k in sorted(d) if 'iOS' in k for x in d[k] if x['name'].startswith('$kind')][-1])")
+            xcrun simctl boot "$id" || true; xcrun simctl bootstatus "$id" -b >/dev/null; xcrun simctl install "$id" "$APP"; for r in camera microphone photos; do xcrun simctl privacy "$id" grant $r com.yai.procamera; done
+            xcrun simctl launch "$id" com.yai.procamera; sleep 25; xcrun simctl io "$id" screenshot "smoke-output/$kind.png"; xcrun simctl spawn "$id" launchctl list | grep com.yai.procamera || { echo "the app died on $kind"; exit 1; }; xcrun simctl shutdown "$id"
+          done
+          sed -i '' 's/sudo apt-get.*//' scripts/keep-shots.sh; bash scripts/keep-shots.sh ios

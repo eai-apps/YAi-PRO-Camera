@@ -11,6 +11,8 @@
       "supportsTablet": true,
       "bundleIdentifier": "com.yai.procamera",
       "infoPlist": {
+        "UISupportedInterfaceOrientations": ["UIInterfaceOrientationPortrait"],
+        "UISupportedInterfaceOrientations~ipad": ["UIInterfaceOrientationPortrait", "UIInterfaceOrientationPortraitUpsideDown", "UIInterfaceOrientationLandscapeLeft", "UIInterfaceOrientationLandscapeRight"],
         "NSCameraUsageDescription": "Камера нужна, чтобы снимать фото и видео.",
         "NSMicrophoneUsageDescription": "Микрофон нужен, чтобы в видео был звук.",
         "NSPhotoLibraryAddUsageDescription": "Чтобы сохранять снимки и видео в «Фото».",

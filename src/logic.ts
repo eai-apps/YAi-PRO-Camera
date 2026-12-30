@@ -6,16 +6,18 @@ export const modes: { id: Mode; name: string }[] = [{ id: 'slow', name: 'Зам�
 export const isPhoto = (m: Mode) => m === 'photo' || m === 'portrait';
 
 export const mainLens = (p: PhoneFacts, front: boolean) => p.lenses.find(l => l.front === front && !l.hidden && !l.inner) ?? p.lenses.find(l => l.front === front) ?? p.lenses[0];
+/** By hand only single lenses obey, so in PRO a group of lenses steps aside. */
+export const phoneFor = (p: PhoneFacts, pro: boolean): PhoneFacts => pro && p.lenses.some(l => l.virtual) ? { ...p, lenses: p.lenses.filter(l => !l.virtual) } : p;
 /** A mode the phone cannot do is not shown at all. */
 export function modesOf(p: PhoneFacts): Mode[] {
     return modes.map(m => m.id).filter(m => m === 'slow' ? p.lenses.some(l => l.slow.length) : m === 'duo' ? !!pairOf(p) : true);
 }
 /** Back and front camera that may work together. Phones before Android 11 do not tell, so there it is worth trying. */
 export function pairOf(p: PhoneFacts): [string, string] | null {
-    const back = p.lenses.find(l => !l.front && !l.hidden && !l.inner), front = p.lenses.find(l => l.front && !l.hidden && !l.inner);
+    const back = p.lenses.find(l => !l.front && !l.hidden && !l.virtual && Math.abs(l.ratio - 1) < .1), front = p.lenses.find(l => l.front && !l.hidden && !l.virtual);
     if (!back || !front) return null;
     if (!p.pairsKnown) return [back.key, front.key];
-    for (const set of p.pairs) { const b = p.lenses.find(l => !l.front && set.includes(l.key)), f = p.lenses.find(l => l.front && set.includes(l.key)); if (b && f) return [b.key, f.key]; }
+    for (const set of p.pairs) { const b = set.includes(back.key) ? back : p.lenses.find(l => !l.front && set.includes(l.key)), f = p.lenses.find(l => l.front && set.includes(l.key)); if (b && f) return [b.key, f.key]; }
     return null;
 }
 /** The nearest thing the lens really films: first the size, then the rate, then the codec. */
@@ -33,7 +35,7 @@ export function zoomSteps(p: PhoneFacts, front: boolean, bad: string[] = []): St
     const main = mainLens(p, front), steps: Step[] = [{ zoom: 1, lens: main.key }];
     const near = (z: number) => steps.some(s => Math.abs(Math.log(s.zoom / z)) < .18);
     if (main.minZoom < .95) steps.push({ zoom: main.minZoom, lens: main.key });
-    for (const l of p.lenses) if (l.front === front && l !== main && !bad.includes(l.key) && l.ratio > 0 && !near(l.ratio)) steps.push({ zoom: l.ratio, lens: l.key });
+    for (const l of p.lenses) if (l.front === front && l !== main && !bad.includes(l.key) && l.ratio > 0 && !near(l.ratio)) steps.push({ zoom: l.ratio, lens: main.virtual ? main.key : l.key });
     for (const z of [2, 5]) if (main.maxZoom >= z && !near(z)) steps.push({ zoom: z, lens: main.key });
     return steps.sort((a, b) => a.zoom - b.zoom);
 }

@@ -10,6 +10,8 @@ export interface LensFacts {
     hidden: boolean;
     /** a glass inside a camera of several lenses */
     inner: boolean;
+    /** several glasses that the system switches by itself; exact values are refused, so PRO uses the single ones */
+    virtual?: boolean;
     /** angle compared with the main camera of the same side: 0.5 is wide, 2 is tele */
     ratio: number; focal35: number; aperture: number;
     level: 'legacy' | 'limited' | 'full' | 'level3' | 'apple';
