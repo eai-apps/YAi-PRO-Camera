@@ -40,12 +40,35 @@ def files(): return adb('shell', 'ls', '/sdcard/DCIM/YAi\\ Pro\\ Camera/', '2>/d
 wait('Видоискатель', 90); shot('01-photo')
 if API >= 30:
     tap('Снять фото'); time.sleep(4); assert any(f.endswith('.jpg') for f in files()), files(); shot('02-taken')
-tap('Фильтры'); shot('03-filters'); tap('Ретро-камеры'); tap('Мыльница 98'); time.sleep(1); shot('16-retro')
-if API >= 30: tap('Снять фото'); time.sleep(5)
-tap('Момент'); time.sleep(1); shot('17-instant'); tap('Момент'); tap('Эффекты'); tap('Карандаш'); time.sleep(1); shot('18-effect'); tap('Без эффекта'); tap('Фильтры')
-tap('Сцены'); time.sleep(1); shot('19-scenes'); tap('Предмет'); time.sleep(4); shot('20-object')
-if API >= 30: tap('Ночь'); time.sleep(2); before = len(files()); tap('Снять фото'); time.sleep(25); assert len(files()) > before, 'no night photo'; shot('21-night')
-tap('Вода'); wait('Видоискатель', 40); time.sleep(2); tap('2 с'); before = len(files()); tap('Снять фото'); time.sleep(9); shot('22-water'); assert len(files()) > before, 'no long exposure'; tap('Авто'); tap('Сцены')
+def reach(label, beside):
+    """A button may stand beyond the edge of its row: the row is pulled until it comes."""
+    _, y = wait(beside); w = int(adb('shell', 'wm', 'size').decode().split()[-1].split('x')[0])
+    for _ in range(9):
+        if find(label): return tap(label)
+        adb('shell', 'input', 'swipe', str(w * 4 // 5), str(y), str(w // 4), str(y), '350'); time.sleep(.8)
+    shot('lost'); raise AssertionError(f'not in the row: {label}')
+def taken(before, seconds, what):
+    end = time.monotonic() + seconds
+    while time.monotonic() < end:
+        if len(files()) > before: return
+        time.sleep(1)
+    shot('lost'); raise AssertionError(f'no photo: {what}')
+tap('Фильтры'); shot('03-filters'); tap('Ретро-камеры'); tap('Мыльница 98'); time.sleep(1); shot('16-retro'); tap('Момент'); time.sleep(1); shot('17-instant'); tap('Момент')
+tap('Эффекты'); tap('Игрушечный мир'); time.sleep(1); shot('18-effect')
+reach('Карандаш', 'Игрушечный мир'); time.sleep(1); shot('25-pencil'); tap('Рамки'); tap('Паспарту'); time.sleep(1); shot('26-frame'); tap('Без рамки'); tap('Эффекты')
+for _ in range(4):
+    if find('Без эффекта'): break
+    _, y = wait('Карандаш'); adb('shell', 'input', 'swipe', '200', str(y), '900', str(y), '300'); time.sleep(.8)
+tap('Без эффекта'); tap('Фильтры')
+tap('Позы'); tap('Рука на поясе'); time.sleep(1); shot('27-pose'); tap('Без подсказки'); tap('Позы')
+tap('Сцены'); time.sleep(1); shot('19-scenes'); reach('Предмет', 'Авто'); time.sleep(6); shot('20-object')
+if API >= 30: before = len(files()); tap('Ночь'); time.sleep(2); tap('Снять фото'); taken(before, 60, 'night'); shot('21-night')
+reach('Вода', 'Предмет'); wait('Видоискатель', 40); time.sleep(2); tap('2 с'); before = len(files()); tap('Снять фото'); taken(before, 40, 'water'); shot('22-water')
+_, y = wait('Вода')
+for _ in range(5):
+    if find('Авто'): break
+    adb('shell', 'input', 'swipe', '200', str(y), '900', str(y), '300'); time.sleep(.8)
+tap('Авто'); wait('Видоискатель', 40); tap('Сцены')
 if find('Увеличение 50'): tap('Увеличение 50'); time.sleep(2); shot('23-ultra'); tap('Увеличение 1')
 tap('Видео'); wait('Видоискатель', 40); shot('04-video')
 tap('Начать запись'); wait('Стоп', 30); time.sleep(3); shot('05-recording'); tap('Пауза'); wait('Продолжить'); shot('06-paused'); tap('Продолжить'); time.sleep(2); tap('Стоп'); wait('Начать запись', 40)

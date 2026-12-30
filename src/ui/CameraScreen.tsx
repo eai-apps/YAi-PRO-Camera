@@ -12,7 +12,9 @@ import { spotName, usePlace } from '../place';
 import type { Settings } from '../settings';
 import { Button, color, Glass, Icon, Round, T, touch, Turned, Upright } from './kit';
 import { Exposure, Histogram, Horizon, RecordClock, Room, SoundMeter, Thirds } from './Meters';
-import { DuoRow, FilterRow, MeltRow, ProPanel, SceneRow, ToolRow } from './Panels';
+import { SvgXml } from 'react-native-svg';
+import { poses, poseSvg } from './poses';
+import { DuoRow, FilterRow, MeltRow, PoseRow, ProPanel, SceneRow, ToolRow } from './Panels';
 
 /** How much of a long exposure is gathered. */
 function TraceBar() { const part = useReading(r => Math.round((r.trace ?? -1) * 100)); return part < 0 ? null : <View pointerEvents="none" style={{ position: 'absolute', left: 30, right: 30, bottom: 58, height: 4, borderRadius: 2, backgroundColor: '#00000080' }}><View style={{ width: `${part}%`, height: 4, borderRadius: 2, backgroundColor: color.gold }}/></View>; }
@@ -25,7 +27,7 @@ export function CameraScreen({ s, patch, latest, phone: whole, shown, onShots, o
     useKeepAwake();
     const insets = useSafeAreaInsets(), size = useWindowDimensions(), wide = size.width > size.height && size.height > 500;
     const [front, setFront] = useState(true), [again, setAgain] = useState(0), [granted, setGranted] = useState(() => ({ camera: engine.granted('CAMERA'), sound: engine.granted('RECORD_AUDIO') }));
-    const [hold, setHold] = useState(0), [ready, setReady] = useState(false), [notice, setNotice] = useState(''), [drawer, setDrawer] = useState<'' | 'filter' | 'preset' | 'scene'>('');
+    const [hold, setHold] = useState(0), [ready, setReady] = useState(false), [notice, setNotice] = useState(''), [drawer, setDrawer] = useState<'' | 'filter' | 'preset' | 'scene' | 'pose'>(''), [ghost, setGhost] = useState('');
     const [state, setState] = useState<'idle' | 'busy' | 'on' | 'paused'>('idle'), [counting, setCounting] = useState(0), [shooting, setShooting] = useState(false);
     const [zoom, setZoom] = useState(1), [lensKey, setLensKey] = useState(''), [spot, setSpot] = useState<{ x: number; y: number; locked: boolean; id: number } | null>(null);
     const [area, setArea] = useState({ w: 0, h: 0 }), [free, setFree] = useState(() => engine.freeBytes());
@@ -60,7 +62,7 @@ export function CameraScreen({ s, patch, latest, phone: whole, shown, onShots, o
         const half = film && s.halfShutter && iso !== undefined ? filmShutter(setup.fps) : undefined;
         return Object.fromEntries(Object.entries({ iso, ns: half ?? ns, focus, kelvin, tint, ev, ...light }).filter(([, v]) => v !== undefined));
     }, [s.hand, s.pro, s.halfShutter, film, setup.fps, torch, lens, scene]);
-    const paint = useMemo(() => paintOf(s), [s.filter, s.retro, s.effect, s.fxAmount, s.fxHue]);
+    const paint = useMemo(() => paintOf(s), [s.filter, s.retro, s.effect, s.fxAmount, s.fxHue, s.frame]);
     const look = useMemo<Look>(() => ({ ...paint, zebra: s.pro ? s.zebra : 0, peak: s.pro && s.peak || scene?.close ? .09 : 0, heat: s.pro && s.heat, levels: s.pro && s.levels, melt: mode === 'portrait' || mode === 'cinema' || scene?.melt ? s.melt : 0, layout: s.layout, x: s.x, y: s.y, swapped: s.swapped }), [paint, scene, s.pro, s.zebra, s.peak, s.heat, s.levels, mode, s.melt, s.layout, s.x, s.y, s.swapped]);
     const sound = useMemo(() => ({ on: granted.sound && (sounds || s.pro && s.meter && film), clean: s.micClean, gain: s.micGain, device: s.micDevice }), [granted.sound, sounds, s.pro, s.meter, film, s.micClean, s.micGain, s.micDevice]);
 
@@ -69,6 +71,8 @@ export function CameraScreen({ s, patch, latest, phone: whole, shown, onShots, o
     useEffect(() => { if (!granted.camera) return; if (film && !s.mute && !granted.sound) engine.ask(['RECORD_AUDIO']).then(() => setGranted(g => ({ ...g, sound: engine.granted('RECORD_AUDIO') }))).catch(() => undefined); }, [film, s.mute, granted.camera, granted.sound]);
     useEffect(() => { if (!filming) return; const t = setInterval(() => setFree(engine.freeBytes()), 5000); return () => clearInterval(t); }, [filming]);
     useEffect(() => { setZoom(1); setLensKey(''); setSpot(null); }, [s.front, mode, phone]);
+    // The first of two photos is forgotten as soon as something else is shot.
+    useEffect(() => { setGhost(''); try { engine.traceStop(); } catch { /* closed */ } }, [scene?.id, s.front, mode]);
     const active = shown && front && granted.camera && again >= 0;
     const allow = async () => { await engine.ask(['CAMERA', 'RECORD_AUDIO']).catch(() => undefined); const now = { camera: engine.granted('CAMERA'), sound: engine.granted('RECORD_AUDIO') }; setGranted(now); if (!now.camera) void Linking.openSettings(); };
     const onStage = (e: { nativeEvent: StageEvent }) => {
@@ -87,6 +91,7 @@ export function CameraScreen({ s, patch, latest, phone: whole, shown, onShots, o
         } else { say(m.message); if (m.kind === 'one') patch({ mode: 'video' }); }
     };
 
+    const pose = photo && drawer !== 'filter' ? poses.find(p => p.id === s.pose) : undefined;
     const place = usePlace(s.gps && active, () => { patch({ gps: false }); say('Без разрешения место не записать'); });
 
     // ---- shooting
@@ -94,7 +99,8 @@ export function CameraScreen({ s, patch, latest, phone: whole, shown, onShots, o
     const count = async () => { for (let n = s.timer; n > 0 && !cancel.current; n--) { setCounting(n); touch(); await wait(1000); } setCounting(0); return !cancel.current; };
     const shoot = async () => {
         if (shooting || !ready) return; cancel.current = false; setShooting(true);
-        try { if (s.timer && !filming && !await count()) return; touch(true); blink(); if (scene?.trace) say('Держи телефон неподвижно'); else if (scene?.series) say('Не двигай телефон секунду'); const uris = await engine.photo(scene?.series ? 'off' : s.flash, s.keep); onTaken(uris); } catch (e) { say(wordsOf(e)); } finally { setShooting(false); }
+        try { if (s.timer && !filming && !await count()) return; touch(true); blink(); if (scene?.trace === 'pano') say('Веди плавно вбок. Нажми ещё раз, когда хватит'); else if (scene?.trace === 'together') { if (ghost) say('Складываю два снимка…'); } else if (scene?.trace) say('Держи телефон неподвижно'); else if (scene?.series) say('Не двигай телефон секунду'); const uris = await engine.photo(scene?.series ? 'off' : s.flash, s.keep);
+            if (uris[0]?.startsWith('ghost:')) { setGhost(uris[0].slice(6)); say('Отдай телефон другу и встань рядом. Он совмещает картинку с прозрачной'); return; } setGhost(''); onTaken(uris); } catch (e) { say(wordsOf(e)); } finally { setShooting(false); }
     };
     const burst = useRef(false);
     const shootMany = async () => { if (!photo || shooting || !ready || s.timer || scene?.series || scene?.trace) return; burst.current = true; setShooting(true); let n = 0; const made: string[] = []; try { while (burst.current && n < 30) { touch(); blink(); made.push(...await engine.photo('off', false)); n++; } } catch (e) { say(wordsOf(e)); } finally { setShooting(false); if (made.length) { onTaken(made); say(tr('Серия: {} снимков', n)); } } };
@@ -107,7 +113,7 @@ export function CameraScreen({ s, patch, latest, phone: whole, shown, onShots, o
         setState('busy'); touch(true); try { await engine.record(); setState('on'); } catch (e) { say(wordsOf(e)); setState('idle'); }
     };
     const pause = async () => { try { if (state === 'on') { await engine.pause(); setState('paused'); } else { await engine.resume(); setState('on'); } touch(); } catch (e) { say(wordsOf(e)); } };
-    const press = () => { if (counting) { cancel.current = true; return; } if (shooting && scene?.trace) { engine.traceStop(); return; } void (photo ? shoot() : record()); };
+    const press = () => { if (counting) { cancel.current = true; return; } if (shooting && scene?.trace && scene.trace !== 'together') { engine.traceStop(); return; } void (photo ? shoot() : record()); };
     const pressRef = useRef(press); pressRef.current = press;
     useEffect(() => { void engine.keys(active && s.keys).catch(() => undefined); }, [active, s.keys]);
     useEffect(() => { const l = engine.addListener('onKey', () => pressRef.current()); return () => l.remove(); }, []);
@@ -169,6 +175,9 @@ export function CameraScreen({ s, patch, latest, phone: whole, shown, onShots, o
         {granted.camera && <CameraView style={StyleSheet.absoluteFill} setup={setup} hand={hand} look={look} sound={sound} zoom={engineZoom} tilt={s.pro && s.horizon || scene?.id === 'land'} active={active} onStage={onStage}/>}
         <View style={StyleSheet.absoluteFill} {...finger.panHandlers} accessibilityLabel={tr(ready ? 'Видоискатель' : 'Камера открывается')}/>
         {(s.grid || scene?.grid) && <Thirds/>}{(s.pro && s.horizon || scene?.id === 'land') && <Horizon hold={hold}/>}<TraceBar/>
+        {!!ghost && <Image source={{ uri: ghost }} style={[StyleSheet.absoluteFill, { opacity: .42 }]} resizeMode="cover"/>}
+        {!!ghost && <Pressable accessibilityRole="button" accessibilityLabel={tr('Снять первый кадр заново')} onPress={() => { setGhost(''); engine.traceStop(); }} style={{ position: 'absolute', top: 12 + (turned ? 0 : Math.max(0, insets.top + 46 - topRoom)), alignSelf: 'center' }}><Glass style={{ borderRadius: 12, paddingHorizontal: 11, paddingVertical: 6 }}><T size={11.5} bold>Снять первый кадр заново</T></Glass></Pressable>}
+        {!!pose && !filming && <View pointerEvents="none" style={{ position: 'absolute', left: 0, right: 0, top: '7%', bottom: '5%', alignItems: 'center', opacity: .85 }}><Upright style={{ flex: 1, width: '100%' }}><SvgXml xml={poseSvg(pose)} width="100%" height="100%"/></Upright></View>}
         {zoom >= 10 && zoom > real * 1.1 && <View pointerEvents="none" style={{ position: 'absolute', top: 12 + (turned ? 0 : Math.max(0, insets.top + 46 - topRoom)), alignSelf: 'center' }}><Glass style={{ borderRadius: 12, paddingHorizontal: 10, paddingVertical: 4 }}><T raw size={11.5} bold>{tr('Ультразум {}× · цифровой', zoomName(zoom))}</T></Glass></View>}
         {place && <View pointerEvents="none" style={{ position: 'absolute', left: 10, bottom: 10, flexDirection: 'row', alignItems: 'center', gap: 4, maxWidth: '62%', backgroundColor: '#00000059', borderRadius: 9, paddingHorizontal: 7, paddingVertical: 3 }}><Ionicons name="location" size={11} color={color.gold}/><T raw size={10.5} numberOfLines={1}>{spotName(place)}</T></View>}
         {spot && <View pointerEvents="none" style={{ position: 'absolute', left: spot.x - 34, top: spot.y - 34, width: 68, height: 68, borderWidth: 1.2, borderColor: color.gold, borderRadius: 4 }}/>}
@@ -183,6 +192,7 @@ export function CameraScreen({ s, patch, latest, phone: whole, shown, onShots, o
 
     const zooms = <View pointerEvents="box-none" style={{ alignItems: 'center', justifyContent: 'center', minHeight: 42 }}>
         {mode === 'photo' && !s.pro && !filming && <View style={{ position: 'absolute', left: 12 }}><Round icon={(scene?.icon ?? 'sparkles-outline') as Icon} label="Сцены" on={!!scene && scene.id !== 'auto'} size={38} onPress={() => setDrawer(drawer === 'scene' ? '' : 'scene')}/></View>}
+        {photo && !s.pro && <View style={{ position: 'absolute', right: 12 }}><Round icon="body-outline" label="Позы" on={!!s.pose} size={38} onPress={() => setDrawer(drawer === 'pose' ? '' : 'pose')}/></View>}
         {steps.length > 1 && <Glass style={{ flexDirection: 'row', gap: 4, borderRadius: 22, padding: 3 }}>{steps.map((p, i) => {
             const next = steps[i + 1], on = zoom >= p.zoom * .97 && (!next || zoom < next.zoom * .97);
             return <Pressable key={p.zoom} accessibilityRole="button" accessibilityLabel={`${tr('Увеличение')} ${zoomName(p.zoom)}`} accessibilityState={{ selected: on }} onPress={() => { touch(); setLensKey(p.lens); setZoom(p.zoom); }} style={{ minWidth: on ? 36 : 29, height: on ? 36 : 29, alignSelf: 'center', borderRadius: 18, alignItems: 'center', justifyContent: 'center', backgroundColor: on ? '#00000073' : 'transparent' }}><Upright><T raw mono size={on ? 12.5 : 11} bold tone={on ? color.gold : color.ink}>{`${zoomName(on ? zoom : p.zoom)}${on ? '×' : ''}`}</T></Upright></Pressable>;
@@ -191,9 +201,10 @@ export function CameraScreen({ s, patch, latest, phone: whole, shown, onShots, o
     const extra = <View style={{ gap: 8 }}>
         {drawer === 'preset' && !filming && <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 6, paddingHorizontal: 12 }}>{stars.map(p => <Pressable key={p.id} accessibilityRole="button" accessibilityLabel={p.own ? tr(p.name) : p.name} onPress={() => { touch(true); patch(p.values); setDrawer(''); say(tr('Набор «{}» включён', p.own ? tr(p.name) : p.name)); }} style={{ backgroundColor: color.press, borderRadius: 11, paddingHorizontal: 13, height: 36, flexDirection: 'row', alignItems: 'center', gap: 6 }}><Ionicons name="star" size={12} color={color.gold}/><T raw size={13} bold>{p.own ? tr(p.name) : p.name}</T></Pressable>)}</ScrollView>}
         {drawer === 'scene' && mode === 'photo' && !s.pro && !filming && <SceneRow s={s} phone={whole} patch={patch}/>}
+        {drawer === 'pose' && photo && !s.pro && <PoseRow s={s} patch={patch}/>}
         {drawer === 'filter' && <FilterRow s={s} patch={patch}/>}
         {mode === 'duo' && <DuoRow s={s} patch={patch}/>}
-        {(mode === 'portrait' || mode === 'cinema' || scene?.melt) && !s.pro && drawer !== 'filter' && <MeltRow s={s} patch={patch}/>}
+        {(mode === 'portrait' || mode === 'cinema' || scene?.melt) && !s.pro && drawer !== 'filter' && drawer !== 'pose' && <MeltRow s={s} patch={patch}/>}
         {s.pro && !filming && <ToolRow s={s} patch={patch}/>}
         {s.pro && <ProPanel key={lens.key} s={s} lens={lens} film={film} fps={setup.fps} fast={mode === 'slow'} patch={patch}/>}
     </View>;
@@ -208,13 +219,13 @@ export function CameraScreen({ s, patch, latest, phone: whole, shown, onShots, o
     const canFlip = phone.lenses.some(l => l.front !== main.front && (mode !== 'slow' || l.slow.length));
     const shutter = <Pressable accessibilityRole="button" accessibilityLabel={tr(photo ? 'Снять фото' : filming ? 'Стоп' : 'Начать запись')} disabled={state === 'busy' || !granted.camera} onPress={press} onLongPress={() => { void shootMany(); }} delayLongPress={380} onPressOut={() => { burst.current = false; }}
         style={({ pressed }) => ({ width: 72, height: 72, borderRadius: 36, borderWidth: 4, borderColor: '#fff', alignItems: 'center', justifyContent: 'center', opacity: ready || filming ? 1 : .45, transform: [{ scale: pressed ? .95 : 1 }] })}>
-        {photo ? <View style={{ width: 58, height: 58, borderRadius: 29, backgroundColor: shooting ? '#B9B9BE' : '#fff', alignItems: 'center', justifyContent: 'center' }}>{shooting && !!scene?.trace && <View style={{ width: 22, height: 22, borderRadius: 5, backgroundColor: '#1C1C1E' }}/>}</View> : <View style={filming ? { width: 27, height: 27, borderRadius: 6, backgroundColor: color.red } : { width: 58, height: 58, borderRadius: 29, backgroundColor: color.red }}/>}
+        {photo ? <View style={{ width: 58, height: 58, borderRadius: 29, backgroundColor: shooting ? '#B9B9BE' : '#fff', alignItems: 'center', justifyContent: 'center' }}>{shooting && !!scene?.trace && scene.trace !== 'together' && <View style={{ width: 22, height: 22, borderRadius: 5, backgroundColor: '#1C1C1E' }}/>}</View> : <View style={filming ? { width: 27, height: 27, borderRadius: 6, backgroundColor: color.red } : { width: 58, height: 58, borderRadius: 29, backgroundColor: color.red }}/>}
     </Pressable>;
     const side = 52;
     const controls = <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 22 }}>
         <View style={{ width: 100, flexDirection: 'row', alignItems: 'center', gap: 8 }}>{filming ? mode !== 'slow' && <Round icon="camera" label="Фото во время записи" size={side} off={shooting} onPress={() => { void shoot(); }}/> : <>
             <Pressable accessibilityRole="button" accessibilityLabel={tr('Снятое')} onPress={() => { touch(); onShots(); }} style={{ width: side, height: side, borderRadius: 9, overflow: 'hidden', backgroundColor: color.card, alignItems: 'center', justifyContent: 'center' }}>{last ? <Upright><Image source={{ uri: last }} style={{ width: side, height: side }}/></Upright> : <Ionicons name="images-outline" size={21} color={color.soft}/>}</Pressable>
-            <Round icon="color-filter-outline" label="Фильтры" on={drawer === 'filter' || s.filter !== 'none' || !!s.retro || s.effect !== 'none'} clear size={34} onPress={() => setDrawer(drawer === 'filter' ? '' : 'filter')}/></>}</View>
+            <Round icon="color-filter-outline" label="Фильтры" on={drawer === 'filter' || s.filter !== 'none' || !!s.retro || s.effect !== 'none' || s.frame !== 'none'} clear size={34} onPress={() => setDrawer(drawer === 'filter' ? '' : 'filter')}/></>}</View>
         {shutter}
         <View style={{ width: 100, flexDirection: 'row', alignItems: 'center', justifyContent: 'flex-end', gap: 8 }}>
             {filming ? <><Round icon="camera-reverse-outline" label="Сменить камеру" size={34} clear off={!canFlip || mode === 'slow'} onPress={flip}/>{mode !== 'slow' && <Round icon={state === 'paused' ? 'play' : 'pause'} label={state === 'paused' ? 'Продолжить' : 'Пауза'} size={side} onPress={() => { void pause(); }}/>}</> : <>

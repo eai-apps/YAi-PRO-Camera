@@ -66,7 +66,7 @@ class EngineTest {
     }
     @Test fun twoFilmsBecomeOne() {
         setup("video"); val parts = List(2) { stage.record(); Thread.sleep(2000); stage.stop()[0].also(made::add) }; val gate = CountDownLatch(1); var one: String? = null; var words = ""
-        Join.start(context, parts.map { Join.Piece(it, 0, 0, false) }, {}) { u, w -> one = u; words = w; gate.countDown() }
+        Join.start(context, parts.map { Join.Piece(it, 0, 0, false) }, Join.Style("lofi", .5f, .8f, "zoom"), {}) { u, w -> one = u; words = w; gate.countDown() }
         assertTrue(gate.await(150, TimeUnit.SECONDS)); assertNotNull(words, one); made.add(one!!); val sum = parts.sumOf { film(it).ms }; assertTrue(film(one!!).ms in sum - 700..sum + 700)
     }
     /** The model knows that the lower half of this drawing, a big near ball on a floor, is nearer than the wall. */
@@ -87,4 +87,11 @@ class EngineTest {
         setup("photo", false, "series" to 4, "lift" to 1.1); assertEquals(1, photo().size)
         setup("photo"); stage.zoomTo(50f); Thread.sleep(800); assertEquals(1, photo().size)
     }
+    /** Pieces of one long picture shown to the ruler of the panorama: it must find how far they were moved. */
+    @Test fun rulerFindsTheMove() {
+        val w = 200; val h = 120; val r = java.util.Random(4); val big = Array(h + 40) { IntArray(w + 80) }; repeat(260) { val x = r.nextInt(w + 60); val y = r.nextInt(h + 20); val v = r.nextInt(900); for (j in y until minOf(h + 40, y + 14)) for (i in x until minOf(w + 80, x + 18)) big[j][i] = v }
+        fun cutOut(x: Int, y: Int) = IntArray(w * h) { big[y + it / w][x + it % w] }
+        val (dx, dy) = Darkroom.shift(cutOut(20, 10), cutOut(26, 7), w, h, 0, 0, 8); assertEquals(-6f, dx, .3f); assertEquals(3f, dy, .3f)
+    }
+    @Test fun panoramaNeedsAMove() { setup("photo", false, "trace" to "pano"); val gate = CountDownLatch(1); var words = ""; var uris: List<String>? = null; stage.photo("off", false) { u, w -> uris = u; words = w; gate.countDown() }; Thread.sleep(2500); stage.traceStop(); assertTrue(gate.await(20, TimeUnit.SECONDS)); uris?.let(made::addAll); assertTrue(words, uris != null || words.isNotEmpty()) }
 }

@@ -47,8 +47,8 @@ final class Painter {
     u.crop = (s.whole ? SIMD2(1, 1) : up > room ? SIMD2(room / up, 1) : SIMD2(1, up / room)) / s.over; u.size = SIMD2(s.place.z * fw, s.place.w * fh)
     return u
   }
-  private func draw(_ b: MTLCommandBuffer, _ pipe: MTLRenderPipelineState, _ target: MTLTexture, clear: Bool, _ u: Uniforms, _ textures: [MTLTexture?], paper: Bool = false) {
-    let p = MTLRenderPassDescriptor(); p.colorAttachments[0].texture = target; p.colorAttachments[0].loadAction = clear ? .clear : .load; p.colorAttachments[0].clearColor = paper ? MTLClearColorMake(0.955, 0.945, 0.915, 1) : MTLClearColorMake(0, 0, 0, 1); p.colorAttachments[0].storeAction = .store
+  private func draw(_ b: MTLCommandBuffer, _ pipe: MTLRenderPipelineState, _ target: MTLTexture, clear: Bool, _ u: Uniforms, _ textures: [MTLTexture?], card: Look? = nil) {
+    let p = MTLRenderPassDescriptor(); p.colorAttachments[0].texture = target; p.colorAttachments[0].loadAction = clear ? .clear : .load; p.colorAttachments[0].clearColor = card.map { MTLClearColorMake(Double($0.frame[4]), Double($0.frame[5]), Double($0.frame[6]), 1) } ?? MTLClearColorMake(0, 0, 0, 1); p.colorAttachments[0].storeAction = .store
     guard let e = b.makeRenderCommandEncoder(descriptor: p) else { return }
     var u = u; e.setRenderPipelineState(pipe); e.setVertexBytes(&u, length: MemoryLayout<Uniforms>.stride, index: 0); e.setFragmentBytes(&u, length: MemoryLayout<Uniforms>.stride, index: 0)
     for (i, t) in textures.enumerated() { e.setFragmentTexture(t ?? white, index: i) }
@@ -61,9 +61,8 @@ final class Painter {
     if look.rich { let f = look.film; u.rich = 1; u.graded = 1; u.shade = SIMD4(f[0], f[1], f[2], 0); u.shine = SIMD4(f[3], f[4], f[5], 0); u.filmA = SIMD4(f[6], f[7], f[8], f[9]); u.filmB = SIMD4(f[10], f[11], f[12], f[13]); u.fx = SIMD4(look.fx[0], look.fx[1], look.fx[2], 0)
       if f[15] > 0 { let c = Calendar(identifier: .gregorian).dateComponents([.day, .month, .year], from: Date()), n = [c.day ?? 1, c.month ?? 1, (c.year ?? 0) % 100].flatMap { [Float($0 / 10), Float($0 % 10)] }; u.date = SIMD4(n[0], n[1], n[2], n[3]); u.day = SIMD2(n[4], n[5]) } }
     if s.tools { u.zebra = look.zebra; u.peak = look.peak; u.heat = look.heat ? 1 : 0 }
-    draw(b, s.round > 0 ? blendIt : paintIt, target, clear: clear, u, [s.plate.y, s.plate.c, nil, s.soft], paper: look.paper)
+    draw(b, s.round > 0 ? blendIt : paintIt, target, clear: clear, u, [s.plate.y, s.plate.c, nil, s.soft], card: look.framed ? look : nil)
   }
-  static let window = SIMD4<Float>(0.06, 0.2, 0.88, 0.745)
   /// The picture through an open lens, see Painter.kt. The answer is left in `field`, upright; its alpha tells how blurred a point is.
   func lens(_ b: MTLCommandBuffer, _ plate: Plate, map: MTLTexture, mapHold: Int, focus: Float, open: Float, field: MTLTexture, second: MTLTexture, fine: Bool) {
     let s = Stroke(plate: plate, whole: true, maskHold: mapHold), w = Float(field.width), h = Float(field.height); var u = uniforms(s, field.width, field.height)

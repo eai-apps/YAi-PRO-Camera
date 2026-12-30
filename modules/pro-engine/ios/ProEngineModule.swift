@@ -45,7 +45,7 @@ public final class ProEngineModule: Module {
     AsyncFunction("remove") { (uris: [String]) async throws -> Int in try await self.tidy { try await Gallery.remove(uris) } }
     AsyncFunction("view") { (uri: String) async throws in try await self.tidy { let f = try await Gallery.export(uri); await Gallery.view(f) } }
     AsyncFunction("share") { (uris: [String]) async throws in try await self.tidy { var files: [URL] = []; for u in uris { files.append(try await Gallery.export(u)) }; await Gallery.share(files) } }
-    AsyncFunction("join") { (pieces: [[String: Any]]) async throws -> String in try await self.tidy { try await Join.shared.start(pieces.compactMap { $0["uri"] as? String }) { self.sendEvent("onJoin", ["progress": $0]) } } }
+    AsyncFunction("join") { (pieces: [[String: Any]], style: [String: Any]) async throws -> String in try await self.tidy { try await Join.shared.start(pieces.compactMap { $0["uri"] as? String }, style: style) { self.sendEvent("onJoin", ["progress": $0]) } } }
     Function("joinStop") { Join.shared.cancel() }
     Function("freeBytes") { () -> Double in Double((try? URL(fileURLWithPath: NSHomeDirectory()).resourceValues(forKeys: [.volumeAvailableCapacityForImportantUsageKey]))?.volumeAvailableCapacityForImportantUsage ?? 0) }
     AsyncFunction("keys") { (on: Bool) in ProCameraView.listen(on) { [weak self] in self?.sendEvent("onKey", ["key": "shutter"]) } }.runOnQueue(.main)

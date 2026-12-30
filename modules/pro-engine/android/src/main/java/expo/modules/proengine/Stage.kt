@@ -63,7 +63,7 @@ internal class Stage(private val context: Context, private val screen: SurfaceTe
         display = EGL14.eglGetDisplay(EGL14.EGL_DEFAULT_DISPLAY); check(EGL14.eglInitialize(display, IntArray(2), 0, IntArray(2), 0)) { "Видеочип недоступен" }
         val found = arrayOfNulls<EGLConfig>(1); val n = IntArray(1)
         check(EGL14.eglChooseConfig(display, intArrayOf(EGL14.EGL_RED_SIZE, 8, EGL14.EGL_GREEN_SIZE, 8, EGL14.EGL_BLUE_SIZE, 8, EGL14.EGL_ALPHA_SIZE, 8, EGL14.EGL_RENDERABLE_TYPE, EGL14.EGL_OPENGL_ES2_BIT, EGLExt.EGL_RECORDABLE_ANDROID, 1, EGL14.EGL_NONE), 0, found, 0, 1, n, 0) && n[0] > 0) { "Видеочип не умеет писать видео" }
-        config = found[0]!!; gl = EGL14.eglCreateContext(display, config, EGL14.EGL_NO_CONTEXT, intArrayOf(EGL14.EGL_CONTEXT_CLIENT_VERSION, 2, EGL14.EGL_NONE), 0); check(gl != EGL14.EGL_NO_CONTEXT) { "Видеочип занят" }
+        config = found[0]!!; gl = chip(display, config); check(gl != EGL14.EGL_NO_CONTEXT) { "Видеочип занят" }
         window = surface(screen); use(window); EGL14.eglSwapInterval(display, 0); painter = Painter(true)
     }
     private fun surface(target: Any): EGLSurface = EGL14.eglCreateWindowSurface(display, config, target, intArrayOf(EGL14.EGL_NONE), 0).also { check(it != EGL14.EGL_NO_SURFACE) { "Экран не принял картинку" } }
@@ -101,7 +101,7 @@ internal class Stage(private val context: Context, private val screen: SurfaceTe
         ear?.gain = hears.gain
     }
     private fun texture(): Int { val id = IntArray(1); use(window); G.glGenTextures(1, id, 0); G.glBindTexture(GLES11Ext.GL_TEXTURE_EXTERNAL_OES, id[0]); Sheet.soften(GLES11Ext.GL_TEXTURE_EXTERNAL_OES); return id[0] }
-    private fun drop(e: Eye?) { e ?: return; if (e === eye) trace?.let { trace = null; it.free(); it.give(null, "Камера закрылась") }; e.close(); G.glDeleteTextures(1, intArrayOf(e.texture), 0) }
+    private fun drop(e: Eye?) { e ?: return; if (e === eye) sweep?.let { sweep = null; it.free(); it.give(null, "Камера закрылась") }; if (e === eye) trace?.let { trace = null; it.free(); it.give(null, "Камера закрылась") }; e.close(); G.glDeleteTextures(1, intArrayOf(e.texture), 0) }
     private fun reopen() {
         if (setup.lens.isEmpty()) return
         check(context.checkSelfPermission(Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) { "Нет доступа к камере" }
@@ -135,7 +135,7 @@ internal class Stage(private val context: Context, private val screen: SurfaceTe
         if (eye !== this.eye) return@guard
         val now = System.nanoTime(); val seconds = (now - began) / 1e9f
         if (!ready) { ready = true; hello(eye) }
-        val melt = look.melt; if (melt > 0 && setup.mode != "slow") prepare(eye, melt, now); expose(eye, now)
+        val melt = look.melt; if (melt > 0 && setup.mode != "slow") prepare(eye, melt, now); expose(eye, now); sweepOn(eye)
         // A fast camera gives more pictures than the screen can show.
         if (setup.mode != "slow" || now - lastScreen > 30_000_000) {
             lastScreen = now; val (w, h) = room(); G.glBindFramebuffer(G.GL_FRAMEBUFFER, 0); compose(w, h, screenHold, 0, true, seconds); EGL14.eglSwapBuffers(display, window)
@@ -157,8 +157,11 @@ internal class Stage(private val context: Context, private val screen: SurfaceTe
         if (other == null) { 
             val t = trace; val painter = if (t == null || t.count == 0) painter else flat
             val one = if (t == null || t.count == 0) first.apply { if (l.melt > 0 && setup.mode != "slow" && field != null && mapTexture != 0) { soft = field!!.texture; power = 1f } } else Stroke(t.now.texture, plain, e.upright).apply { this.hold = hold; this.out = out; flip = first.flip; tools = onScreen; over = first.over }
-            if (l.paper) { G.glClearColor(Darkroom.PAPER[0], Darkroom.PAPER[1], Darkroom.PAPER[2], 1f); G.glClear(G.GL_COLOR_BUFFER_BIT); one.place = Darkroom.WINDOW }
-            painter.paint(one, l, w, h, seconds); return }
+            if (l.framed) { Darkroom.card(l); one.place = if (out % 180 != 0) l.window(h.toFloat(), w.toFloat()) else l.window(w.toFloat(), h.toFloat()) }
+            painter.paint(one, l, w, h, seconds)
+            // The growing panorama lies over the lower part of the picture.
+            if (onScreen) sweep?.let { p -> val s = p.sheet; flat.paint(Stroke(s.texture, plain, s.width.toFloat() / s.height).apply { place = floatArrayOf(.03f, .03f, .94f, .94f * w * s.height / s.width / h); whole = true }, Look(emptyMap()), w, h, 0f) }
+            return }
         val next = stroke(if (l.swapped) e else other, hold, out, onScreen); val fw = if (out % 180 != 0) h else w; val fh = if (out % 180 != 0) w else h
         when (l.layout) {
             "rows" -> { first.place = floatArrayOf(0f, .5f, 1f, .5f); next.place = floatArrayOf(0f, 0f, 1f, .5f) }
@@ -201,13 +204,44 @@ internal class Stage(private val context: Context, private val screen: SurfaceTe
         trace = null
         try {
             val lying = t.hold % 180 != 0; val w = if (lying) t.a.height else t.a.width; val h = if (lying) t.a.width else t.a.height; val s = Sheet(w, h); s.use()
-            if (t.look.paper) { G.glClearColor(Darkroom.PAPER[0], Darkroom.PAPER[1], Darkroom.PAPER[2], 1f); G.glClear(G.GL_COLOR_BUFFER_BIT) }
-            flat.paint(Stroke(t.now.texture, plain, e.upright).apply { hold = t.hold; flip = e.lens.front && !setup.mirror; if (t.look.paper) place = Darkroom.WINDOW }, t.look, w, h, 7f); val pixels = s.read(); G.glBindFramebuffer(G.GL_FRAMEBUFFER, 0); s.free()
+            if (t.look.framed) Darkroom.card(t.look)
+            flat.paint(Stroke(t.now.texture, plain, e.upright).apply { hold = t.hold; flip = e.lens.front && !setup.mirror; if (t.look.framed) place = t.look.window(w.toFloat(), h.toFloat()) }, t.look, w, h, 7f); val pixels = s.read(); G.glBindFramebuffer(G.GL_FRAMEBUFFER, 0); s.free()
             lab.execute { try { t.give(listOf(Darkroom.save(context, pixels, w, h, null).toString()), "") } catch (x: Throwable) { t.give(null, x.message ?: "Не удалось сохранить снимок") } }
         } catch (x: Throwable) { Log.w(TAG, "trace", x); t.give(null, x.message ?: "Не получилось") } finally { t.free() }
     }
     /** Ends a long exposure before its time; what has been gathered is saved. */
-    fun traceStop() = hand.post { trace?.enough = true }
+    fun traceStop() = hand.post { trace?.enough = true; sweep?.enough = true; mate = null }
+
+    // ---- panorama: the phone turns, strips of the running picture are laid side by side
+    private class Sweep(val sheet: Sheet, val frameW: Float, val hold: Int, val look: Look, val eyes: Sheet, val give: (List<String>?, String) -> Unit) { var x = 0f; var y = 0f; var way = 0; var last: IntArray? = null; var vx = 0; var vy = 0; var low = 0f; var high = 0f; var enough = false; fun free() { sheet.free(); eyes.free() } }
+    private var sweep: Sweep? = null; @Volatile private var mate: ByteArray? = null
+    private fun sweepStart(e: Eye, hold: Int, l: Look, give: (List<String>?, String) -> Unit) {
+        val shape = if (hold % 180 != 0) 1 / e.upright else e.upright; val limit = IntArray(1); G.glGetIntegerv(G.GL_MAX_TEXTURE_SIZE, limit, 0); val full = if (hold % 180 != 0) min(e.size.width, e.size.height) else max(e.size.width, e.size.height)
+        val h = min(full, 1800) / 2 * 2; val fw = h * shape; val w = min(min(limit[0], 8192), (fw * 6).toInt()) / 2 * 2; val sheet = Sheet(w, h); sheet.use(); G.glClearColor(0f, 0f, 0f, 1f); G.glClear(G.GL_COLOR_BUFFER_BIT)
+        val gw = if (shape < 1) 240 else 320; sweep = Sweep(sheet, fw, hold, l, Sheet(gw, (gw / shape).toInt()), give); e.wish = wish.still(); e.repeat()
+    }
+    private fun sweepOn(e: Eye) {
+        val s = sweep ?: return; val up = e.upright; val w = s.sheet.width.toFloat(); val h = s.sheet.height.toFloat()
+        s.eyes.use(); painter.paint(Stroke(e.texture, e.matrix, up).apply { hold = s.hold; whole = true }, Look(emptyMap()), s.eyes.width, s.eyes.height, 0f); val now = Darkroom.grey(s.eyes); val before = s.last
+        if (before == null) s.last = now
+        else {
+            val (dx, dy) = Darkroom.shift(before, now, s.eyes.width, s.eyes.height, s.vx, s.vy, 7); s.vx = Math.round(dx); s.vy = Math.round(dy)
+            // Small steps wait until they add up, so errors do not.
+            if (abs(dx) >= 3 || abs(dy) >= 3) { s.last = now; s.vx = 0; s.vy = 0; val unit = s.frameW / s.eyes.width
+                if (s.way == 0 && abs(dx) >= 3) { s.way = if (dx < 0) 1 else -1; s.x = if (s.way > 0) 0f else w - s.frameW; painter.strip(e.texture, e.matrix, up, s.hold, floatArrayOf(s.x / w, 0f, s.frameW / w, 1f), 0f, s.sheet) }
+                else if (s.way != 0) { s.x -= dx * unit; s.y -= dy * unit; s.low = min(s.low, s.y); s.high = max(s.high, s.y); if (dx * s.way < 0) painter.strip(e.texture, e.matrix, up, s.hold, floatArrayOf(s.x / w, s.y / h, s.frameW / w, 1f), s.way.toFloat(), s.sheet) }
+                if (s.way > 0 && s.x + s.frameW * 1.05f >= w || s.way < 0 && s.x <= s.frameW * .05f || s.high - s.low > h * .4f) s.enough = true
+            }
+        }
+        G.glBindFramebuffer(G.GL_FRAMEBUFFER, 0); if (!s.enough) return
+        sweep = null; e.wish = wish; e.repeat()
+        try {
+            check(s.way != 0) { "Веди телефон в сторону, а не держи на месте" }
+            val from = if (s.way > 0) 0f else s.x.coerceIn(0f, w); val to = if (s.way > 0) min(w, s.x + s.frameW) else w; val bottom = max(0f, s.high); val top = min(h, h + s.low); val ow = (to - from).toInt() / 2 * 2; val oh = (top - bottom).toInt() / 2 * 2; check(ow > 100 && oh > 100) { "Не получилось: держи телефон ровнее" }
+            val out = Sheet(ow, oh); out.use(); flat.paint(Stroke(s.sheet.texture, plain, w / h).apply { whole = true; place = floatArrayOf(-from / ow, -bottom / oh, w / ow, h / oh) }, s.look, ow, oh, 7f); val pixels = out.read(); G.glBindFramebuffer(G.GL_FRAMEBUFFER, 0); out.free()
+            lab.execute { try { s.give(listOf(Darkroom.save(context, pixels, ow, oh, null).toString()), "") } catch (x: Throwable) { s.give(null, x.message ?: "Не удалось сохранить снимок") } }
+        } catch (x: Throwable) { Log.w(TAG, "sweep", x); s.give(null, x.message ?: "Не получилось") } finally { s.free() }
+    }
     private fun measure(e: Eye) {
         val s = levels ?: Sheet(96, 96).also { levels = it }; val l = look
         s.use(); painter.paint(Stroke(e.texture, e.matrix, e.upright), l, s.width, s.height, 0f); val p = s.read(); val all = Array(4) { IntArray(48) }
@@ -227,6 +261,7 @@ internal class Stage(private val context: Context, private val screen: SurfaceTe
                 put("sharp", when (r?.get(CaptureResult.CONTROL_AF_STATE)) { 2, 4 -> 1; 5, 6 -> -1; else -> 0 }); put("tele", r?.get(CaptureResult.LOGICAL_MULTI_CAMERA_ACTIVE_PHYSICAL_ID) ?: "")
                 put("levels", if (look.levels) bins else emptyList<Any>()); put("sound", ear?.level() ?: emptyList<Double>()); put("mic", ear?.name ?: "")
                 put("heat", (context.getSystemService(Context.POWER_SERVICE) as PowerManager).currentThermalStatus)
+                sweep?.let { p -> put("trace", (if (p.way == 0) 0f else if (p.way > 0) (p.x + p.frameW) / p.sheet.width else 1 - p.x / p.sheet.width).toDouble()); put("tilt", (p.y / p.sheet.height).toDouble()) }
                 trace?.let { put("trace", min(1.0, (System.nanoTime() - it.began) / 1e9 / it.seconds)) }
                 tape?.let { put("ms", it.lengthMs()); put("bytes", it.sizeBytes()); put("paused", it.paused) }
             })
@@ -265,7 +300,12 @@ internal class Stage(private val context: Context, private val screen: SurfaceTe
         val hold = phoneHold; val turn = if (e.lens.front) (e.lens.sensorTurn - hold + 360) % 360 else (e.lens.sensorTurn + hold) % 360
         val l = look; val now = setup; val mirror = now.mirror && e.lens.front; val square = !now.film && now.shape < 1.05
         if (second?.seen == true) { pair(hold, l, give); return@post }
-        if (now.trace.isNotEmpty()) {
+        if (now.trace == "pano") {
+            if (sweep != null) { give(null, "Снимок ещё делается"); return@post }
+            try { use(window); sweepStart(e, hold, l, give); G.glBindFramebuffer(G.GL_FRAMEBUFFER, 0) } catch (x: Throwable) { Log.w(TAG, "sweep", x); give(null, x.message ?: "Не получилось") }
+            return@post
+        }
+        if (now.live) {
             if (trace != null) { give(null, "Снимок ещё делается"); return@post }
             try { use(window); val w = if (e.upright < 1) min(e.size.width, e.size.height) else max(e.size.width, e.size.height); val h = (w / e.upright).toInt()
                 trace = Trace(when (now.trace) { "lights" -> 2f; "crowd" -> 3f; else -> 1f }, now.seconds, Sheet(w, h, true), Sheet(w, h, true), System.nanoTime(), hold, l, give); G.glBindFramebuffer(G.GL_FRAMEBUFFER, 0)
@@ -273,6 +313,16 @@ internal class Stage(private val context: Context, private val screen: SurfaceTe
             return@post
         }
         val plan = Darkroom.Plan(l, square, mirror, !now.film, seen(hold, e.lens.front), over(e), if (now.film) 0f else now.lift)
+        if (now.trace == "together") {
+            e.photo(flash, turn) { shot, words ->
+                if (shot == null) { give(null, words); return@photo }; val first = mate
+                lab.execute { try {
+                    if (first == null) { mate = shot.jpeg; give(listOf(Darkroom.ghost(context, shot.jpeg, e.lens.front)), "") }
+                    else { val made = Darkroom.develop(context, listOf(first, shot.jpeg), Darkroom.Plan(l, square, mirror, false, null, over(e), 0f, true)); mate = null; give(listOf(made.toString()), "") }
+                } catch (x: Throwable) { Log.w(TAG, "together", x); give(null, x.message ?: "Не получилось") } }
+            }
+            return@post
+        }
         if (now.series > 1 && !now.film && e.canPhoto) {
             e.series(now.series, turn) { shots, words ->
                 if (shots.isEmpty()) { give(null, words); return@series }
@@ -306,7 +356,7 @@ internal class Stage(private val context: Context, private val screen: SurfaceTe
                 if (tape != null) { val saved = runCatching { end() }.getOrDefault(emptyList()); tell(mapOf("kind" to "stopped", "message" to "", "uris" to saved)) }
                 closed = true; ear?.leave(); ear = null
                 if (display != EGL14.EGL_NO_DISPLAY && window != EGL14.EGL_NO_SURFACE) { runCatching { use(window) }; drop(second); drop(eye); second = null; eye = null
-                    trace?.free(); trace = null; listOf(tiny, levels, field, second2).forEach { it?.free() }; if (::painter.isInitialized) painter.free()
+                    trace?.free(); trace = null; sweep?.free(); sweep = null; listOf(tiny, levels, field, second2).forEach { it?.free() }; if (::painter.isInitialized) painter.free()
                     EGL14.eglMakeCurrent(display, EGL14.EGL_NO_SURFACE, EGL14.EGL_NO_SURFACE, EGL14.EGL_NO_CONTEXT); EGL14.eglDestroySurface(display, window); EGL14.eglDestroyContext(display, gl); EGL14.eglReleaseThread() }
             } catch (x: Throwable) { Log.w(TAG, "close", x) } finally { closed = true; gate.countDown() }
             // close() can come twice (the surface goes, then the view): the second time there is nothing left to hand over.

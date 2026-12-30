@@ -37,7 +37,7 @@ class ProEngineModule : Module() {
 
         AsyncFunction("ask") { what: List<String>, promise: Promise -> Permissions.askForPermissionsWithPermissionsManager(appContext.permissions, promise, *what.map { "android.permission.$it" }.toTypedArray()) }
         Function("granted") { what: String -> context.checkSelfPermission("android.permission.$what") == android.content.pm.PackageManager.PERMISSION_GRANTED }
-        AsyncFunction("report") { Lens.report(context) + mapOf("skills" to listOf("series", "trace", "over")) }
+        AsyncFunction("report") { Lens.report(context) + mapOf("skills" to listOf("series", "trace", "over", "pano", "together", "cuts", "frames")) }
         AsyncFunction("microphones") { Ear.devices(context).map { Ear.title(it) }.distinct() }
         Function("focus") { x: Double, y: Double, hold: Boolean -> stage().touch(x.toFloat(), y.toFloat(), hold) ; Unit }
         Function("focusFree") { stage().focusFree(); Unit }
@@ -55,8 +55,8 @@ class ProEngineModule : Module() {
         AsyncFunction("remove") { uris: List<String> -> Gallery.delete(context, uris) }
         AsyncFunction("view") { uri: String -> Gallery.view(context, uri) }
         AsyncFunction("share") { uris: List<String> -> Gallery.share(context, uris) }
-        AsyncFunction("join") { pieces: List<Map<String, Any?>>, promise: Promise ->
-            Join.start(context, pieces.map { Join.Piece(it["uri"] as String, (it["from"] as? Number)?.toLong() ?: 0, (it["to"] as? Number)?.toLong() ?: 0, it["mute"] == true) }, { sendEvent("onJoin", mapOf("progress" to it)) }) { uri, words -> promise.give(uri, words) }; Unit }
+        AsyncFunction("join") { pieces: List<Map<String, Any?>>, style: Map<String, Any?>, promise: Promise ->
+            Join.start(context, pieces.map { Join.Piece(it["uri"] as String, (it["from"] as? Number)?.toLong() ?: 0, (it["to"] as? Number)?.toLong() ?: 0, it["mute"] == true) }, Join.Style(style["music"] as? String ?: "", (style["loud"] as? Number)?.toFloat() ?: 1f, (style["own"] as? Number)?.toFloat() ?: 1f, style["cut"] as? String ?: ""), { sendEvent("onJoin", mapOf("progress" to it)) }) { uri, words -> promise.give(uri, words) }; Unit }
         Function("joinStop") { Join.cancel(); Unit }
         Function("freeBytes") { StatFs(context.getExternalFilesDir(null)!!.path).availableBytes.toDouble() }
         AsyncFunction("keys") { on: Boolean -> keys.listen(on, appContext.currentActivity) }.runOnQueue(Queues.MAIN)

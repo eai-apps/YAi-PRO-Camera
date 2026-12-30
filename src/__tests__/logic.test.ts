@@ -40,9 +40,9 @@ test('ultra zoom and scenes appear only when the engine can', () => {
     const l = { key: '0', front: false, hidden: false, inner: false, ratio: 1, minZoom: 1, maxZoom: 8, videos: [], slow: [] } as never, p = { phone: '', system: '', pairs: [], pairsKnown: true, lenses: [l] };
     expect(zoomSteps(p, false).map(s => s.zoom)).toEqual([1, 2, 5]); expect(zoomSteps({ ...p, skills: ['over'] }, false).map(s => s.zoom)).toEqual([1, 2, 5, 50]);
     expect(zoomRange(l)).toEqual([1, 8]); expect(zoomRange(l, true)).toEqual([1, 50]);
-    expect(scenesOf(p).map(s => s.id)).toEqual(['auto', 'object', 'macro']); expect(scenesOf({ ...p, skills: ['series', 'trace'] })).toHaveLength(8);
+    expect(scenesOf(p).map(s => s.id)).toEqual(['auto', 'object', 'macro']); expect(scenesOf({ ...p, skills: ['series', 'trace'] })).toHaveLength(8); expect(scenesOf({ ...p, skills: ['pano', 'together'] }).map(s => s.id)).toContain('pano');
 });
 test('paint has the numbers the engine expects', () => {
     expect(retros).toHaveLength(5); for (const f of [...filters, ...retros]) { expect(f.grade).toHaveLength(11); if (f.film) expect(f.film).toHaveLength(16); }
-    const s = { filter: 'none', retro: '', effect: 'none', fxAmount: .5, fxHue: 0 }; expect(paintOf(s)).toEqual({ grade: filters[0].grade }); expect(paintOf({ ...s, retro: 'eight', effect: 'neon' }).fx![0]).toBe(effects.find(e => e.id === 'neon')!.kind);
+    const s = { filter: 'none', retro: '', effect: 'none', fxAmount: .5, fxHue: 0, frame: 'none' }; expect(paintOf(s)).toEqual({ grade: filters[0].grade }); expect(paintOf({ ...s, retro: 'eight', effect: 'neon' }).fx![0]).toBe(effects.find(e => e.id === 'neon')!.kind);
 });

@@ -183,7 +183,7 @@ final class Stage: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate, AVCap
     func stroke(_ p: Plate) -> Stroke { Stroke(plate: p, hold: hold, out: out, flip: p.own && !onScreen && !setup.mirror, tools: onScreen) }
     guard let two else { var s = stroke(plate)
       if let t = tracing, t.count > 0 { s.plate = Plate(y: t.now, c: nil, turn: 0, own: false) } else if look.melt > 0, setup.mode != "slow", found != nil, let f = field { s.soft = f; s.power = 1 }
-      if let l = eye?.lens { s.over = over(l) }; if look.paper { s.place = Painter.window }
+      if let l = eye?.lens { s.over = over(l) }; if look.framed { let w = Float(target.width), h = Float(target.height); s.place = out % 180 != 0 ? look.window(h, w) : look.window(w, h) }
       painter.paint(c, s, look, on: target, clear: true, seconds: seconds); return }
     var a = stroke(look.swapped ? two : plate), b = stroke(look.swapped ? plate : two); let fw = Float(out % 180 != 0 ? target.height : target.width), fh = Float(out % 180 != 0 ? target.width : target.height)
     switch look.layout {
@@ -215,7 +215,7 @@ final class Stage: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate, AVCap
     if !t.enough, now - t.began < t.seconds { return }; tracing = nil; let flip = plate.own && !setup.mirror
     c.addCompletedHandler { _ in self.work.async {
       guard let own = self.painter.queue.makeCommandBuffer() else { t.give(.failure(Trouble("Видеочип занят"))); return }; let lying = t.hold % 180 != 0
-      t.give(Result { try Darkroom.jpeg(width: (lying ? next.height : next.width) / 2 * 2, height: (lying ? next.width : next.height) / 2 * 2, painter: self.painter, commands: own, facts: nil) { target, c in var s = Stroke(plate: Plate(y: next, c: nil, turn: 0, own: false), hold: t.hold, flip: flip); if t.look.paper { s.place = Painter.window }; self.painter.paint(c, s, t.look, on: target, clear: true, seconds: 7) } })
+      t.give(Result { try Darkroom.jpeg(width: (lying ? next.height : next.width) / 2 * 2, height: (lying ? next.width : next.height) / 2 * 2, painter: self.painter, commands: own, facts: nil) { target, c in var s = Stroke(plate: Plate(y: next, c: nil, turn: 0, own: false), hold: t.hold, flip: flip); if t.look.framed { s.place = t.look.window(Float(target.width), Float(target.height)) }; self.painter.paint(c, s, t.look, on: target, clear: true, seconds: 7) } })
     } }
   }
   func traceStop() { work.async { self.tracing?.enough = true } }
@@ -319,7 +319,7 @@ enum Darkroom {
     let plate = Plate(y: t, c: nil, turn: turn, own: [2, 4, 5, 7].contains(way)); var ow = turn % 180 != 0 ? h : w, oh = turn % 180 != 0 ? w : h
     if shape > 0 { let own = Double(max(ow, oh)) / Double(min(ow, oh)); if shape > own { if ow > oh { oh = Int(Double(ow) / shape) } else { ow = Int(Double(oh) / shape) } } else { if ow > oh { ow = Int(Double(oh) * shape) } else { oh = Int(Double(ow) * shape) } } }
     if over > 1.01 { let k = max(1 / Double(over), min(1, 2400 / Double(max(ow, oh)))); ow = Int(Double(ow) * k); oh = Int(Double(oh) * k) }
-    var stroke = Stroke(plate: plate); stroke.over = over; if look.paper { stroke.place = Painter.window }; guard let commands = painter.queue.makeCommandBuffer() else { throw Trouble("Видеочип занят") }
+    var stroke = Stroke(plate: plate); stroke.over = over; if look.framed { stroke.place = look.window(Float(ow), Float(oh)) }; guard let commands = painter.queue.makeCommandBuffer() else { throw Trouble("Видеочип занят") }
     if melt, look.melt > 0, let b = Depth.square(Depth.photo), let tiny = painter.texture(b, 0, .bgra8Unorm), let first = painter.queue.makeCommandBuffer() {
       painter.paint(first, Stroke(plate: plate, whole: true), Look(), on: tiny, clear: true, seconds: 0); first.commit(); first.waitUntilCompleted(); let up = plate.upright, sw = up > 1 ? Int(1440 * up) : 1440, sh = up > 1 ? 1440 : Int(1440 / up), f = try Depth().find(b, aim: aim, still: true)
       if let a = painter.sheet(sw, sh), let s = painter.sheet(sw, sh) { painter.lens(commands, plate, map: f.map, mapHold: 0, focus: f.focus, open: look.melt, field: a, second: s, fine: true); stroke.soft = a; stroke.power = 1 }

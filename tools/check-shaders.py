@@ -22,7 +22,9 @@ def program(fragment):
 flat = 'precision highp float;\nuniform sampler2D uPic;\n'
 plain = 'precision highp float;\n'
 kinds = {'+'.join(k) or 'plain': flat + ''.join(f'#define {x}\n' for x in k) + text['PAINT'] for k in [[], ['SOFT'], ['TOOLS'], ['FX'], ['SOFT', 'TOOLS'], ['SOFT', 'FX'], ['TOOLS', 'FX'], ['SOFT', 'TOOLS', 'FX']]}
-kinds.update({'field': flat + text['FIELD'], 'bokeh': plain + '#define TAPS 48\n' + text['BOKEH'], 'bokeh+': plain + '#define TAPS 176\n' + text['BOKEH'], 'settle': plain + text['SETTLE'], 'merge': flat + text['MERGE'], 'resolve': flat + text['RESOLVE'], 'trace': flat + text['TRACE']})
+kinds.update({'field': flat + text['FIELD'], 'bokeh': plain + '#define TAPS 48\n' + text['BOKEH'], 'bokeh+': plain + '#define TAPS 176\n' + text['BOKEH'], 'settle': plain + text['SETTLE'], 'merge': flat + text['MERGE'], 'resolve': flat + text['RESOLVE'], 'trace': flat + text['TRACE'], 'strip': flat + text['STRIP'], 'mixed': flat + text['MIXED']})
+cut = open(os.path.join(os.path.dirname(__file__), '../modules/pro-engine/android/src/main/java/expo/modules/proengine/Cut.kt'), encoding='utf-8').read()
+kinds['cut'] = re.search(r'const val FRAGMENT = """(.*?)"""', cut, re.S)[1].replace('varying vec2 vAt;', 'varying vec2 vAt;')
 for name, body in kinds.items(): program(body); print('compiled', name)
 
 def texture(a):

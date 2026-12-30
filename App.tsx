@@ -24,7 +24,7 @@ function Main() {
     if (!phone || !loaded) return <View style={{ flex: 1, backgroundColor: '#000', alignItems: 'center', justifyContent: 'center', gap: 14, padding: 30 }}>{problem ? <><T size={15} style={{ textAlign: 'center' }}>{problem}</T><Button label="Попробовать ещё раз" onPress={look}/></> : <ActivityIndicator color="#fff"/>}</View>;
     return <View style={{ flex: 1, backgroundColor: '#000' }}>
         <CameraScreen s={s} patch={update} latest={latest} phone={phone} shown={page === 'camera'} last={last} onShots={() => setPage('shots')} onSettings={() => setPage('settings')} onTaken={uris => show(uris[0])} onBusy={setFilming}/>
-        {page === 'shots' && <Shots onClose={() => setPage('camera')} onChanged={() => show()}/>}
+        {page === 'shots' && <Shots skills={phone.skills} onClose={() => setPage('camera')} onChanged={() => show()}/>}
         {(page === 'settings' || page === 'phone') && <SettingsPage s={s} patch={update} phone={phone} onClose={() => setPage('camera')} onPhone={() => setPage('phone')}/>}
         {page === 'phone' && <PhonePage phone={phone} bad={s.bad} onClose={() => setPage('settings')}/>}
         {page === 'camera' && !filming && <UpdateCard/>}

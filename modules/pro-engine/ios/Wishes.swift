@@ -28,13 +28,22 @@ struct Look {
   static let plain: [Float] = [1, 1, 1, 0, 0, 0, 1, 1, 1, 0, 0]
   var grade = Look.plain, zebra: Float = 0, peak: Float = 0, heat = false, levels = false, melt: Float = 0, layout = "pip", x: Float = 1, y: Float = 0, swapped = false, film = [Float](repeating: 0, count: 16), fx: [Float] = [0, 0, 0]
   var rich: Bool { fx[0] > 0 || film.contains { $0 != 0 } }
-  var paper: Bool { film[14] > 0 }
-  var changed: Bool { graded || rich }
+  /// margins left, bottom, right, top as parts of the short side, colour rgb, shape of the picture
+  var frame = [Float](repeating: 0, count: 8)
+  var framed: Bool { frame.contains { $0 != 0 } }
+  var changed: Bool { graded || rich || framed }
+  /// Where the picture stands inside its frame; the rules are those of Setup.kt.
+  func window(_ w: Float, _ h: Float) -> SIMD4<Float> {
+    let s = min(w, h); var x = frame[0] * s / w, y = frame[1] * s / h, pw = 1 - x - frame[2] * s / w, ph = 1 - y - frame[3] * s / h
+    if frame[7] > 0 { let own = pw * w / (ph * h), to = w > h || frame[7] > 1.9 ? frame[7] : 1 / frame[7]; if own > to { let n = ph * h * to / w; x += (pw - n) / 2; pw = n } else { let n = pw * w / to / h; y += (ph - n) / 2; ph = n } }
+    return SIMD4(x, y, pw, ph)
+  }
   var graded: Bool { grade != Look.plain }
   init(_ m: [String: Any] = [:]) {
     func n(_ k: String, _ d: Float) -> Float { (m[k] as? NSNumber)?.floatValue ?? d }
     if let g = m["grade"] as? [Any], g.count == 11 { grade = g.map { ($0 as? NSNumber)?.floatValue ?? 0 } }
     if let f = m["film"] as? [Any], f.count == 16 { film = f.map { ($0 as? NSNumber)?.floatValue ?? 0 } }; if let f = m["fx"] as? [Any], f.count == 3 { fx = f.map { ($0 as? NSNumber)?.floatValue ?? 0 } }
+    if let f = m["frame"] as? [Any], f.count == 8 { frame = f.map { ($0 as? NSNumber)?.floatValue ?? 0 } } else if film[14] > 0 { frame = [0.06, 0.22, 0.06, 0.06, 0.955, 0.945, 0.915, 0] }
     zebra = n("zebra", 0); peak = n("peak", 0); heat = m["heat"] as? Bool ?? false; levels = m["levels"] as? Bool ?? false; melt = min(1, max(0, n("melt", 0)))
     layout = m["layout"] as? String ?? "pip"; x = min(1, max(0, n("x", 1))); y = min(1, max(0, n("y", 0))); swapped = m["swapped"] as? Bool ?? false
   }

@@ -105,13 +105,19 @@ export const effects: Effect[] = [
     { id: 'star', name: 'Звёзды на огнях', kind: 9 }, { id: 'prism', name: 'Призма', kind: 8 }, { id: 'neon', name: 'Неон', kind: 7 }, { id: 'pencil', name: 'Карандаш', kind: 6 }, { id: 'comic', name: 'Комикс', kind: 10 },
     { id: 'mirror', name: 'Зеркало', kind: 1, fixed: true }, { id: 'kaleido', name: 'Калейдоскоп', kind: 2, fixed: true }, { id: 'pixel', name: 'Пиксели', kind: 11 },
 ];
+export interface Frame { id: string; name: string; frame: number[] }
+const even = (m: number, r: number, g: number, b: number, shape = 0) => [m, m, m, m, r, g, b, shape];
+export const frames: Frame[] = [
+    { id: 'none', name: 'Без рамки', frame: [] }, { id: 'line', name: 'Белая', frame: even(.035, 1, 1, 1) }, { id: 'mat', name: 'Паспарту', frame: even(.11, .97, .96, .93) }, { id: 'card', name: 'Карточка', frame: [.06, .24, .06, .06, .97, .96, .93, 0] }, { id: 'black', name: 'Чёрная', frame: even(.04, .03, .03, .035) },
+    { id: 'gallery', name: 'Галерея', frame: even(.12, .07, .07, .08) }, { id: 'bars', name: 'Кинополосы', frame: even(0, 0, 0, 0.0001, 2.39) }, { id: 'square', name: 'Квадрат', frame: even(.05, 1, 1, 1, 1) }, { id: 'sand', name: 'Песок', frame: even(.07, .87, .78, .65) }, { id: 'rose', name: 'Роза', frame: even(.07, .9, .73, .72) }, { id: 'sea', name: 'Море', frame: even(.07, .25, .44, .52) },
+];
 /** What the engine paints with: a retro camera brings its own film, an effect lies under any of them. */
-export function paintOf(s: { filter: string; retro: string; effect: string; fxAmount: number; fxHue: number }): { grade: number[]; film?: number[]; fx?: number[] } {
-    const f: Filter = retros.find(r => r.id === s.retro) ?? filters.find(x => x.id === s.filter) ?? filters[0], e = effects.find(x => x.id === s.effect);
-    return { grade: f.grade, ...f.film ? { film: f.film } : {}, ...e?.kind ? { fx: [e.kind, s.fxAmount, s.fxHue] } : {} };
+export function paintOf(s: { filter: string; retro: string; effect: string; fxAmount: number; fxHue: number; frame: string }): { grade: number[]; film?: number[]; fx?: number[]; frame?: number[] } {
+    const f: Filter = retros.find(r => r.id === s.retro) ?? filters.find(x => x.id === s.filter) ?? filters[0], e = effects.find(x => x.id === s.effect), edge = frames.find(x => x.id === s.frame)?.frame;
+    return { grade: f.grade, ...f.film ? { film: f.film } : {}, ...e?.kind ? { fx: [e.kind, s.fxAmount, s.fxHue] } : {}, ...edge?.length ? { frame: edge } : {} };
 }
 
-export type SceneId = 'auto' | 'night' | 'land' | 'object' | 'macro' | 'water' | 'lights' | 'crowd';
+export type SceneId = 'auto' | 'night' | 'land' | 'object' | 'macro' | 'pano' | 'together' | 'water' | 'lights' | 'crowd';
 export interface Scene { id: SceneId; name: string; icon: string; words: string; needs?: Skill; series?: number; lift?: number; ev?: number; trace?: Trace; melt?: boolean; close?: boolean; grid?: boolean }
 export const scenes: Scene[] = [
     { id: 'auto', name: 'Авто', icon: 'sparkles-outline', words: '' },
@@ -119,6 +125,8 @@ export const scenes: Scene[] = [
     { id: 'land', name: 'Пейзаж', icon: 'image-outline', words: 'Небо не выгорает, тени светлее: 4 кадра в одном', needs: 'series', series: 4, lift: .9, ev: -2 / 3, grid: true },
     { id: 'object', name: 'Предмет', icon: 'cube-outline', words: 'Коснись предмета: он останется резким, фон размоется', melt: true, grid: true },
     { id: 'macro', name: 'Макро', icon: 'flower-outline', words: 'Подойди ближе и коснись. Не резко — отодвинь телефон немного', close: true },
+    { id: 'pano', name: 'Панорама', icon: 'scan-outline', words: 'Нажми и плавно веди телефон вбок. Ещё раз нажми — готово', needs: 'pano', trace: 'pano' },
+    { id: 'together', name: 'Все вместе', icon: 'people-outline', words: 'Сними друзей, отдай телефон и встань рядом: из двух снимков выйдет один', needs: 'together', trace: 'together' },
     { id: 'water', name: 'Вода', icon: 'water-outline', words: 'Нужен штатив или опора: вода станет шёлковой', needs: 'trace', trace: 'water' },
     { id: 'lights', name: 'Огни', icon: 'car-outline', words: 'Нужен штатив: фары и фонарик рисуют линии', needs: 'trace', trace: 'lights' },
     { id: 'crowd', name: 'Без прохожих', icon: 'walk-outline', words: 'Нужен штатив: кто идёт мимо, исчезнет со снимка', needs: 'trace', trace: 'crowd' },
@@ -129,3 +137,9 @@ export const scenesOf = (p: PhoneFacts) => scenes.filter(s => !s.needs || p.skil
 export const apertures = [1.4, 1.8, 2, 2.8, 4, 5.6, 8, 11, 16];
 export const openOf = (f: number) => 1.4 / f;
 export const apertureName = (f: number) => `f/${String(f).replace('.', ',')}`;
+
+/** Music and splices of a joined film. */
+export const tunes = [{ id: '', name: 'Без музыки' }, { id: 'road', name: 'Дорога' }, { id: 'summer', name: 'Лето' }, { id: 'lofi', name: 'Лоу-фай' }, { id: 'cinema', name: 'Большое кино' }, { id: 'party', name: 'Вечеринка' }, { id: 'neon', name: 'Неон' }, { id: 'sea', name: 'Море' }, { id: 'dream', name: 'Сон' }];
+export const cuts = [{ id: '', name: 'Встык' }, { id: 'black', name: 'Через чёрное' }, { id: 'zoom', name: 'Наезд' }, { id: 'white', name: 'Вспышка' }, { id: 'whip', name: 'Рывок' }, { id: 'spin', name: 'Поворот' }, { id: 'glitch', name: 'Сбой' }];
+/** iPhone passes films into each other in fewer ways so far. */
+export const cutsOf = (skills: Skill[] = []) => skills.includes('cuts') ? cuts : cuts.slice(0, 3);

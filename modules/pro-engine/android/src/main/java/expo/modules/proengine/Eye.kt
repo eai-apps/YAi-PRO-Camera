@@ -67,7 +67,7 @@ internal class Eye(private val manager: CameraManager, private val hand: Handler
         size = when {
             small -> all.filter { shape(it) && it.width <= 1920 }.minByOrNull { abs(it.width - 1280) }
             // A long exposure is painted from the running picture, so it takes the largest one that still runs well.
-            setup.trace.isNotEmpty() -> all.filter { shape(it) && it.width <= 3300 && lens.rate(it) >= 24 }.maxByOrNull { it.width }
+            setup.live -> all.filter { shape(it) && it.width <= 3300 && lens.rate(it) >= 24 }.maxByOrNull { it.width }
             setup.film -> all.firstOrNull { it.width == setup.width && it.height == setup.height } ?: all.filter { shape(it) && it.width <= setup.width }.maxByOrNull { it.width }
             else -> all.filter { shape(it) && it.width <= 1920 }.maxByOrNull { it.width }
         } ?: all.filter { it.width <= 1920 }.maxByOrNull { it.width.toLong() * it.height } ?: all.first()
@@ -82,7 +82,7 @@ internal class Eye(private val manager: CameraManager, private val hand: Handler
         val shape = if (setup.film) size.width.toDouble() / size.height else if (setup.shape > 1.6) 16.0 / 9 else 4.0 / 3
         val jpegs = lens.map?.getOutputSizes(ImageFormat.JPEG)?.toList() ?: return
         val fits = jpegs.filter { abs(it.width.toDouble() / it.height - shape) < .03 }.ifEmpty { jpegs }
-        val photo = (if (setup.film || level == 2 || setup.trace.isNotEmpty()) fits.filter { it.width <= max(size.width, 1920) }.ifEmpty { fits } else fits).maxByOrNull { it.width.toLong() * it.height } ?: return
+        val photo = (if (setup.film || level == 2 || setup.live) fits.filter { it.width <= max(size.width, 1920) }.ifEmpty { fits } else fits).maxByOrNull { it.width.toLong() * it.height } ?: return
         stillSize = photo; still = ImageReader.newInstance(photo.width, photo.height, ImageFormat.JPEG, 3)
         if (setup.dng && !setup.film && lens.raw && level == 0) lens.map.getOutputSizes(ImageFormat.RAW_SENSOR).maxByOrNull { it.width.toLong() * it.height }?.let { negative = ImageReader.newInstance(it.width, it.height, ImageFormat.RAW_SENSOR, 2) }
     }

@@ -10,17 +10,26 @@ import kotlin.math.sin
 /** A small offscreen picture. */
 internal class Sheet(val width: Int, val height: Int, deep: Boolean = false) {
     private val ids = IntArray(2); val texture get() = ids[0]; val frame get() = ids[1]
+    /** Holds more than 256 steps of light; old chips cannot paint into such a picture and get an ordinary one. */
+    val deep: Boolean
     init {
-        G.glGenTextures(1, ids, 0); G.glBindTexture(G.GL_TEXTURE_2D, ids[0]); soften(G.GL_TEXTURE_2D)
-        G.glTexImage2D(G.GL_TEXTURE_2D, 0, G.GL_RGBA, width, height, 0, G.GL_RGBA, if (deep) 0x8D61 /* half floats */ else G.GL_UNSIGNED_BYTE, null)
-        G.glGenFramebuffers(1, ids, 1); G.glBindFramebuffer(G.GL_FRAMEBUFFER, ids[1]); G.glFramebufferTexture2D(G.GL_FRAMEBUFFER, G.GL_COLOR_ATTACHMENT0, G.GL_TEXTURE_2D, ids[0], 0)
-        check(G.glCheckFramebufferStatus(G.GL_FRAMEBUFFER) == G.GL_FRAMEBUFFER_COMPLETE) { "Видеочипу не хватило памяти" }; G.glBindFramebuffer(G.GL_FRAMEBUFFER, 0)
+        G.glGenTextures(1, ids, 0); G.glBindTexture(G.GL_TEXTURE_2D, ids[0]); soften(G.GL_TEXTURE_2D); G.glGenFramebuffers(1, ids, 1); G.glBindFramebuffer(G.GL_FRAMEBUFFER, ids[1])
+        fun works(inside: Int, kind: Int): Boolean { G.glTexImage2D(G.GL_TEXTURE_2D, 0, inside, width, height, 0, G.GL_RGBA, kind, null); G.glFramebufferTexture2D(G.GL_FRAMEBUFFER, G.GL_COLOR_ATTACHMENT0, G.GL_TEXTURE_2D, ids[0], 0); var clean = true; while (G.glGetError() != G.GL_NO_ERROR) clean = false; return clean && G.glCheckFramebufferStatus(G.GL_FRAMEBUFFER) == G.GL_FRAMEBUFFER_COMPLETE }
+        while (G.glGetError() != G.GL_NO_ERROR) Unit
+        // Half floats have one name in the old rules of the chip and another in the new ones.
+        this.deep = deep && (works(G.GL_RGBA, 0x8D61) || works(0x881A, 0x140B)); check(this.deep || works(G.GL_RGBA, G.GL_UNSIGNED_BYTE)) { "Видеочипу не хватило памяти" }; G.glBindFramebuffer(G.GL_FRAMEBUFFER, 0)
     }
     val pixels: ByteBuffer by lazy { ByteBuffer.allocateDirect(width * height * 4).order(ByteOrder.nativeOrder()) }
     fun use() { G.glBindFramebuffer(G.GL_FRAMEBUFFER, frame); G.glViewport(0, 0, width, height) }
     fun read(): ByteBuffer { pixels.rewind(); G.glReadPixels(0, 0, width, height, G.GL_RGBA, G.GL_UNSIGNED_BYTE, pixels); pixels.rewind(); return pixels }
     fun free() { G.glDeleteFramebuffers(1, ids, 1); G.glDeleteTextures(1, ids, 0) }
     companion object { fun soften(kind: Int) { for ((k, v) in listOf(G.GL_TEXTURE_MIN_FILTER to G.GL_LINEAR, G.GL_TEXTURE_MAG_FILTER to G.GL_LINEAR, G.GL_TEXTURE_WRAP_S to G.GL_CLAMP_TO_EDGE, G.GL_TEXTURE_WRAP_T to G.GL_CLAMP_TO_EDGE)) G.glTexParameteri(kind, k, v) } }
+}
+
+/** The newest rules of the video chip that it agrees to: only with them old and new chips alike paint more than 256 steps of light. */
+internal fun chip(display: android.opengl.EGLDisplay, config: android.opengl.EGLConfig?): android.opengl.EGLContext {
+    for (version in intArrayOf(3, 2)) { val c = android.opengl.EGL14.eglCreateContext(display, config, android.opengl.EGL14.EGL_NO_CONTEXT, intArrayOf(android.opengl.EGL14.EGL_CONTEXT_CLIENT_VERSION, version, android.opengl.EGL14.EGL_NONE), 0); if (c != null && c != android.opengl.EGL14.EGL_NO_CONTEXT) return c; android.opengl.EGL14.eglGetError() }
+    return android.opengl.EGL14.EGL_NO_CONTEXT
 }
 
 /** Where and how one picture is painted. All places are counted from the lower left corner, 0..1, as the viewer sees the film. */
@@ -46,7 +55,7 @@ internal class Painter(private val live: Boolean) {
     private fun program(name: String): Int = programs.getOrPut(name) {
         fun shader(type: Int, text: String): Int { val id = G.glCreateShader(type); val ok = IntArray(1); G.glShaderSource(id, text); G.glCompileShader(id); G.glGetShaderiv(id, G.GL_COMPILE_STATUS, ok, 0); check(ok[0] != 0) { "Шейдер $name: ${G.glGetShaderInfoLog(id)}" }; return id }
         val head = (if (live) "#extension GL_OES_EGL_image_external : require\n" else "") + "precision highp float;\nuniform ${if (live) "samplerExternalOES" else "sampler2D"} uPic;\n"
-        val own = when (name) { "field" -> FIELD; "bokeh" -> "precision highp float;\n#define TAPS 48\n$BOKEH"; "bokeh+" -> "precision highp float;\n#define TAPS 176\n$BOKEH"; "settle" -> "precision highp float;\n$SETTLE"; "merge" -> MERGE; "resolve" -> RESOLVE; "trace" -> TRACE; else -> name.split('+').filter { it != "plain" }.joinToString("") { "#define ${it.uppercase()}\n" } + PAINT }
+        val own = when (name) { "field" -> FIELD; "bokeh" -> "precision highp float;\n#define TAPS 48\n$BOKEH"; "bokeh+" -> "precision highp float;\n#define TAPS 176\n$BOKEH"; "settle" -> "precision highp float;\n$SETTLE"; "merge" -> MERGE; "resolve" -> RESOLVE; "trace" -> TRACE; "strip" -> STRIP; "mixed" -> MIXED; else -> name.split('+').filter { it != "plain" }.joinToString("") { "#define ${it.uppercase()}\n" } + PAINT }
         val body = if (name.startsWith("bokeh") || name == "settle") own else head + own
         val id = G.glCreateProgram(); val ok = IntArray(1)
         G.glAttachShader(id, shader(G.GL_VERTEX_SHADER, VERTEX)); G.glAttachShader(id, shader(G.GL_FRAGMENT_SHADER, body))
@@ -96,6 +105,16 @@ internal class Painter(private val live: Boolean) {
         val reach = minOf(second.width, second.height) * REACH; G.glUniform2f(at("uReach"), reach / second.width, reach / second.height); quad()
         // The field has done its work and takes the finished picture.
         val gap = reach * (if (fine) .13f else .25f); field.use(); use("settle"); geometry(s, field.width, field.height); bind(0, G.GL_TEXTURE_2D, second.texture, "uSource"); G.glUniform2f(at("uReach"), gap / field.width, gap / field.height); quad()
+    }
+    /** Lays a frame into the long sheet of a panorama at [place]; [way]: 1 to the right, -1 to the left, 0 the first one. */
+    fun strip(texture: Int, matrix: FloatArray, upright: Float, hold: Int, place: FloatArray, way: Float, sheet: Sheet) {
+        sheet.use(); use("strip"); geometry(Stroke(texture, matrix, upright).apply { whole = true; this.hold = hold; this.place = place }, sheet.width, sheet.height); bind(0, kind, texture, "uPic"); G.glUniform2f(at("uHow"), way, 0f)
+        G.glEnable(G.GL_BLEND); G.glBlendFuncSeparate(G.GL_SRC_ALPHA, G.GL_ONE_MINUS_SRC_ALPHA, G.GL_ONE, G.GL_ONE); quad(); G.glDisable(G.GL_BLEND)
+    }
+    /** The masked part of [other] steps into [first]. */
+    fun mixed(first: Int, matrix: FloatArray, other: Int, otherMatrix: FloatArray, mask: Int, maskHold: Int, gain: FloatArray, result: Sheet) {
+        result.use(); use("mixed"); geometry(Stroke(first, matrix, 1f).apply { whole = true; this.maskHold = maskHold }, result.width, result.height); bind(0, kind, first, "uPic"); bind(1, G.GL_TEXTURE_2D, other, "uOther"); bind(2, G.GL_TEXTURE_2D, mask, "uMask")
+        G.glUniform3f(at("uGain"), gain[0], gain[1], gain[2]); G.glUniformMatrix4fv(at("uOther4"), 1, false, otherMatrix, 0); quad()
     }
     /** One more frame of a long exposure: [past] and the picture make [next]. */
     fun trace(texture: Int, matrix: FloatArray, upright: Float, past: Sheet, next: Sheet, how: Float, count: Int) {
@@ -232,6 +251,10 @@ void main() { vec4 o = texture2D(uSource, vUp); float k = smoothstep(0.03, 0.5, 
 void main() { vec3 c = texture2D(uPic, vTex).rgb; vec3 p = texture2D(uPast, vUp).rgb; float k = 1.0 / uCount; vec3 r;
   if (uCount < 1.5) r = c; else if (uHow.x < 1.5) r = mix(p, c, k); else if (uHow.x < 2.5) { float up = max(c.r, max(c.g, c.b)) - max(p.r, max(p.g, p.b)); r = mix(mix(p, c, k), max(p, c), smoothstep(0.03, 0.12, up)); } else { vec3 s = vec3(max(0.35 / uCount, 0.004)); r = uCount < 8.0 ? mix(p, c, k) : p + clamp(c - p, -s, s); }
   gl_FragColor = vec4(r, 1.0); }"""
+        // A panorama is laid strip by strip: ahead of its middle a frame covers, behind it the earlier frames stay.
+        const val STRIP = """uniform vec2 uHow; varying vec2 vTex; varying vec2 vUp; varying vec2 vAt; varying vec2 vMask; void main() { float x = uHow.x < 0.0 ? 1.0 - vAt.x : vAt.x; gl_FragColor = vec4(texture2D(uPic, vTex).rgb, uHow.x == 0.0 ? 1.0 : smoothstep(0.44, 0.56, x)); }"""
+        // One more person steps into the first photo.
+        const val MIXED = """uniform sampler2D uOther; uniform sampler2D uMask; uniform vec3 uGain; uniform mat4 uOther4; varying vec2 vTex; varying vec2 vUp; varying vec2 vAt; varying vec2 vMask; void main() { vec3 a = texture2D(uPic, vTex).rgb; vec3 b = texture2D(uOther, (uOther4 * vec4(vUp, 0.0, 1.0)).xy).rgb * uGain; gl_FragColor = vec4(mix(a, clamp(b, 0.0, 1.0), smoothstep(0.1, 0.9, texture2D(uMask, vMask).r)), 1.0); }"""
         // Night: many frames become one. What moved since the first frame weighs little and leaves no ghosts.
         const val MERGE = """uniform sampler2D uFirst; uniform vec2 uShift; uniform vec2 uStep; uniform float uStrict; varying vec2 vTex; varying vec2 vUp; varying vec2 vAt; varying vec2 vMask;
 vec3 around(sampler2D t, vec2 p) { return (texture2D(t, p).rgb * 2.0 + texture2D(t, p + uStep).rgb + texture2D(t, p - uStep).rgb + texture2D(t, p + vec2(uStep.x, -uStep.y)).rgb + texture2D(t, p + vec2(-uStep.x, uStep.y)).rgb) / 6.0; }
