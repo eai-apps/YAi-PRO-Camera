@@ -1,450 +1,597 @@
-12-30 22:38:40.193  2673  2673 I GAv4    :   adb shell setprop log.tag.GAv4 DEBUG
-12-30 22:38:41.163  2768  2768 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-30 22:38:41.174  2768  2768 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
-12-30 22:38:41.174  2768  2768 I AndroidRuntime: Using default boot image
-12-30 22:38:41.174  2768  2768 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
-12-30 22:38:41.174  2768  2768 I AndroidRuntime: Leaving lock profiling enabled
-12-30 22:38:41.174  2768  2768 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
-12-30 22:38:41.374  2768  2768 D AndroidRuntime: Calling main entry com.android.commands.input.Input
-12-30 22:38:41.587  2768  2768 D AndroidRuntime: Shutting down VM
-12-30 22:38:41.771  2387  2617 E libc    : Access denied finding property "net.radio0.dns1"
-12-30 22:38:41.771  2387  2617 E libc    : Access denied finding property "net.radio0.dns2"
-12-30 22:38:42.877  2857  2857 D StrictMode: 	at libcore.io.BlockGuardOs.mkdir(BlockGuardOs.java:233)
-12-30 22:38:42.877  2857  2857 D StrictMode: 	at libcore.io.ForwardingOs.mkdir(ForwardingOs.java:157)
-12-30 22:38:42.878  2857  2857 D StrictMode: 	at libcore.io.BlockGuardOs.chmod(BlockGuardOs.java:76)
-12-30 22:38:42.878  2857  2857 D StrictMode: 	at libcore.io.ForwardingOs.chmod(ForwardingOs.java:86)
-12-30 22:38:42.988  3142  3230 W libc    : Unable to set property "qemu.gles" to "1": error code: 0x18
-12-30 22:38:43.261  2642  3367 W libc    : Unable to set property "qemu.gles" to "1": connection failed; errno=13 (Permission denied)
-12-30 22:38:44.269  3186  3592 W libc    : Unable to set property "qemu.gles" to "1": connection failed; errno=13 (Permission denied)
-12-30 22:38:45.517  3643  3785 I GAv4    :   adb shell setprop log.tag.GAv4 DEBUG
-12-30 22:38:48.474  4082  4082 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-30 22:38:48.476  4082  4082 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
-12-30 22:38:48.476  4082  4082 I AndroidRuntime: Using default boot image
-12-30 22:38:48.476  4082  4082 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
-12-30 22:38:48.476  4082  4082 I AndroidRuntime: Leaving lock profiling enabled
-12-30 22:38:48.476  4082  4082 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
-12-30 22:38:48.619  4082  4082 D AndroidRuntime: Calling main entry com.android.commands.am.Am
-12-30 22:38:48.805  4052  4093 E GEL_DELAYED_EVENT_DEBUG: Failed delayed event dispatch, no dispatchers.
-12-30 22:38:48.923  2141  2192 E BackupHelper: 	at libcore.io.IoBridge.open(IoBridge.java:496)
-12-30 22:38:48.923  2141  2192 E BackupHelper: 	at libcore.io.Linux.open(Native Method)
-12-30 22:38:48.923  2141  2192 E BackupHelper: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:167)
-12-30 22:38:48.923  2141  2192 E BackupHelper: 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:252)
-12-30 22:38:48.923  2141  2192 E BackupHelper: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:167)
-12-30 22:38:48.923  2141  2192 E BackupHelper: 	at libcore.io.IoBridge.open(IoBridge.java:482)
-12-30 22:38:49.244  4125  4199 W libc    : Unable to set property "qemu.gles" to "1": connection failed; errno=13 (Permission denied)
-12-30 22:38:49.343  4125  4192 I ProTest : lenses [{key=0, front=false, hidden=false, inner=false, ratio=1.0, focal35=54.087501525878906, aperture=2.799999952316284, level=full, manual=true, minIso=100, maxIso=1600, minNs=1000.0, maxNs=3.0E8, near=20.0, kelvin=true, flat=true, raw=false, ten=false, steady=false, optical=false, torch=false, minEv=0.0, maxEv=0.0, minZoom=1.0, maxZoom=10.0, photoW=19
-12-30 22:38:49.372  1716  1845 E libc    : Access denied finding property "ro.camera.req.fmq.size"
-12-30 22:38:49.372  1716  1845 E libc    : Access denied finding property "ro.camera.res.fmq.size"
-12-30 22:38:49.570  4125  4199 I ProTest : {kind=ready, lens=0, width=1280, height=720, photoWidth=1920, photoHeight=1080, photo=true, raw=false}
-12-30 22:38:52.179  2533  2533 W gle.android.gm: Long monitor contention with owner queued-work-looper (2615) at java.io.FileDescriptor libcore.io.Linux.open(java.lang.String, int, int)(Linux.java:-2) waiters=0 in void android.app.QueuedWork.processPendingWork() for 113ms
-12-30 22:38:52.605  1957  4079 W FastPrintWriter: 	at libcore.io.IoBridge.write(IoBridge.java:544)
-12-30 22:38:52.605  1957  4079 W FastPrintWriter: 	at libcore.io.Linux.writeBytes(Native Method)
-12-30 22:38:52.605  1957  4079 W FastPrintWriter: 	at libcore.io.Linux.write(Linux.java:294)
-12-30 22:38:52.605  1957  4079 W FastPrintWriter: 	at libcore.io.ForwardingOs.write(ForwardingOs.java:241)
-12-30 22:38:52.605  1957  4079 W FastPrintWriter: 	at libcore.io.BlockGuardOs.write(BlockGuardOs.java:416)
-12-30 22:38:52.605  1957  4079 W FastPrintWriter: 	at libcore.io.IoBridge.write(IoBridge.java:539)
-12-30 22:38:53.294  4282  4299 W libc    : Unable to set property "qemu.gles" to "1": connection failed; errno=13 (Permission denied)
-12-30 22:38:53.839  3186  3494 E LocalNetworkId: 	at libcore.io.IoBridge.open(IoBridge.java:496)
-12-30 22:38:53.839  3186  3494 E LocalNetworkId: 	at libcore.io.Linux.open(Native Method)
-12-30 22:38:53.839  3186  3494 E LocalNetworkId: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:167)
-12-30 22:38:53.839  3186  3494 E LocalNetworkId: 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:252)
-12-30 22:38:53.839  3186  3494 E LocalNetworkId: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:167)
-12-30 22:38:53.839  3186  3494 E LocalNetworkId: 	at libcore.io.IoBridge.open(IoBridge.java:482)
-12-30 22:38:56.279  2533  3984 W libc    : Unable to set property "qemu.gles" to "1": connection failed; errno=13 (Permission denied)
-12-30 22:39:00.300  1957  2957 W FastPrintWriter: 	at libcore.io.IoBridge.write(IoBridge.java:544)
-12-30 22:39:00.300  1957  2957 W FastPrintWriter: 	at libcore.io.Linux.writeBytes(Native Method)
-12-30 22:39:00.300  1957  2957 W FastPrintWriter: 	at libcore.io.Linux.write(Linux.java:294)
-12-30 22:39:00.300  1957  2957 W FastPrintWriter: 	at libcore.io.ForwardingOs.write(ForwardingOs.java:241)
-12-30 22:39:00.300  1957  2957 W FastPrintWriter: 	at libcore.io.BlockGuardOs.write(BlockGuardOs.java:416)
-12-30 22:39:00.300  1957  2957 W FastPrintWriter: 	at libcore.io.IoBridge.write(IoBridge.java:539)
-12-30 22:39:04.661  4125  4192 I ProTest : film 5913 ms 1280x720 turn 90 sound false frames 3
-12-30 22:39:06.183  4962  5020 E CarrierServices: 	libcore.io.IoBridge.open(IoBridge.java:496)
-12-30 22:39:06.189  4962  4962 W RcsProvisioning: 	at libcore.io.IoBridge.open(IoBridge.java:496)
-12-30 22:39:06.189  4962  4962 W RcsProvisioning: 	at libcore.io.Linux.open(Native Method)
-12-30 22:39:06.189  4962  4962 W RcsProvisioning: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:167)
-12-30 22:39:06.189  4962  4962 W RcsProvisioning: 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:252)
-12-30 22:39:06.189  4962  4962 W RcsProvisioning: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:167)
-12-30 22:39:06.189  4962  4962 W RcsProvisioning: 	at libcore.io.IoBridge.open(IoBridge.java:482)
-12-30 22:39:06.608  4672  4959 W RcsProvisioning: 	at libcore.io.IoBridge.open(IoBridge.java:496)
-12-30 22:39:06.608  4672  4959 W RcsProvisioning: 	at libcore.io.Linux.open(Native Method)
-12-30 22:39:06.608  4672  4959 W RcsProvisioning: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:167)
-12-30 22:39:06.608  4672  4959 W RcsProvisioning: 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:252)
-12-30 22:39:06.608  4672  4959 W RcsProvisioning: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:167)
-12-30 22:39:06.608  4672  4959 W RcsProvisioning: 	at libcore.io.IoBridge.open(IoBridge.java:482)
-12-30 22:39:07.008  4672  4959 W RcsProvisioning: 	at libcore.io.IoBridge.open(IoBridge.java:496)
-12-30 22:39:07.008  4672  4959 W RcsProvisioning: 	at libcore.io.Linux.open(Native Method)
-12-30 22:39:07.008  4672  4959 W RcsProvisioning: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:167)
-12-30 22:39:07.008  4672  4959 W RcsProvisioning: 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:252)
-12-30 22:39:07.008  4672  4959 W RcsProvisioning: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:167)
-12-30 22:39:07.008  4672  4959 W RcsProvisioning: 	at libcore.io.IoBridge.open(IoBridge.java:482)
-12-30 22:39:07.113  4672  4959 E BugleRcsEngine: 	libcore.io.IoBridge.open(IoBridge.java:496)
-12-30 22:39:07.426  4672  4959 W RcsProvisioning: 	at libcore.io.IoBridge.open(IoBridge.java:496)
-12-30 22:39:07.426  4672  4959 W RcsProvisioning: 	at libcore.io.Linux.open(Native Method)
-12-30 22:39:07.426  4672  4959 W RcsProvisioning: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:167)
-12-30 22:39:07.426  4672  4959 W RcsProvisioning: 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:252)
-12-30 22:39:07.426  4672  4959 W RcsProvisioning: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:167)
-12-30 22:39:07.426  4672  4959 W RcsProvisioning: 	at libcore.io.IoBridge.open(IoBridge.java:482)
-12-30 22:39:07.687  4672  4959 W RcsProvisioning: 	at libcore.io.IoBridge.open(IoBridge.java:496)
-12-30 22:39:07.687  4672  4959 W RcsProvisioning: 	at libcore.io.Linux.open(Native Method)
-12-30 22:39:07.687  4672  4959 W RcsProvisioning: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:167)
-12-30 22:39:07.687  4672  4959 W RcsProvisioning: 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:252)
-12-30 22:39:07.687  4672  4959 W RcsProvisioning: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:167)
-12-30 22:39:07.687  4672  4959 W RcsProvisioning: 	at libcore.io.IoBridge.open(IoBridge.java:482)
-12-30 22:39:07.953  4962  4962 W RcsProvisioning: 	at libcore.io.IoBridge.open(IoBridge.java:496)
-12-30 22:39:07.953  4962  4962 W RcsProvisioning: 	at libcore.io.Linux.open(Native Method)
-12-30 22:39:07.953  4962  4962 W RcsProvisioning: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:167)
-12-30 22:39:07.953  4962  4962 W RcsProvisioning: 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:252)
-12-30 22:39:07.953  4962  4962 W RcsProvisioning: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:167)
-12-30 22:39:07.953  4962  4962 W RcsProvisioning: 	at libcore.io.IoBridge.open(IoBridge.java:482)
-12-30 22:39:09.674  5317  5360 W libc    : Unable to set property "qemu.gles" to "1": connection failed; errno=13 (Permission denied)
-12-30 22:39:10.556  4125  4192 I ProTest : lenses [{key=0, front=false, hidden=false, inner=false, ratio=1.0, focal35=54.087501525878906, aperture=2.799999952316284, level=full, manual=true, minIso=100, maxIso=1600, minNs=1000.0, maxNs=3.0E8, near=20.0, kelvin=true, flat=true, raw=false, ten=false, steady=false, optical=false, torch=false, minEv=0.0, maxEv=0.0, minZoom=1.0, maxZoom=10.0, photoW=19
-12-30 22:39:10.583  1716  1845 E libc    : Access denied finding property "ro.camera.req.fmq.size"
-12-30 22:39:10.583  1716  1845 E libc    : Access denied finding property "ro.camera.res.fmq.size"
-12-30 22:39:10.713  4125  5422 I ProTest : {kind=ready, lens=0, width=1280, height=720, photoWidth=1920, photoHeight=1080, photo=true, raw=false}
-12-30 22:39:10.949  5489  5489 I GAv4    :   adb shell setprop log.tag.GAv4 DEBUG
-12-30 22:39:11.734  4672  5370 W RcsProvisioning: 	at libcore.io.IoBridge.open(IoBridge.java:496)
-12-30 22:39:11.734  4672  5370 W RcsProvisioning: 	at libcore.io.Linux.open(Native Method)
-12-30 22:39:11.734  4672  5370 W RcsProvisioning: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:167)
-12-30 22:39:11.734  4672  5370 W RcsProvisioning: 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:252)
-12-30 22:39:11.734  4672  5370 W RcsProvisioning: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:167)
-12-30 22:39:11.734  4672  5370 W RcsProvisioning: 	at libcore.io.IoBridge.open(IoBridge.java:482)
-12-30 22:39:11.953  4672  5370 W RcsProvisioning: 	at libcore.io.IoBridge.open(IoBridge.java:496)
-12-30 22:39:11.953  4672  5370 W RcsProvisioning: 	at libcore.io.Linux.open(Native Method)
-12-30 22:39:11.953  4672  5370 W RcsProvisioning: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:167)
-12-30 22:39:11.953  4672  5370 W RcsProvisioning: 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:252)
-12-30 22:39:11.953  4672  5370 W RcsProvisioning: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:167)
-12-30 22:39:11.953  4672  5370 W RcsProvisioning: 	at libcore.io.IoBridge.open(IoBridge.java:482)
-12-30 22:39:12.054  4672  5370 E BugleRcsEngine: 	libcore.io.IoBridge.open(IoBridge.java:496)
-12-30 22:39:12.157  4672  5370 W RcsProvisioning: 	at libcore.io.IoBridge.open(IoBridge.java:496)
-12-30 22:39:12.157  4672  5370 W RcsProvisioning: 	at libcore.io.Linux.open(Native Method)
-12-30 22:39:12.157  4672  5370 W RcsProvisioning: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:167)
-12-30 22:39:12.157  4672  5370 W RcsProvisioning: 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:252)
-12-30 22:39:12.157  4672  5370 W RcsProvisioning: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:167)
-12-30 22:39:12.157  4672  5370 W RcsProvisioning: 	at libcore.io.IoBridge.open(IoBridge.java:482)
-12-30 22:39:12.280  4672  5370 W RcsProvisioning: 	at libcore.io.IoBridge.open(IoBridge.java:496)
-12-30 22:39:12.280  4672  5370 W RcsProvisioning: 	at libcore.io.Linux.open(Native Method)
-12-30 22:39:12.280  4672  5370 W RcsProvisioning: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:167)
-12-30 22:39:12.280  4672  5370 W RcsProvisioning: 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:252)
-12-30 22:39:12.280  4672  5370 W RcsProvisioning: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:167)
-12-30 22:39:12.280  4672  5370 W RcsProvisioning: 	at libcore.io.IoBridge.open(IoBridge.java:482)
-12-30 22:39:12.705  4672  4809 W RcsProvisioning: 	at libcore.io.IoBridge.open(IoBridge.java:496)
-12-30 22:39:12.705  4672  4809 W RcsProvisioning: 	at libcore.io.Linux.open(Native Method)
-12-30 22:39:12.705  4672  4809 W RcsProvisioning: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:167)
-12-30 22:39:12.705  4672  4809 W RcsProvisioning: 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:252)
-12-30 22:39:12.705  4672  4809 W RcsProvisioning: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:167)
-12-30 22:39:12.705  4672  4809 W RcsProvisioning: 	at libcore.io.IoBridge.open(IoBridge.java:482)
-12-30 22:39:12.862  5741  5741 I GAv4    :   adb shell setprop log.tag.GAv4 DEBUG
-12-30 22:39:13.018  4672  4809 W RcsProvisioning: 	at libcore.io.IoBridge.open(IoBridge.java:496)
-12-30 22:39:13.018  4672  4809 W RcsProvisioning: 	at libcore.io.Linux.open(Native Method)
-12-30 22:39:13.018  4672  4809 W RcsProvisioning: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:167)
-12-30 22:39:13.018  4672  4809 W RcsProvisioning: 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:252)
-12-30 22:39:13.018  4672  4809 W RcsProvisioning: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:167)
-12-30 22:39:13.018  4672  4809 W RcsProvisioning: 	at libcore.io.IoBridge.open(IoBridge.java:482)
-12-30 22:39:13.156  4672  4809 E BugleRcsEngine: 	libcore.io.IoBridge.open(IoBridge.java:496)
-12-30 22:39:13.404  4672  4809 W RcsProvisioning: 	at libcore.io.IoBridge.open(IoBridge.java:496)
-12-30 22:39:13.404  4672  4809 W RcsProvisioning: 	at libcore.io.Linux.open(Native Method)
-12-30 22:39:13.404  4672  4809 W RcsProvisioning: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:167)
-12-30 22:39:13.404  4672  4809 W RcsProvisioning: 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:252)
-12-30 22:39:13.404  4672  4809 W RcsProvisioning: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:167)
-12-30 22:39:13.404  4672  4809 W RcsProvisioning: 	at libcore.io.IoBridge.open(IoBridge.java:482)
-12-30 22:39:13.609  4672  4809 W RcsProvisioning: 	at libcore.io.IoBridge.open(IoBridge.java:496)
-12-30 22:39:13.609  4672  4809 W RcsProvisioning: 	at libcore.io.Linux.open(Native Method)
-12-30 22:39:13.609  4672  4809 W RcsProvisioning: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:167)
-12-30 22:39:13.609  4672  4809 W RcsProvisioning: 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:252)
-12-30 22:39:13.609  4672  4809 W RcsProvisioning: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:167)
-12-30 22:39:13.609  4672  4809 W RcsProvisioning: 	at libcore.io.IoBridge.open(IoBridge.java:482)
-12-30 22:39:15.178  4125  4192 I ProTest : film 667 ms 1280x720 turn 90 sound false frames 20
-12-30 22:39:15.377  4125  4192 I ProTest : lenses [{key=0, front=false, hidden=false, inner=false, ratio=1.0, focal35=54.087501525878906, aperture=2.799999952316284, level=full, manual=true, minIso=100, maxIso=1600, minNs=1000.0, maxNs=3.0E8, near=20.0, kelvin=true, flat=true, raw=false, ten=false, steady=false, optical=false, torch=false, minEv=0.0, maxEv=0.0, minZoom=1.0, maxZoom=10.0, photoW=19
-12-30 22:39:15.415  6084  6124 E GEL_DELAYED_EVENT_DEBUG: Failed delayed event dispatch, no dispatchers.
-12-30 22:39:15.425  1716  1845 E libc    : Access denied finding property "ro.camera.req.fmq.size"
-12-30 22:39:15.425  1716  1845 E libc    : Access denied finding property "ro.camera.res.fmq.size"
-12-30 22:39:15.533  4125  6135 I ProTest : {kind=ready, lens=0, width=1280, height=720, photoWidth=1920, photoHeight=1080, photo=true, raw=false}
-12-30 22:39:15.969  6084  6122 W android.youtub: Long monitor contention with owner yt-background1-9 (6136) at int libcore.io.Linux.readBytes(java.io.FileDescriptor, java.lang.Object, int, int)(Linux.java:-2) waiters=0 in java.lang.Object dov.a() for 151ms
-12-30 22:39:15.969  6084  6157 W android.youtub: Long monitor contention with owner yt-background1-9 (6136) at int libcore.io.Linux.readBytes(java.io.FileDescriptor, java.lang.Object, int, int)(Linux.java:-2) waiters=2 in java.lang.Object dov.a() for 149ms
-12-30 22:39:18.056  6472  6519 W libc    : Unable to set property "qemu.gles" to "1": connection failed; errno=13 (Permission denied)
-12-30 22:39:18.163  1716  4398 E libc    : Access denied finding property "ro.camera.req.fmq.size"
-12-30 22:39:18.164  1716  4398 E libc    : Access denied finding property "ro.camera.res.fmq.size"
-12-30 22:39:18.276  4125  6135 I ProTest : {kind=ready, lens=1, width=1280, height=720, photoWidth=1920, photoHeight=1080, photo=true, raw=false}
-12-30 22:39:20.454  4125  4192 I ProTest : film 4684 ms 1280x720 turn 90 sound false frames 96
-12-30 22:39:20.643  4125  4192 I ProTest : lenses [{key=0, front=false, hidden=false, inner=false, ratio=1.0, focal35=54.087501525878906, aperture=2.799999952316284, level=full, manual=true, minIso=100, maxIso=1600, minNs=1000.0, maxNs=3.0E8, near=20.0, kelvin=true, flat=true, raw=false, ten=false, steady=false, optical=false, torch=false, minEv=0.0, maxEv=0.0, minZoom=1.0, maxZoom=10.0, photoW=19
-12-30 22:39:20.681  1716  1845 E libc    : Access denied finding property "ro.camera.req.fmq.size"
-12-30 22:39:20.681  1716  1845 E libc    : Access denied finding property "ro.camera.res.fmq.size"
-12-30 22:39:20.789  4125  6764 I ProTest : {kind=ready, lens=0, width=1280, height=720, photoWidth=1920, photoHeight=1080, photo=true, raw=false}
-12-30 22:39:22.058  3186  3583 E LocalNetworkId: 	at libcore.io.IoBridge.open(IoBridge.java:496)
-12-30 22:39:22.058  3186  3583 E LocalNetworkId: 	at libcore.io.Linux.open(Native Method)
-12-30 22:39:22.058  3186  3583 E LocalNetworkId: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:167)
-12-30 22:39:22.058  3186  3583 E LocalNetworkId: 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:252)
-12-30 22:39:22.058  3186  3583 E LocalNetworkId: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:167)
-12-30 22:39:22.058  3186  3583 E LocalNetworkId: 	at libcore.io.IoBridge.open(IoBridge.java:482)
-12-30 22:39:23.155  4125  4192 I ProTest : film 2254 ms 1280x720 turn 0 sound false frames 54
-12-30 22:39:23.352  4125  4192 I ProTest : lenses [{key=0, front=false, hidden=false, inner=false, ratio=1.0, focal35=54.087501525878906, aperture=2.799999952316284, level=full, manual=true, minIso=100, maxIso=1600, minNs=1000.0, maxNs=3.0E8, near=20.0, kelvin=true, flat=true, raw=false, ten=false, steady=false, optical=false, torch=false, minEv=0.0, maxEv=0.0, minZoom=1.0, maxZoom=10.0, photoW=19
-12-30 22:39:23.376  4125  4192 I ProTest : lenses [{key=0, front=false, hidden=false, inner=false, ratio=1.0, focal35=54.087501525878906, aperture=2.799999952316284, level=full, manual=true, minIso=100, maxIso=1600, minNs=1000.0, maxNs=3.0E8, near=20.0, kelvin=true, flat=true, raw=false, ten=false, steady=false, optical=false, torch=false, minEv=0.0, maxEv=0.0, minZoom=1.0, maxZoom=10.0, photoW=19
-12-30 22:39:23.402  1716  1845 E libc    : Access denied finding property "ro.camera.req.fmq.size"
-12-30 22:39:23.402  1716  1845 E libc    : Access denied finding property "ro.camera.res.fmq.size"
-12-30 22:39:23.514  4125  6957 I ProTest : {kind=ready, lens=0, width=1280, height=720, photoWidth=1920, photoHeight=1080, photo=true, raw=false}
-12-30 22:39:28.528  7405  7434 I GAv4    :   adb shell setprop log.tag.GAv4 DEBUG
-12-30 22:40:15.276  4125  4192 I ProTest : film 2291 ms 1280x720 turn 90 sound false frames 51
-12-30 22:40:15.285  4125  4192 I ProTest : film 2044 ms 1280x720 turn 90 sound false frames 45
-12-30 22:40:15.299  4125  4192 I ProTest : film 4342 ms 1280x720 turn 90 sound true frames 88
-12-30 22:40:15.480  4125  4192 I ProTest : lenses [{key=0, front=false, hidden=false, inner=false, ratio=1.0, focal35=54.087501525878906, aperture=2.799999952316284, level=full, manual=true, minIso=100, maxIso=1600, minNs=1000.0, maxNs=3.0E8, near=20.0, kelvin=true, flat=true, raw=false, ten=false, steady=false, optical=false, torch=false, minEv=0.0, maxEv=0.0, minZoom=1.0, maxZoom=10.0, photoW=19
-12-30 22:40:15.495  1716  4211 E libc    : Access denied finding property "ro.camera.req.fmq.size"
-12-30 22:40:15.495  1716  4211 E libc    : Access denied finding property "ro.camera.res.fmq.size"
-12-30 22:40:15.598  4125  7999 I ProTest : {kind=ready, lens=0, width=1280, height=720, photoWidth=1920, photoHeight=1080, photo=true, raw=false}
-12-30 22:40:17.906  4125  7999 I ProTest : {kind=stopped, message=, uris=[content://media/external/video/media/20]}
-12-30 22:40:18.048  4125  4192 I ProTest : film 2192 ms 1280x720 turn 90 sound false frames 54
-12-30 22:40:18.909  3186  6855 E LocalNetworkId: 	at libcore.io.IoBridge.open(IoBridge.java:496)
-12-30 22:40:18.909  3186  6855 E LocalNetworkId: 	at libcore.io.Linux.open(Native Method)
-12-30 22:40:18.909  3186  6855 E LocalNetworkId: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:167)
-12-30 22:40:18.909  3186  6855 E LocalNetworkId: 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:252)
-12-30 22:40:18.909  3186  6855 E LocalNetworkId: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:167)
-12-30 22:40:18.909  3186  6855 E LocalNetworkId: 	at libcore.io.IoBridge.open(IoBridge.java:482)
-12-30 22:40:21.092  4125  4192 I ProTest : lenses [{key=0, front=false, hidden=false, inner=false, ratio=1.0, focal35=54.087501525878906, aperture=2.799999952316284, level=full, manual=true, minIso=100, maxIso=1600, minNs=1000.0, maxNs=3.0E8, near=20.0, kelvin=true, flat=true, raw=false, ten=false, steady=false, optical=false, torch=false, minEv=0.0, maxEv=0.0, minZoom=1.0, maxZoom=10.0, photoW=19
-12-30 22:40:21.114  4125  4192 I ProTest : lenses [{key=0, front=false, hidden=false, inner=false, ratio=1.0, focal35=54.087501525878906, aperture=2.799999952316284, level=full, manual=true, minIso=100, maxIso=1600, minNs=1000.0, maxNs=3.0E8, near=20.0, kelvin=true, flat=true, raw=false, ten=false, steady=false, optical=false, torch=false, minEv=0.0, maxEv=0.0, minZoom=1.0, maxZoom=10.0, photoW=19
-12-30 22:40:21.139  1716  4211 E libc    : Access denied finding property "ro.camera.req.fmq.size"
-12-30 22:40:21.139  1716  4211 E libc    : Access denied finding property "ro.camera.res.fmq.size"
-12-30 22:40:21.241  4125  8254 I ProTest : {kind=ready, lens=0, width=640, height=480, photoWidth=640, photoHeight=480, photo=true, raw=false}
-12-30 22:40:21.469  4125  8254 W ProEngine: trace
-12-30 22:40:21.469  4125  8254 W ProEngine: java.lang.IllegalStateException: Видеочипу не хватило памяти
-12-30 22:40:21.469  4125  8254 W ProEngine: 	at expo.modules.proengine.Sheet.<init>(Painter.kt:17)
-12-30 22:40:21.469  4125  8254 W ProEngine: 	at expo.modules.proengine.Stage.photo$lambda$82(Stage.kt:271)
-12-30 22:40:21.469  4125  8254 W ProEngine: 	at expo.modules.proengine.Stage$$ExternalSyntheticLambda28.run(D8$$SyntheticClass:0)
-12-30 22:40:21.469  4125  8254 W ProEngine: 	at android.os.Handler.handleCallback(Handler.java:883)
-12-30 22:40:21.469  4125  8254 W ProEngine: 	at android.os.Handler.dispatchMessage(Handler.java:100)
-12-30 22:40:21.469  4125  8254 W ProEngine: 	at android.os.Looper.loop(Looper.java:214)
-12-30 22:40:21.469  4125  8254 W ProEngine: 	at android.os.HandlerThread.run(HandlerThread.java:67)
-12-30 22:40:21.642  4125  4192 I ProTest : lenses [{key=0, front=false, hidden=false, inner=false, ratio=1.0, focal35=54.087501525878906, aperture=2.799999952316284, level=full, manual=true, minIso=100, maxIso=1600, minNs=1000.0, maxNs=3.0E8, near=20.0, kelvin=true, flat=true, raw=false, ten=false, steady=false, optical=false, torch=false, minEv=0.0, maxEv=0.0, minZoom=1.0, maxZoom=10.0, photoW=19
-12-30 22:40:21.663  1716  4211 E libc    : Access denied finding property "ro.camera.req.fmq.size"
-12-30 22:40:21.663  1716  4211 E libc    : Access denied finding property "ro.camera.res.fmq.size"
-12-30 22:40:21.775  4125  8263 I ProTest : {kind=ready, lens=0, width=1280, height=720, photoWidth=1920, photoHeight=1080, photo=true, raw=false}
-12-30 22:40:32.499  4125  4192 I ProTest : film 5040 ms 1280x720 turn 90 sound true frames 147
-12-30 22:40:32.713  4125  4192 I ProTest : lenses [{key=0, front=false, hidden=false, inner=false, ratio=1.0, focal35=54.087501525878906, aperture=2.799999952316284, level=full, manual=true, minIso=100, maxIso=1600, minNs=1000.0, maxNs=3.0E8, near=20.0, kelvin=true, flat=true, raw=false, ten=false, steady=false, optical=false, torch=false, minEv=0.0, maxEv=0.0, minZoom=1.0, maxZoom=10.0, photoW=19
-12-30 22:40:33.094  4125  4192 I ProTest : depth ball 0.9798398 wall 0.007843138 in 177 ms
-12-30 22:40:33.111  4082  4082 D AndroidRuntime: Shutting down VM
-12-30 22:40:40.368  8889  8914 W libc    : Unable to set property "qemu.gles" to "1": connection failed; errno=13 (Permission denied)
-12-30 22:40:40.513  8889  8919 I ReactNativeJS: Running "main"
-12-30 22:40:42.409  1716  4211 E libc    : Access denied finding property "ro.camera.req.fmq.size"
-12-30 22:40:42.409  1716  4211 E libc    : Access denied finding property "ro.camera.res.fmq.size"
-12-30 22:40:48.866  8962  8962 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
-12-30 22:40:48.872  8962  8962 I AndroidRuntime: Using default boot image
-12-30 22:40:48.872  8962  8962 I AndroidRuntime: Leaving lock profiling enabled
-12-30 22:40:48.995  8962  8962 D AndroidRuntime: Calling main entry com.android.commands.am.Am
-12-30 22:40:49.327  8962  8962 D AndroidRuntime: Shutting down VM
-12-30 22:40:49.713  9007  9007 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
-12-30 22:40:49.715  9007  9007 I AndroidRuntime: Using default boot image
-12-30 22:40:49.715  9007  9007 I AndroidRuntime: Leaving lock profiling enabled
-12-30 22:40:49.788  9007  9007 D AndroidRuntime: Calling main entry com.android.commands.am.Am
-12-30 22:40:49.959  9007  9007 D AndroidRuntime: Shutting down VM
-12-30 22:40:50.115  9047  9047 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
-12-30 22:40:50.117  9047  9047 I AndroidRuntime: Using default boot image
-12-30 22:40:50.117  9047  9047 I AndroidRuntime: Leaving lock profiling enabled
-12-30 22:40:50.196  9047  9047 D AndroidRuntime: Calling main entry com.android.commands.input.Input
-12-30 22:40:50.208  9047  9047 D AndroidRuntime: Shutting down VM
-12-30 22:40:51.751  9068  9068 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
-12-30 22:40:51.755  9068  9068 I AndroidRuntime: Using default boot image
-12-30 22:40:51.755  9068  9068 I AndroidRuntime: Leaving lock profiling enabled
-12-30 22:40:51.838  9068  9068 D AndroidRuntime: Calling main entry com.android.commands.am.Am
-12-30 22:40:52.294  9068  9068 D AndroidRuntime: Shutting down VM
-12-30 22:40:52.445  9107  9107 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
-12-30 22:40:52.446  9107  9107 I AndroidRuntime: Using default boot image
-12-30 22:40:52.446  9107  9107 I AndroidRuntime: Leaving lock profiling enabled
-12-30 22:40:52.513  9107  9107 D AndroidRuntime: Calling main entry com.android.commands.input.Input
-12-30 22:40:52.527  9107  9107 D AndroidRuntime: Shutting down VM
-12-30 22:40:53.827  9123  9123 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
-12-30 22:40:53.828  9123  9123 I AndroidRuntime: Using default boot image
-12-30 22:40:53.828  9123  9123 I AndroidRuntime: Leaving lock profiling enabled
-12-30 22:40:53.900  9123  9123 D AndroidRuntime: Calling main entry com.android.commands.am.Am
-12-30 22:40:54.311  9123  9123 D AndroidRuntime: Shutting down VM
-12-30 22:40:54.431  9161  9161 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
-12-30 22:40:54.433  9161  9161 I AndroidRuntime: Using default boot image
-12-30 22:40:54.433  9161  9161 I AndroidRuntime: Leaving lock profiling enabled
-12-30 22:40:54.516  9161  9161 D AndroidRuntime: Calling main entry com.android.commands.input.Input
-12-30 22:40:54.545  9161  9161 D AndroidRuntime: Shutting down VM
-12-30 22:40:58.108  9183  9183 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
-12-30 22:40:58.109  9183  9183 I AndroidRuntime: Using default boot image
-12-30 22:40:58.109  9183  9183 I AndroidRuntime: Leaving lock profiling enabled
-12-30 22:40:58.165  9183  9183 D AndroidRuntime: Calling main entry com.android.commands.am.Am
-12-30 22:40:58.290  9183  9183 D AndroidRuntime: Shutting down VM
-12-30 22:40:58.361  9222  9222 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
-12-30 22:40:58.362  9222  9222 I AndroidRuntime: Using default boot image
-12-30 22:40:58.362  9222  9222 I AndroidRuntime: Leaving lock profiling enabled
-12-30 22:40:58.406  9222  9222 D AndroidRuntime: Calling main entry com.android.commands.input.Input
-12-30 22:40:58.409  9222  9222 D AndroidRuntime: Shutting down VM
-12-30 22:41:00.948  9242  9242 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
-12-30 22:41:00.949  9242  9242 I AndroidRuntime: Using default boot image
-12-30 22:41:00.949  9242  9242 I AndroidRuntime: Leaving lock profiling enabled
-12-30 22:41:01.000  9242  9242 D AndroidRuntime: Calling main entry com.android.commands.am.Am
-12-30 22:41:01.136  9242  9242 D AndroidRuntime: Shutting down VM
-12-30 22:41:01.213  9280  9280 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
-12-30 22:41:01.214  9280  9280 I AndroidRuntime: Using default boot image
-12-30 22:41:01.214  9280  9280 I AndroidRuntime: Leaving lock profiling enabled
-12-30 22:41:01.259  9280  9280 D AndroidRuntime: Calling main entry com.android.commands.input.Input
-12-30 22:41:01.262  9280  9280 D AndroidRuntime: Shutting down VM
-12-30 22:41:02.531  9296  9296 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
-12-30 22:41:02.532  9296  9296 I AndroidRuntime: Using default boot image
-12-30 22:41:02.532  9296  9296 I AndroidRuntime: Leaving lock profiling enabled
-12-30 22:41:02.577  9296  9296 D AndroidRuntime: Calling main entry com.android.commands.am.Am
-12-30 22:41:02.695  9296  9296 D AndroidRuntime: Shutting down VM
-12-30 22:41:02.774  9335  9335 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
-12-30 22:41:02.776  9335  9335 I AndroidRuntime: Using default boot image
-12-30 22:41:02.776  9335  9335 I AndroidRuntime: Leaving lock profiling enabled
-12-30 22:41:02.820  9335  9335 D AndroidRuntime: Calling main entry com.android.commands.input.Input
-12-30 22:41:02.824  9335  9335 D AndroidRuntime: Shutting down VM
-12-30 22:41:04.090  9350  9350 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
-12-30 22:41:04.091  9350  9350 I AndroidRuntime: Using default boot image
-12-30 22:41:04.092  9350  9350 I AndroidRuntime: Leaving lock profiling enabled
-12-30 22:41:04.145  9350  9350 D AndroidRuntime: Calling main entry com.android.commands.am.Am
-12-30 22:41:04.254  9350  9350 D AndroidRuntime: Shutting down VM
-12-30 22:41:05.323  9388  9388 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
-12-30 22:41:05.324  9388  9388 I AndroidRuntime: Using default boot image
-12-30 22:41:05.324  9388  9388 I AndroidRuntime: Leaving lock profiling enabled
-12-30 22:41:05.371  9388  9388 D AndroidRuntime: Calling main entry com.android.commands.am.Am
-12-30 22:41:05.477  9388  9388 D AndroidRuntime: Shutting down VM
-12-30 22:41:06.552  9426  9426 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
-12-30 22:41:06.554  9426  9426 I AndroidRuntime: Using default boot image
-12-30 22:41:06.554  9426  9426 I AndroidRuntime: Leaving lock profiling enabled
-12-30 22:41:06.597  9426  9426 D AndroidRuntime: Calling main entry com.android.commands.am.Am
-12-30 22:41:06.702  9426  9426 D AndroidRuntime: Shutting down VM
-12-30 22:41:07.773  9464  9464 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
-12-30 22:41:07.774  9464  9464 I AndroidRuntime: Using default boot image
-12-30 22:41:07.774  9464  9464 I AndroidRuntime: Leaving lock profiling enabled
-12-30 22:41:07.818  9464  9464 D AndroidRuntime: Calling main entry com.android.commands.am.Am
-12-30 22:41:08.015  9464  9464 D AndroidRuntime: Shutting down VM
-12-30 22:41:08.025  9464  9502 I AndroidRuntime: NOTE: attach of thread 'Binder:9464_3' failed
-12-30 22:41:09.083  9504  9504 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
-12-30 22:41:09.085  9504  9504 I AndroidRuntime: Using default boot image
-12-30 22:41:09.085  9504  9504 I AndroidRuntime: Leaving lock profiling enabled
-12-30 22:41:09.128  9504  9504 D AndroidRuntime: Calling main entry com.android.commands.am.Am
-12-30 22:41:09.229  9504  9504 D AndroidRuntime: Shutting down VM
-12-30 22:41:09.488  1716  6163 E libc    : Access denied finding property "ro.camera.req.fmq.size"
-12-30 22:41:09.488  1716  6163 E libc    : Access denied finding property "ro.camera.res.fmq.size"
-12-30 22:41:10.319  9549  9549 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
-12-30 22:41:10.320  9549  9549 I AndroidRuntime: Using default boot image
-12-30 22:41:10.320  9549  9549 I AndroidRuntime: Leaving lock profiling enabled
-12-30 22:41:10.390  9549  9549 D AndroidRuntime: Calling main entry com.android.commands.am.Am
-12-30 22:41:10.574  9549  9549 D AndroidRuntime: Shutting down VM
-12-30 22:41:11.758  9590  9590 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
-12-30 22:41:11.760  9590  9590 I AndroidRuntime: Using default boot image
-12-30 22:41:11.760  9590  9590 I AndroidRuntime: Leaving lock profiling enabled
-12-30 22:41:11.822  9590  9590 D AndroidRuntime: Calling main entry com.android.commands.am.Am
-12-30 22:41:12.135  9590  9590 D AndroidRuntime: Shutting down VM
-12-30 22:41:13.220  9628  9628 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
-12-30 22:41:13.221  9628  9628 I AndroidRuntime: Using default boot image
-12-30 22:41:13.221  9628  9628 I AndroidRuntime: Leaving lock profiling enabled
-12-30 22:41:13.289  9628  9628 D AndroidRuntime: Calling main entry com.android.commands.am.Am
-12-30 22:41:13.510  9628  9628 D AndroidRuntime: Shutting down VM
-12-30 22:41:14.596  9667  9667 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
-12-30 22:41:14.597  9667  9667 I AndroidRuntime: Using default boot image
-12-30 22:41:14.597  9667  9667 I AndroidRuntime: Leaving lock profiling enabled
-12-30 22:41:14.658  9667  9667 D AndroidRuntime: Calling main entry com.android.commands.am.Am
-12-30 22:41:14.862  9667  9667 D AndroidRuntime: Shutting down VM
-12-30 22:41:15.963  9706  9706 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
-12-30 22:41:15.964  9706  9706 I AndroidRuntime: Using default boot image
-12-30 22:41:15.964  9706  9706 I AndroidRuntime: Leaving lock profiling enabled
-12-30 22:41:16.037  9706  9706 D AndroidRuntime: Calling main entry com.android.commands.am.Am
-12-30 22:41:16.353  9706  9706 D AndroidRuntime: Shutting down VM
-12-30 22:41:17.452  9744  9744 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
-12-30 22:41:17.454  9744  9744 I AndroidRuntime: Using default boot image
-12-30 22:41:17.454  9744  9744 I AndroidRuntime: Leaving lock profiling enabled
-12-30 22:41:17.523  9744  9744 D AndroidRuntime: Calling main entry com.android.commands.am.Am
-12-30 22:41:17.770  9744  9744 D AndroidRuntime: Shutting down VM
-12-30 22:41:17.776  9744  9782 I AndroidRuntime: NOTE: attach of thread 'Binder:9744_3' failed
-12-30 22:41:18.868  9783  9783 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
-12-30 22:41:18.870  9783  9783 I AndroidRuntime: Using default boot image
-12-30 22:41:18.870  9783  9783 I AndroidRuntime: Leaving lock profiling enabled
-12-30 22:41:18.942  9783  9783 D AndroidRuntime: Calling main entry com.android.commands.am.Am
-12-30 22:41:19.157  9783  9783 D AndroidRuntime: Shutting down VM
-12-30 22:41:19.168  9783  9821 I AndroidRuntime: NOTE: attach of thread 'Binder:9783_3' failed
-12-30 22:41:20.282  9822  9822 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
-12-30 22:41:20.283  9822  9822 I AndroidRuntime: Using default boot image
-12-30 22:41:20.283  9822  9822 I AndroidRuntime: Leaving lock profiling enabled
-12-30 22:41:20.346  9822  9822 D AndroidRuntime: Calling main entry com.android.commands.am.Am
-12-30 22:41:20.647  9822  9822 D AndroidRuntime: Shutting down VM
-12-30 22:41:21.777  9862  9862 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
-12-30 22:41:21.778  9862  9862 I AndroidRuntime: Using default boot image
-12-30 22:41:21.778  9862  9862 I AndroidRuntime: Leaving lock profiling enabled
-12-30 22:41:21.842  9862  9862 D AndroidRuntime: Calling main entry com.android.commands.am.Am
-12-30 22:41:22.070  9862  9862 D AndroidRuntime: Shutting down VM
-12-30 22:41:23.167  9900  9900 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
-12-30 22:41:23.170  9900  9900 I AndroidRuntime: Using default boot image
-12-30 22:41:23.170  9900  9900 I AndroidRuntime: Leaving lock profiling enabled
-12-30 22:41:23.235  9900  9900 D AndroidRuntime: Calling main entry com.android.commands.am.Am
-12-30 22:41:23.509  9900  9900 D AndroidRuntime: Shutting down VM
-12-30 22:41:24.596  9939  9939 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
-12-30 22:41:24.599  9939  9939 I AndroidRuntime: Using default boot image
-12-30 22:41:24.599  9939  9939 I AndroidRuntime: Leaving lock profiling enabled
-12-30 22:41:24.676  9939  9939 D AndroidRuntime: Calling main entry com.android.commands.am.Am
-12-30 22:41:24.949  9939  9939 D AndroidRuntime: Shutting down VM
-12-30 22:41:24.952  9939  9977 I AndroidRuntime: NOTE: attach of thread 'Binder:9939_3' failed
-12-30 22:41:26.103  9978  9978 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
-12-30 22:41:26.108  9978  9978 I AndroidRuntime: Using default boot image
-12-30 22:41:26.108  9978  9978 I AndroidRuntime: Leaving lock profiling enabled
-12-30 22:41:26.179  9978  9978 D AndroidRuntime: Calling main entry com.android.commands.am.Am
-12-30 22:41:26.486  9978  9978 D AndroidRuntime: Shutting down VM
-12-30 22:41:27.585 10016 10016 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
-12-30 22:41:27.590 10016 10016 I AndroidRuntime: Using default boot image
-12-30 22:41:27.590 10016 10016 I AndroidRuntime: Leaving lock profiling enabled
-12-30 22:41:27.661 10016 10016 D AndroidRuntime: Calling main entry com.android.commands.am.Am
-12-30 22:41:27.990 10016 10016 D AndroidRuntime: Shutting down VM
-12-30 22:41:29.102 10055 10055 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
-12-30 22:41:29.104 10055 10055 I AndroidRuntime: Using default boot image
-12-30 22:41:29.104 10055 10055 I AndroidRuntime: Leaving lock profiling enabled
-12-30 22:41:29.173 10055 10055 D AndroidRuntime: Calling main entry com.android.commands.am.Am
-12-30 22:41:29.393 10055 10055 D AndroidRuntime: Shutting down VM
-12-30 22:41:30.512 10093 10093 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
-12-30 22:41:30.521 10093 10093 I AndroidRuntime: Using default boot image
-12-30 22:41:30.521 10093 10093 I AndroidRuntime: Leaving lock profiling enabled
-12-30 22:41:30.596 10093 10093 D AndroidRuntime: Calling main entry com.android.commands.am.Am
-12-30 22:41:30.895 10093 10093 D AndroidRuntime: Shutting down VM
-12-30 22:41:32.026 10133 10133 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
-12-30 22:41:32.030 10133 10133 I AndroidRuntime: Using default boot image
-12-30 22:41:32.030 10133 10133 I AndroidRuntime: Leaving lock profiling enabled
-12-30 22:41:32.115 10133 10133 D AndroidRuntime: Calling main entry com.android.commands.am.Am
-12-30 22:41:32.344 10133 10133 D AndroidRuntime: Shutting down VM
-12-30 22:41:33.455 10171 10171 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
-12-30 22:41:33.456 10171 10171 I AndroidRuntime: Using default boot image
-12-30 22:41:33.456 10171 10171 I AndroidRuntime: Leaving lock profiling enabled
-12-30 22:41:33.535 10171 10171 D AndroidRuntime: Calling main entry com.android.commands.am.Am
-12-30 22:41:33.790 10171 10171 D AndroidRuntime: Shutting down VM
-12-30 22:41:33.800 10171 10209 I AndroidRuntime: NOTE: attach of thread 'Binder:10171_3' failed
-12-30 22:41:34.891 10210 10210 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
-12-30 22:41:34.893 10210 10210 I AndroidRuntime: Using default boot image
-12-30 22:41:34.893 10210 10210 I AndroidRuntime: Leaving lock profiling enabled
-12-30 22:41:34.958 10210 10210 D AndroidRuntime: Calling main entry com.android.commands.am.Am
-12-30 22:41:35.170 10210 10210 D AndroidRuntime: Shutting down VM
-12-30 22:41:36.264 10248 10248 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
-12-30 22:41:36.265 10248 10248 I AndroidRuntime: Using default boot image
-12-30 22:41:36.265 10248 10248 I AndroidRuntime: Leaving lock profiling enabled
-12-30 22:41:36.340 10248 10248 D AndroidRuntime: Calling main entry com.android.commands.am.Am
-12-30 22:41:36.714 10248 10248 D AndroidRuntime: Shutting down VM
-12-30 22:41:37.828 10285 10285 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
-12-30 22:41:37.829 10285 10285 I AndroidRuntime: Using default boot image
-12-30 22:41:37.829 10285 10285 I AndroidRuntime: Leaving lock profiling enabled
-12-30 22:41:37.907 10285 10285 D AndroidRuntime: Calling main entry com.android.commands.am.Am
-12-30 22:41:38.206 10285 10285 D AndroidRuntime: Shutting down VM
-12-30 22:41:38.214 10285 10323 I AndroidRuntime: NOTE: attach of thread 'Binder:10285_3' failed
-12-30 22:41:39.344 10325 10325 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
-12-30 22:41:39.345 10325 10325 I AndroidRuntime: Using default boot image
-12-30 22:41:39.345 10325 10325 I AndroidRuntime: Leaving lock profiling enabled
-12-30 22:41:39.409 10325 10325 D AndroidRuntime: Calling main entry com.android.commands.am.Am
-12-30 22:41:39.739 10325 10325 D AndroidRuntime: Shutting down VM
-12-30 22:41:40.841 10365 10365 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
-12-30 22:41:40.843 10365 10365 I AndroidRuntime: Using default boot image
-12-30 22:41:40.843 10365 10365 I AndroidRuntime: Leaving lock profiling enabled
-12-30 22:41:40.924 10365 10365 D AndroidRuntime: Calling main entry com.android.commands.am.Am
-12-30 22:41:41.235 10365 10365 D AndroidRuntime: Shutting down VM
-12-30 22:41:42.332 10405 10405 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
-12-30 22:41:42.333 10405 10405 I AndroidRuntime: Using default boot image
-12-30 22:41:42.333 10405 10405 I AndroidRuntime: Leaving lock profiling enabled
-12-30 22:41:42.409 10405 10405 D AndroidRuntime: Calling main entry com.android.commands.am.Am
-12-30 22:41:42.617 10405 10405 D AndroidRuntime: Shutting down VM
-12-30 22:41:42.632 10405 10443 I AndroidRuntime: NOTE: attach of thread 'Binder:10405_3' failed
-12-30 22:41:43.733 10444 10444 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
-12-30 22:41:43.735 10444 10444 I AndroidRuntime: Using default boot image
-12-30 22:41:43.735 10444 10444 I AndroidRuntime: Leaving lock profiling enabled
-12-30 22:41:43.814 10444 10444 D AndroidRuntime: Calling main entry com.android.commands.am.Am
-12-30 22:41:44.125 10444 10444 D AndroidRuntime: Shutting down VM
-12-30 22:41:45.385 10489 10489 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
-12-30 22:41:45.387 10489 10489 I AndroidRuntime: Using default boot image
-12-30 22:41:45.387 10489 10489 I AndroidRuntime: Leaving lock profiling enabled
-12-30 22:41:45.475 10489 10489 D AndroidRuntime: Calling main entry com.android.commands.am.Am
-12-30 22:41:45.793 10489 10489 D AndroidRuntime: Shutting down VM
+12-30 22:58:15.028  2673  2673 I GAv4    :   adb shell setprop log.tag.GAv4 DEBUG
+12-30 22:58:15.421  2742  2742 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-30 22:58:15.443  2742  2742 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
+12-30 22:58:15.443  2742  2742 I AndroidRuntime: Using default boot image
+12-30 22:58:15.443  2742  2742 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
+12-30 22:58:15.443  2742  2742 I AndroidRuntime: Leaving lock profiling enabled
+12-30 22:58:15.443  2742  2742 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
+12-30 22:58:15.662  2742  2742 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-30 22:58:15.698  2742  2742 D AndroidRuntime: Shutting down VM
+12-30 22:58:17.915  3030  3094 W libc    : Unable to set property "qemu.gles" to "1": error code: 0x18
+12-30 22:58:17.983  2982  2982 D StrictMode: 	at libcore.io.BlockGuardOs.mkdir(BlockGuardOs.java:233)
+12-30 22:58:17.983  2982  2982 D StrictMode: 	at libcore.io.ForwardingOs.mkdir(ForwardingOs.java:157)
+12-30 22:58:17.983  2982  2982 D StrictMode: 	at libcore.io.BlockGuardOs.chmod(BlockGuardOs.java:76)
+12-30 22:58:17.983  2982  2982 D StrictMode: 	at libcore.io.ForwardingOs.chmod(ForwardingOs.java:86)
+12-30 22:58:18.315  2645  3224 W libc    : Unable to set property "qemu.gles" to "1": connection failed; errno=13 (Permission denied)
+12-30 22:58:20.430  3156  3356 W libc    : Unable to set property "qemu.gles" to "1": connection failed; errno=13 (Permission denied)
+12-30 22:58:23.585  2456  2638 E libc    : Access denied finding property "net.radio0.dns1"
+12-30 22:58:23.585  2456  2638 E libc    : Access denied finding property "net.radio0.dns2"
+12-30 22:58:26.052  3862  3937 I GAv4    :   adb shell setprop log.tag.GAv4 DEBUG
+12-30 22:58:26.934  1960  2953 W system_server: Long monitor contention with owner Binder:1960_4 (2161) at void libcore.io.Linux.munmap(long, long)(Linux.java:-2) waiters=0 in android.content.pm.PackageInstaller$SessionInfo com.android.server.pm.PackageInstallerSession.generateInfo(boolean) for 2.430s
+12-30 22:58:27.290  2146  2197 E BackupHelper: 	at libcore.io.IoBridge.open(IoBridge.java:496)
+12-30 22:58:27.290  2146  2197 E BackupHelper: 	at libcore.io.Linux.open(Native Method)
+12-30 22:58:27.290  2146  2197 E BackupHelper: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:167)
+12-30 22:58:27.290  2146  2197 E BackupHelper: 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:252)
+12-30 22:58:27.290  2146  2197 E BackupHelper: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:167)
+12-30 22:58:27.290  2146  2197 E BackupHelper: 	at libcore.io.IoBridge.open(IoBridge.java:482)
+12-30 22:58:27.548  3975  4034 E CarrierServices: 	libcore.io.IoBridge.open(IoBridge.java:496)
+12-30 22:58:27.564  4028  4028 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-30 22:58:27.566  4028  4028 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
+12-30 22:58:27.566  4028  4028 I AndroidRuntime: Using default boot image
+12-30 22:58:27.566  4028  4028 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
+12-30 22:58:27.566  4028  4028 I AndroidRuntime: Leaving lock profiling enabled
+12-30 22:58:27.566  4028  4028 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
+12-30 22:58:27.591  3975  3975 W RcsProvisioning: 	at libcore.io.IoBridge.open(IoBridge.java:496)
+12-30 22:58:27.591  3975  3975 W RcsProvisioning: 	at libcore.io.Linux.open(Native Method)
+12-30 22:58:27.591  3975  3975 W RcsProvisioning: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:167)
+12-30 22:58:27.591  3975  3975 W RcsProvisioning: 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:252)
+12-30 22:58:27.591  3975  3975 W RcsProvisioning: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:167)
+12-30 22:58:27.591  3975  3975 W RcsProvisioning: 	at libcore.io.IoBridge.open(IoBridge.java:482)
+12-30 22:58:27.736  4028  4028 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-30 22:58:27.916  3529  3913 W RcsProvisioning: 	at libcore.io.IoBridge.open(IoBridge.java:496)
+12-30 22:58:27.916  3529  3913 W RcsProvisioning: 	at libcore.io.Linux.open(Native Method)
+12-30 22:58:27.916  3529  3913 W RcsProvisioning: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:167)
+12-30 22:58:27.916  3529  3913 W RcsProvisioning: 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:252)
+12-30 22:58:27.916  3529  3913 W RcsProvisioning: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:167)
+12-30 22:58:27.916  3529  3913 W RcsProvisioning: 	at libcore.io.IoBridge.open(IoBridge.java:482)
+12-30 22:58:28.590  2376  2771 W libc    : Unable to set property "qemu.gles" to "1": connection failed; errno=13 (Permission denied)
+12-30 22:58:28.975  4062  4129 W libc    : Unable to set property "qemu.gles" to "1": connection failed; errno=13 (Permission denied)
+12-30 22:58:29.227  4062  4122 I ProTest : lenses [{key=0, front=false, hidden=false, inner=false, ratio=1.0, focal35=54.087501525878906, aperture=2.799999952316284, level=full, manual=true, minIso=100, maxIso=1600, minNs=1000.0, maxNs=3.0E8, near=20.0, kelvin=true, flat=true, raw=false, ten=false, steady=false, optical=false, torch=false, minEv=0.0, maxEv=0.0, minZoom=1.0, maxZoom=10.0, photoW=19
+12-30 22:58:29.354  1716  1890 E libc    : Access denied finding property "ro.camera.req.fmq.size"
+12-30 22:58:29.354  1716  1890 E libc    : Access denied finding property "ro.camera.res.fmq.size"
+12-30 22:58:29.581  4062  4129 I ProTest : {kind=ready, lens=0, width=1280, height=720, photoWidth=1920, photoHeight=1080, photo=true, raw=false}
+12-30 22:58:29.619  3529  3913 W RcsProvisioning: 	at libcore.io.IoBridge.open(IoBridge.java:496)
+12-30 22:58:29.619  3529  3913 W RcsProvisioning: 	at libcore.io.Linux.open(Native Method)
+12-30 22:58:29.619  3529  3913 W RcsProvisioning: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:167)
+12-30 22:58:29.619  3529  3913 W RcsProvisioning: 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:252)
+12-30 22:58:29.619  3529  3913 W RcsProvisioning: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:167)
+12-30 22:58:29.619  3529  3913 W RcsProvisioning: 	at libcore.io.IoBridge.open(IoBridge.java:482)
+12-30 22:58:29.723  3529  3913 E BugleRcsEngine: 	libcore.io.IoBridge.open(IoBridge.java:496)
+12-30 22:58:31.602  4156  4200 E GEL_DELAYED_EVENT_DEBUG: Failed delayed event dispatch, no dispatchers.
+12-30 22:58:31.870  3529  3913 W RcsProvisioning: 	at libcore.io.IoBridge.open(IoBridge.java:496)
+12-30 22:58:31.870  3529  3913 W RcsProvisioning: 	at libcore.io.Linux.open(Native Method)
+12-30 22:58:31.870  3529  3913 W RcsProvisioning: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:167)
+12-30 22:58:31.870  3529  3913 W RcsProvisioning: 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:252)
+12-30 22:58:31.870  3529  3913 W RcsProvisioning: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:167)
+12-30 22:58:31.870  3529  3913 W RcsProvisioning: 	at libcore.io.IoBridge.open(IoBridge.java:482)
+12-30 22:58:32.170  3529  3913 W RcsProvisioning: 	at libcore.io.IoBridge.open(IoBridge.java:496)
+12-30 22:58:32.170  3529  3913 W RcsProvisioning: 	at libcore.io.Linux.open(Native Method)
+12-30 22:58:32.170  3529  3913 W RcsProvisioning: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:167)
+12-30 22:58:32.170  3529  3913 W RcsProvisioning: 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:252)
+12-30 22:58:32.170  3529  3913 W RcsProvisioning: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:167)
+12-30 22:58:32.170  3529  3913 W RcsProvisioning: 	at libcore.io.IoBridge.open(IoBridge.java:482)
+12-30 22:58:32.866  3975  3975 W RcsProvisioning: 	at libcore.io.IoBridge.open(IoBridge.java:496)
+12-30 22:58:32.866  3975  3975 W RcsProvisioning: 	at libcore.io.Linux.open(Native Method)
+12-30 22:58:32.866  3975  3975 W RcsProvisioning: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:167)
+12-30 22:58:32.866  3975  3975 W RcsProvisioning: 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:252)
+12-30 22:58:32.866  3975  3975 W RcsProvisioning: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:167)
+12-30 22:58:32.866  3975  3975 W RcsProvisioning: 	at libcore.io.IoBridge.open(IoBridge.java:482)
+12-30 22:58:37.955  3529  3556 W RcsProvisioning: 	at libcore.io.IoBridge.open(IoBridge.java:496)
+12-30 22:58:37.955  3529  3556 W RcsProvisioning: 	at libcore.io.Linux.open(Native Method)
+12-30 22:58:37.955  3529  3556 W RcsProvisioning: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:167)
+12-30 22:58:37.955  3529  3556 W RcsProvisioning: 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:252)
+12-30 22:58:37.955  3529  3556 W RcsProvisioning: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:167)
+12-30 22:58:37.955  3529  3556 W RcsProvisioning: 	at libcore.io.IoBridge.open(IoBridge.java:482)
+12-30 22:58:38.357  3529  3556 W RcsProvisioning: 	at libcore.io.IoBridge.open(IoBridge.java:496)
+12-30 22:58:38.357  3529  3556 W RcsProvisioning: 	at libcore.io.Linux.open(Native Method)
+12-30 22:58:38.357  3529  3556 W RcsProvisioning: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:167)
+12-30 22:58:38.357  3529  3556 W RcsProvisioning: 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:252)
+12-30 22:58:38.357  3529  3556 W RcsProvisioning: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:167)
+12-30 22:58:38.357  3529  3556 W RcsProvisioning: 	at libcore.io.IoBridge.open(IoBridge.java:482)
+12-30 22:58:38.489  3529  3556 E BugleRcsEngine: 	libcore.io.IoBridge.open(IoBridge.java:496)
+12-30 22:58:41.129  4187  4211 W libc    : Unable to set property "qemu.gles" to "1": connection failed; errno=13 (Permission denied)
+12-30 22:58:41.458  3529  3556 W RcsProvisioning: 	at libcore.io.IoBridge.open(IoBridge.java:496)
+12-30 22:58:41.458  3529  3556 W RcsProvisioning: 	at libcore.io.Linux.open(Native Method)
+12-30 22:58:41.458  3529  3556 W RcsProvisioning: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:167)
+12-30 22:58:41.458  3529  3556 W RcsProvisioning: 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:252)
+12-30 22:58:41.458  3529  3556 W RcsProvisioning: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:167)
+12-30 22:58:41.458  3529  3556 W RcsProvisioning: 	at libcore.io.IoBridge.open(IoBridge.java:482)
+12-30 22:58:41.742  3529  3556 W RcsProvisioning: 	at libcore.io.IoBridge.open(IoBridge.java:496)
+12-30 22:58:41.742  3529  3556 W RcsProvisioning: 	at libcore.io.Linux.open(Native Method)
+12-30 22:58:41.742  3529  3556 W RcsProvisioning: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:167)
+12-30 22:58:41.742  3529  3556 W RcsProvisioning: 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:252)
+12-30 22:58:41.742  3529  3556 W RcsProvisioning: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:167)
+12-30 22:58:41.742  3529  3556 W RcsProvisioning: 	at libcore.io.IoBridge.open(IoBridge.java:482)
+12-30 22:58:43.184  1960  3676 W FastPrintWriter: 	at libcore.io.IoBridge.write(IoBridge.java:544)
+12-30 22:58:43.184  1960  3676 W FastPrintWriter: 	at libcore.io.Linux.writeBytes(Native Method)
+12-30 22:58:43.184  1960  3676 W FastPrintWriter: 	at libcore.io.Linux.write(Linux.java:294)
+12-30 22:58:43.184  1960  3676 W FastPrintWriter: 	at libcore.io.ForwardingOs.write(ForwardingOs.java:241)
+12-30 22:58:43.184  1960  3676 W FastPrintWriter: 	at libcore.io.BlockGuardOs.write(BlockGuardOs.java:416)
+12-30 22:58:43.184  1960  3676 W FastPrintWriter: 	at libcore.io.IoBridge.write(IoBridge.java:539)
+12-30 22:58:49.049  4062  4122 I ProTest : film 18299 ms 1280x720 turn 90 sound false frames 4
+12-30 22:58:55.056  4062  4122 I ProTest : lenses [{key=0, front=false, hidden=false, inner=false, ratio=1.0, focal35=54.087501525878906, aperture=2.799999952316284, level=full, manual=true, minIso=100, maxIso=1600, minNs=1000.0, maxNs=3.0E8, near=20.0, kelvin=true, flat=true, raw=false, ten=false, steady=false, optical=false, torch=false, minEv=0.0, maxEv=0.0, minZoom=1.0, maxZoom=10.0, photoW=19
+12-30 22:58:55.187  1716  1854 E libc    : Access denied finding property "ro.camera.req.fmq.size"
+12-30 22:58:55.187  1716  1854 E libc    : Access denied finding property "ro.camera.res.fmq.size"
+12-30 22:58:55.313  4062  4558 I ProTest : {kind=ready, lens=0, width=1280, height=720, photoWidth=1920, photoHeight=1080, photo=true, raw=false}
+12-30 22:58:59.082  1960  4528 W FastPrintWriter: 	at libcore.io.IoBridge.write(IoBridge.java:544)
+12-30 22:58:59.082  1960  4528 W FastPrintWriter: 	at libcore.io.Linux.writeBytes(Native Method)
+12-30 22:58:59.082  1960  4528 W FastPrintWriter: 	at libcore.io.Linux.write(Linux.java:294)
+12-30 22:58:59.082  1960  4528 W FastPrintWriter: 	at libcore.io.ForwardingOs.write(ForwardingOs.java:241)
+12-30 22:58:59.082  1960  4528 W FastPrintWriter: 	at libcore.io.BlockGuardOs.write(BlockGuardOs.java:416)
+12-30 22:58:59.082  1960  4528 W FastPrintWriter: 	at libcore.io.IoBridge.write(IoBridge.java:539)
+12-30 22:58:59.319  1960  2252 W FastPrintWriter: 	at libcore.io.IoBridge.write(IoBridge.java:544)
+12-30 22:58:59.319  1960  2252 W FastPrintWriter: 	at libcore.io.Linux.writeBytes(Native Method)
+12-30 22:58:59.319  1960  2252 W FastPrintWriter: 	at libcore.io.Linux.write(Linux.java:294)
+12-30 22:58:59.319  1960  2252 W FastPrintWriter: 	at libcore.io.ForwardingOs.write(ForwardingOs.java:241)
+12-30 22:58:59.319  1960  2252 W FastPrintWriter: 	at libcore.io.BlockGuardOs.write(BlockGuardOs.java:416)
+12-30 22:58:59.319  1960  2252 W FastPrintWriter: 	at libcore.io.IoBridge.write(IoBridge.java:539)
+12-30 22:58:59.804  1960  4528 W FastPrintWriter: 	at libcore.io.IoBridge.write(IoBridge.java:544)
+12-30 22:58:59.804  1960  4528 W FastPrintWriter: 	at libcore.io.Linux.writeBytes(Native Method)
+12-30 22:58:59.804  1960  4528 W FastPrintWriter: 	at libcore.io.Linux.write(Linux.java:294)
+12-30 22:58:59.804  1960  4528 W FastPrintWriter: 	at libcore.io.ForwardingOs.write(ForwardingOs.java:241)
+12-30 22:58:59.804  1960  4528 W FastPrintWriter: 	at libcore.io.BlockGuardOs.write(BlockGuardOs.java:416)
+12-30 22:58:59.804  1960  4528 W FastPrintWriter: 	at libcore.io.IoBridge.write(IoBridge.java:539)
+12-30 22:59:00.031  4062  4122 I ProTest : film 700 ms 1280x720 turn 90 sound false frames 21
+12-30 22:59:00.298  1960  2252 W FastPrintWriter: 	at libcore.io.IoBridge.write(IoBridge.java:544)
+12-30 22:59:00.298  1960  2252 W FastPrintWriter: 	at libcore.io.Linux.writeBytes(Native Method)
+12-30 22:59:00.298  1960  2252 W FastPrintWriter: 	at libcore.io.Linux.write(Linux.java:294)
+12-30 22:59:00.298  1960  2252 W FastPrintWriter: 	at libcore.io.ForwardingOs.write(ForwardingOs.java:241)
+12-30 22:59:00.298  1960  2252 W FastPrintWriter: 	at libcore.io.BlockGuardOs.write(BlockGuardOs.java:416)
+12-30 22:59:00.298  1960  2252 W FastPrintWriter: 	at libcore.io.IoBridge.write(IoBridge.java:539)
+12-30 22:59:00.352  4062  4122 I ProTest : lenses [{key=0, front=false, hidden=false, inner=false, ratio=1.0, focal35=54.087501525878906, aperture=2.799999952316284, level=full, manual=true, minIso=100, maxIso=1600, minNs=1000.0, maxNs=3.0E8, near=20.0, kelvin=true, flat=true, raw=false, ten=false, steady=false, optical=false, torch=false, minEv=0.0, maxEv=0.0, minZoom=1.0, maxZoom=10.0, photoW=19
+12-30 22:59:00.535  1716  4239 E libc    : Access denied finding property "ro.camera.req.fmq.size"
+12-30 22:59:00.535  1716  4239 E libc    : Access denied finding property "ro.camera.res.fmq.size"
+12-30 22:59:00.666  4062  4785 I ProTest : {kind=ready, lens=0, width=1280, height=720, photoWidth=1920, photoHeight=1080, photo=true, raw=false}
+12-30 22:59:02.462  2982  2982 D StrictMode: 	at libcore.io.BlockGuardOs.access(BlockGuardOs.java:69)
+12-30 22:59:02.462  2982  2982 D StrictMode: 	at libcore.io.ForwardingOs.access(ForwardingOs.java:73)
+12-30 22:59:02.464  2982  2982 D StrictMode: 	at libcore.io.BlockGuardOs.access(BlockGuardOs.java:69)
+12-30 22:59:02.464  2982  2982 D StrictMode: 	at libcore.io.ForwardingOs.access(ForwardingOs.java:73)
+12-30 22:59:02.464  2982  2982 D StrictMode: 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:247)
+12-30 22:59:02.464  2982  2982 D StrictMode: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:167)
+12-30 22:59:02.464  2982  2982 D StrictMode: 	at libcore.io.IoBridge.open(IoBridge.java:482)
+12-30 22:59:02.465  2982  2982 D StrictMode: 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:250)
+12-30 22:59:02.465  2982  2982 D StrictMode: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:167)
+12-30 22:59:02.465  2982  2982 D StrictMode: 	at libcore.io.IoBridge.open(IoBridge.java:482)
+12-30 22:59:02.465  2982  2982 D StrictMode: 	at libcore.io.BlockGuardOs.fstat(BlockGuardOs.java:172)
+12-30 22:59:02.465  2982  2982 D StrictMode: 	at libcore.io.ForwardingOs.fstat(ForwardingOs.java:108)
+12-30 22:59:02.465  2982  2982 D StrictMode: 	at libcore.io.IoBridge.open(IoBridge.java:485)
+12-30 22:59:02.465  2982  2982 D StrictMode: 	at libcore.io.BlockGuardOs.write(BlockGuardOs.java:415)
+12-30 22:59:02.465  2982  2982 D StrictMode: 	at libcore.io.ForwardingOs.write(ForwardingOs.java:241)
+12-30 22:59:02.465  2982  2982 D StrictMode: 	at libcore.io.IoBridge.write(IoBridge.java:539)
+12-30 22:59:02.465  2982  2982 D StrictMode: 	at libcore.io.BlockGuardOs.chmod(BlockGuardOs.java:76)
+12-30 22:59:02.465  2982  2982 D StrictMode: 	at libcore.io.ForwardingOs.chmod(ForwardingOs.java:86)
+12-30 22:59:02.465  2982  2982 D StrictMode: 	at libcore.io.BlockGuardOs.stat(BlockGuardOs.java:387)
+12-30 22:59:02.465  2982  2982 D StrictMode: 	at libcore.io.ForwardingOs.stat(ForwardingOs.java:222)
+12-30 22:59:02.465  2982  2982 D StrictMode: 	at libcore.io.BlockGuardOs.remove(BlockGuardOs.java:338)
+12-30 22:59:02.465  2982  2982 D StrictMode: 	at libcore.io.ForwardingOs.remove(ForwardingOs.java:186)
+12-30 22:59:03.414  1716  1716 E libc    : Access denied finding property "ro.camera.req.fmq.size"
+12-30 22:59:03.414  1716  1716 E libc    : Access denied finding property "ro.camera.res.fmq.size"
+12-30 22:59:03.550  4062  4785 I ProTest : {kind=ready, lens=1, width=1280, height=720, photoWidth=1920, photoHeight=1080, photo=true, raw=false}
+12-30 22:59:05.897  4062  4122 I ProTest : film 4745 ms 1280x720 turn 90 sound false frames 63
+12-30 22:59:06.138  4062  4122 I ProTest : lenses [{key=0, front=false, hidden=false, inner=false, ratio=1.0, focal35=54.087501525878906, aperture=2.799999952316284, level=full, manual=true, minIso=100, maxIso=1600, minNs=1000.0, maxNs=3.0E8, near=20.0, kelvin=true, flat=true, raw=false, ten=false, steady=false, optical=false, torch=false, minEv=0.0, maxEv=0.0, minZoom=1.0, maxZoom=10.0, photoW=19
+12-30 22:59:06.274  1716  1716 E libc    : Access denied finding property "ro.camera.req.fmq.size"
+12-30 22:59:06.274  1716  1716 E libc    : Access denied finding property "ro.camera.res.fmq.size"
+12-30 22:59:06.395  4062  5042 I ProTest : {kind=ready, lens=0, width=1280, height=720, photoWidth=1920, photoHeight=1080, photo=true, raw=false}
+12-30 22:59:09.010  4062  4122 I ProTest : film 2390 ms 1280x720 turn 0 sound false frames 36
+12-30 22:59:09.263  4062  4122 I ProTest : lenses [{key=0, front=false, hidden=false, inner=false, ratio=1.0, focal35=54.087501525878906, aperture=2.799999952316284, level=full, manual=true, minIso=100, maxIso=1600, minNs=1000.0, maxNs=3.0E8, near=20.0, kelvin=true, flat=true, raw=false, ten=false, steady=false, optical=false, torch=false, minEv=0.0, maxEv=0.0, minZoom=1.0, maxZoom=10.0, photoW=19
+12-30 22:59:09.370  4062  4122 I ProTest : lenses [{key=0, front=false, hidden=false, inner=false, ratio=1.0, focal35=54.087501525878906, aperture=2.799999952316284, level=full, manual=true, minIso=100, maxIso=1600, minNs=1000.0, maxNs=3.0E8, near=20.0, kelvin=true, flat=true, raw=false, ten=false, steady=false, optical=false, torch=false, minEv=0.0, maxEv=0.0, minZoom=1.0, maxZoom=10.0, photoW=19
+12-30 22:59:09.534  1716  4563 E libc    : Access denied finding property "ro.camera.req.fmq.size"
+12-30 22:59:09.534  1716  4563 E libc    : Access denied finding property "ro.camera.res.fmq.size"
+12-30 22:59:09.689  4062  5218 I ProTest : {kind=ready, lens=0, width=1280, height=720, photoWidth=1920, photoHeight=1080, photo=true, raw=false}
+12-30 22:59:26.555  5813  5813 I GAv4    :   adb shell setprop log.tag.GAv4 DEBUG
+12-30 22:59:28.328  5858  5921 I GAv4    :   adb shell setprop log.tag.GAv4 DEBUG
+12-30 22:59:39.203  3156  3408 E LocalNetworkId: 	at libcore.io.IoBridge.open(IoBridge.java:496)
+12-30 22:59:39.203  3156  3408 E LocalNetworkId: 	at libcore.io.Linux.open(Native Method)
+12-30 22:59:39.203  3156  3408 E LocalNetworkId: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:167)
+12-30 22:59:39.203  3156  3408 E LocalNetworkId: 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:252)
+12-30 22:59:39.203  3156  3408 E LocalNetworkId: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:167)
+12-30 22:59:39.203  3156  3408 E LocalNetworkId: 	at libcore.io.IoBridge.open(IoBridge.java:482)
+12-30 22:59:48.733  6549  6601 W libc    : Unable to set property "qemu.gles" to "1": connection failed; errno=13 (Permission denied)
+12-30 22:59:52.384  6758  6758 I GAv4    :   adb shell setprop log.tag.GAv4 DEBUG
+12-30 22:59:54.378  3529  3556 W RcsProvisioning: 	at libcore.io.IoBridge.open(IoBridge.java:496)
+12-30 22:59:54.378  3529  3556 W RcsProvisioning: 	at libcore.io.Linux.open(Native Method)
+12-30 22:59:54.378  3529  3556 W RcsProvisioning: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:167)
+12-30 22:59:54.378  3529  3556 W RcsProvisioning: 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:252)
+12-30 22:59:54.378  3529  3556 W RcsProvisioning: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:167)
+12-30 22:59:54.378  3529  3556 W RcsProvisioning: 	at libcore.io.IoBridge.open(IoBridge.java:482)
+12-30 22:59:54.667  3529  3556 W RcsProvisioning: 	at libcore.io.IoBridge.open(IoBridge.java:496)
+12-30 22:59:54.667  3529  3556 W RcsProvisioning: 	at libcore.io.Linux.open(Native Method)
+12-30 22:59:54.667  3529  3556 W RcsProvisioning: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:167)
+12-30 22:59:54.667  3529  3556 W RcsProvisioning: 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:252)
+12-30 22:59:54.667  3529  3556 W RcsProvisioning: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:167)
+12-30 22:59:54.667  3529  3556 W RcsProvisioning: 	at libcore.io.IoBridge.open(IoBridge.java:482)
+12-30 22:59:54.807  3529  3556 E BugleRcsEngine: 	libcore.io.IoBridge.open(IoBridge.java:496)
+12-30 22:59:55.736  3529  3556 W RcsProvisioning: 	at libcore.io.IoBridge.open(IoBridge.java:496)
+12-30 22:59:55.736  3529  3556 W RcsProvisioning: 	at libcore.io.Linux.open(Native Method)
+12-30 22:59:55.736  3529  3556 W RcsProvisioning: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:167)
+12-30 22:59:55.736  3529  3556 W RcsProvisioning: 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:252)
+12-30 22:59:55.736  3529  3556 W RcsProvisioning: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:167)
+12-30 22:59:55.736  3529  3556 W RcsProvisioning: 	at libcore.io.IoBridge.open(IoBridge.java:482)
+12-30 22:59:55.888  3529  3556 W RcsProvisioning: 	at libcore.io.IoBridge.open(IoBridge.java:496)
+12-30 22:59:55.888  3529  3556 W RcsProvisioning: 	at libcore.io.Linux.open(Native Method)
+12-30 22:59:55.888  3529  3556 W RcsProvisioning: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:167)
+12-30 22:59:55.888  3529  3556 W RcsProvisioning: 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:252)
+12-30 22:59:55.888  3529  3556 W RcsProvisioning: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:167)
+12-30 22:59:55.888  3529  3556 W RcsProvisioning: 	at libcore.io.IoBridge.open(IoBridge.java:482)
+12-30 22:59:57.936  6999  6999 I GAv4    :   adb shell setprop log.tag.GAv4 DEBUG
+12-30 23:00:03.921  7294  7362 E GEL_DELAYED_EVENT_DEBUG: Failed delayed event dispatch, no dispatchers.
+12-30 23:00:09.098  7583  7611 W libc    : Unable to set property "qemu.gles" to "1": connection failed; errno=13 (Permission denied)
+12-30 23:00:10.722  4062  4122 I ProTest : film 2411 ms 1280x720 turn 90 sound false frames 30
+12-30 23:00:10.744  4062  4122 I ProTest : film 2084 ms 1280x720 turn 90 sound false frames 36
+12-30 23:00:10.755  4062  4122 I ProTest : film 4505 ms 1280x720 turn 90 sound true frames 58
+12-30 23:00:10.959  4062  4122 I ProTest : lenses [{key=0, front=false, hidden=false, inner=false, ratio=1.0, focal35=54.087501525878906, aperture=2.799999952316284, level=full, manual=true, minIso=100, maxIso=1600, minNs=1000.0, maxNs=3.0E8, near=20.0, kelvin=true, flat=true, raw=false, ten=false, steady=false, optical=false, torch=false, minEv=0.0, maxEv=0.0, minZoom=1.0, maxZoom=10.0, photoW=19
+12-30 23:00:11.051  1716  1716 E libc    : Access denied finding property "ro.camera.req.fmq.size"
+12-30 23:00:11.051  1716  1716 E libc    : Access denied finding property "ro.camera.res.fmq.size"
+12-30 23:00:11.172  4062  7640 I ProTest : {kind=ready, lens=0, width=1280, height=720, photoWidth=1920, photoHeight=1080, photo=true, raw=false}
+12-30 23:00:13.685  3156  3698 E LocalNetworkId: 	at libcore.io.IoBridge.open(IoBridge.java:496)
+12-30 23:00:13.685  3156  3698 E LocalNetworkId: 	at libcore.io.Linux.open(Native Method)
+12-30 23:00:13.685  3156  3698 E LocalNetworkId: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:167)
+12-30 23:00:13.685  3156  3698 E LocalNetworkId: 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:252)
+12-30 23:00:13.685  3156  3698 E LocalNetworkId: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:167)
+12-30 23:00:13.685  3156  3698 E LocalNetworkId: 	at libcore.io.IoBridge.open(IoBridge.java:482)
+12-30 23:00:13.720  4062  7640 I ProTest : {kind=stopped, message=, uris=[content://media/external/video/media/20]}
+12-30 23:00:13.882  4062  4122 I ProTest : film 2440 ms 1280x720 turn 90 sound false frames 42
+12-30 23:00:16.981  4062  4122 I ProTest : lenses [{key=0, front=false, hidden=false, inner=false, ratio=1.0, focal35=54.087501525878906, aperture=2.799999952316284, level=full, manual=true, minIso=100, maxIso=1600, minNs=1000.0, maxNs=3.0E8, near=20.0, kelvin=true, flat=true, raw=false, ten=false, steady=false, optical=false, torch=false, minEv=0.0, maxEv=0.0, minZoom=1.0, maxZoom=10.0, photoW=19
+12-30 23:00:17.048  4062  4122 I ProTest : lenses [{key=0, front=false, hidden=false, inner=false, ratio=1.0, focal35=54.087501525878906, aperture=2.799999952316284, level=full, manual=true, minIso=100, maxIso=1600, minNs=1000.0, maxNs=3.0E8, near=20.0, kelvin=true, flat=true, raw=false, ten=false, steady=false, optical=false, torch=false, minEv=0.0, maxEv=0.0, minZoom=1.0, maxZoom=10.0, photoW=19
+12-30 23:00:17.139  1716  4563 E libc    : Access denied finding property "ro.camera.req.fmq.size"
+12-30 23:00:17.148  1716  4563 E libc    : Access denied finding property "ro.camera.res.fmq.size"
+12-30 23:00:17.245  4062  7808 I ProTest : {kind=ready, lens=0, width=640, height=480, photoWidth=640, photoHeight=480, photo=true, raw=false}
+12-30 23:00:19.858  4062  4122 I ProTest : water 480 x 640
+12-30 23:00:45.093  4062  4122 I ProTest : lenses [{key=0, front=false, hidden=false, inner=false, ratio=1.0, focal35=54.087501525878906, aperture=2.799999952316284, level=full, manual=true, minIso=100, maxIso=1600, minNs=1000.0, maxNs=3.0E8, near=20.0, kelvin=true, flat=true, raw=false, ten=false, steady=false, optical=false, torch=false, minEv=0.0, maxEv=0.0, minZoom=1.0, maxZoom=10.0, photoW=19
+12-30 23:00:45.154  4062  4122 I ProTest : lenses [{key=0, front=false, hidden=false, inner=false, ratio=1.0, focal35=54.087501525878906, aperture=2.799999952316284, level=full, manual=true, minIso=100, maxIso=1600, minNs=1000.0, maxNs=3.0E8, near=20.0, kelvin=true, flat=true, raw=false, ten=false, steady=false, optical=false, torch=false, minEv=0.0, maxEv=0.0, minZoom=1.0, maxZoom=10.0, photoW=19
+12-30 23:00:45.237  1716  4239 E libc    : Access denied finding property "ro.camera.req.fmq.size"
+12-30 23:00:45.238  1716  4239 E libc    : Access denied finding property "ro.camera.res.fmq.size"
+12-30 23:00:45.346  4062  7924 I ProTest : {kind=ready, lens=0, width=1280, height=720, photoWidth=1920, photoHeight=1080, photo=true, raw=false}
+12-30 23:00:56.197  4062  4122 I ProTest : film 5129 ms 1280x720 turn 90 sound true frames 132
+12-30 23:00:56.427  4062  4122 I ProTest : lenses [{key=0, front=false, hidden=false, inner=false, ratio=1.0, focal35=54.087501525878906, aperture=2.799999952316284, level=full, manual=true, minIso=100, maxIso=1600, minNs=1000.0, maxNs=3.0E8, near=20.0, kelvin=true, flat=true, raw=false, ten=false, steady=false, optical=false, torch=false, minEv=0.0, maxEv=0.0, minZoom=1.0, maxZoom=10.0, photoW=19
+12-30 23:00:56.828  4062  4122 I ProTest : depth ball 0.9798398 wall 0.007843138 in 174 ms
+12-30 23:00:56.863  4062  4122 I ProTest : lenses [{key=0, front=false, hidden=false, inner=false, ratio=1.0, focal35=54.087501525878906, aperture=2.799999952316284, level=full, manual=true, minIso=100, maxIso=1600, minNs=1000.0, maxNs=3.0E8, near=20.0, kelvin=true, flat=true, raw=false, ten=false, steady=false, optical=false, torch=false, minEv=0.0, maxEv=0.0, minZoom=1.0, maxZoom=10.0, photoW=19
+12-30 23:00:56.892  1716  1854 E libc    : Access denied finding property "ro.camera.req.fmq.size"
+12-30 23:00:56.892  1716  1854 E libc    : Access denied finding property "ro.camera.res.fmq.size"
+12-30 23:00:56.995  4062  8377 I ProTest : {kind=ready, lens=0, width=640, height=480, photoWidth=640, photoHeight=480, photo=true, raw=false}
+12-30 23:00:59.756  4028  4028 D AndroidRuntime: Shutting down VM
+12-30 23:01:04.246  8447  8447 I GAv4    :   adb shell setprop log.tag.GAv4 DEBUG
+12-30 23:01:08.849  8512  8537 W libc    : Unable to set property "qemu.gles" to "1": connection failed; errno=13 (Permission denied)
+12-30 23:01:09.122  8512  8541 I ReactNativeJS: Running "main"
+12-30 23:01:10.123  1716  1716 E libc    : Access denied finding property "ro.camera.req.fmq.size"
+12-30 23:01:10.123  1716  1716 E libc    : Access denied finding property "ro.camera.res.fmq.size"
+12-30 23:01:17.563  8613  8613 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 23:01:17.578  8613  8613 I AndroidRuntime: Using default boot image
+12-30 23:01:17.578  8613  8613 I AndroidRuntime: Leaving lock profiling enabled
+12-30 23:01:17.786  8613  8613 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-30 23:01:18.280  8613  8613 D AndroidRuntime: Shutting down VM
+12-30 23:01:18.783  8661  8661 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 23:01:18.785  8661  8661 I AndroidRuntime: Using default boot image
+12-30 23:01:18.785  8661  8661 I AndroidRuntime: Leaving lock profiling enabled
+12-30 23:01:18.877  8661  8661 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-30 23:01:19.216  8661  8661 D AndroidRuntime: Shutting down VM
+12-30 23:01:19.426  8700  8700 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 23:01:19.428  8700  8700 I AndroidRuntime: Using default boot image
+12-30 23:01:19.428  8700  8700 I AndroidRuntime: Leaving lock profiling enabled
+12-30 23:01:19.508  8700  8700 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-30 23:01:19.531  8700  8700 D AndroidRuntime: Shutting down VM
+12-30 23:01:21.130  8722  8722 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 23:01:21.140  8722  8722 I AndroidRuntime: Using default boot image
+12-30 23:01:21.140  8722  8722 I AndroidRuntime: Leaving lock profiling enabled
+12-30 23:01:21.246  8722  8722 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-30 23:01:21.813  8722  8722 D AndroidRuntime: Shutting down VM
+12-30 23:01:21.832  8722  8761 I AndroidRuntime: NOTE: attach of thread 'Binder:8722_3' failed
+12-30 23:01:22.056  8763  8763 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 23:01:22.058  8763  8763 I AndroidRuntime: Using default boot image
+12-30 23:01:22.058  8763  8763 I AndroidRuntime: Leaving lock profiling enabled
+12-30 23:01:22.180  8763  8763 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-30 23:01:22.203  8763  8763 D AndroidRuntime: Shutting down VM
+12-30 23:01:23.539  8777  8777 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 23:01:23.541  8777  8777 I AndroidRuntime: Using default boot image
+12-30 23:01:23.541  8777  8777 I AndroidRuntime: Leaving lock profiling enabled
+12-30 23:01:23.688  8777  8777 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-30 23:01:24.391  8777  8777 D AndroidRuntime: Shutting down VM
+12-30 23:01:24.402  8777  8815 I AndroidRuntime: NOTE: attach of thread 'Binder:8777_3' failed
+12-30 23:01:24.578  8816  8816 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 23:01:24.582  8816  8816 I AndroidRuntime: Using default boot image
+12-30 23:01:24.582  8816  8816 I AndroidRuntime: Leaving lock profiling enabled
+12-30 23:01:24.683  8816  8816 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-30 23:01:24.706  8816  8816 D AndroidRuntime: Shutting down VM
+12-30 23:01:29.360  8836  8836 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 23:01:29.366  8836  8836 I AndroidRuntime: Using default boot image
+12-30 23:01:29.366  8836  8836 I AndroidRuntime: Leaving lock profiling enabled
+12-30 23:01:29.579  8836  8836 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-30 23:01:32.975  8836  8836 D AndroidRuntime: Shutting down VM
+12-30 23:01:33.213  8875  8875 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 23:01:33.218  8875  8875 I AndroidRuntime: Using default boot image
+12-30 23:01:33.218  8875  8875 I AndroidRuntime: Leaving lock profiling enabled
+12-30 23:01:33.356  8875  8875 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-30 23:01:33.528  8875  8875 D AndroidRuntime: Shutting down VM
+12-30 23:01:37.965  8895  8895 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 23:01:37.967  8895  8895 I AndroidRuntime: Using default boot image
+12-30 23:01:37.967  8895  8895 I AndroidRuntime: Leaving lock profiling enabled
+12-30 23:01:38.154  8895  8895 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-30 23:01:43.053  8895  8895 D AndroidRuntime: Shutting down VM
+12-30 23:01:43.135  8935  8935 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 23:01:43.136  8935  8935 I AndroidRuntime: Using default boot image
+12-30 23:01:43.136  8935  8935 I AndroidRuntime: Leaving lock profiling enabled
+12-30 23:01:43.188  8935  8935 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-30 23:01:43.193  8935  8935 D AndroidRuntime: Shutting down VM
+12-30 23:01:44.483  8949  8949 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 23:01:44.484  8949  8949 I AndroidRuntime: Using default boot image
+12-30 23:01:44.484  8949  8949 I AndroidRuntime: Leaving lock profiling enabled
+12-30 23:01:44.537  8949  8949 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-30 23:01:44.771  8949  8949 D AndroidRuntime: Shutting down VM
+12-30 23:01:44.853  8988  8988 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 23:01:44.854  8988  8988 I AndroidRuntime: Using default boot image
+12-30 23:01:44.854  8988  8988 I AndroidRuntime: Leaving lock profiling enabled
+12-30 23:01:44.909  8988  8988 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-30 23:01:44.915  8988  8988 D AndroidRuntime: Shutting down VM
+12-30 23:01:46.201  9002  9002 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 23:01:46.203  9002  9002 I AndroidRuntime: Using default boot image
+12-30 23:01:46.203  9002  9002 I AndroidRuntime: Leaving lock profiling enabled
+12-30 23:01:46.256  9002  9002 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-30 23:01:46.420  9002  9002 D AndroidRuntime: Shutting down VM
+12-30 23:01:46.506  9040  9040 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 23:01:46.508  9040  9040 I AndroidRuntime: Using default boot image
+12-30 23:01:46.508  9040  9040 I AndroidRuntime: Leaving lock profiling enabled
+12-30 23:01:46.561  9040  9040 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-30 23:01:46.570  9040  9040 D AndroidRuntime: Shutting down VM
+12-30 23:01:49.106  9060  9060 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 23:01:49.107  9060  9060 I AndroidRuntime: Using default boot image
+12-30 23:01:49.107  9060  9060 I AndroidRuntime: Leaving lock profiling enabled
+12-30 23:01:49.168  9060  9060 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-30 23:01:49.457  9060  9060 D AndroidRuntime: Shutting down VM
+12-30 23:01:49.561  9105  9105 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 23:01:49.563  9105  9105 I AndroidRuntime: Using default boot image
+12-30 23:01:49.563  9105  9105 I AndroidRuntime: Leaving lock profiling enabled
+12-30 23:01:49.620  9105  9105 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-30 23:01:49.826  9105  9105 D AndroidRuntime: Shutting down VM
+12-30 23:01:49.829  9105  9143 I AndroidRuntime: NOTE: attach of thread 'Binder:9105_3' failed
+12-30 23:01:49.912  9144  9144 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 23:01:49.913  9144  9144 I AndroidRuntime: Using default boot image
+12-30 23:01:49.913  9144  9144 I AndroidRuntime: Leaving lock profiling enabled
+12-30 23:01:49.968  9144  9144 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-30 23:01:50.364  9144  9144 D AndroidRuntime: Shutting down VM
+12-30 23:01:51.257  9160  9160 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 23:01:51.258  9160  9160 I AndroidRuntime: Using default boot image
+12-30 23:01:51.258  9160  9160 I AndroidRuntime: Leaving lock profiling enabled
+12-30 23:01:51.320  9160  9160 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-30 23:01:51.575  9160  9160 D AndroidRuntime: Shutting down VM
+12-30 23:01:51.670  9199  9199 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 23:01:51.671  9199  9199 I AndroidRuntime: Using default boot image
+12-30 23:01:51.671  9199  9199 I AndroidRuntime: Leaving lock profiling enabled
+12-30 23:01:51.737  9199  9199 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-30 23:01:52.119  9199  9199 D AndroidRuntime: Shutting down VM
+12-30 23:01:53.002  9215  9215 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 23:01:53.003  9215  9215 I AndroidRuntime: Using default boot image
+12-30 23:01:53.003  9215  9215 I AndroidRuntime: Leaving lock profiling enabled
+12-30 23:01:53.057  9215  9215 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-30 23:01:53.323  9215  9215 D AndroidRuntime: Shutting down VM
+12-30 23:01:53.418  9253  9253 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 23:01:53.424  9253  9253 I AndroidRuntime: Using default boot image
+12-30 23:01:53.424  9253  9253 I AndroidRuntime: Leaving lock profiling enabled
+12-30 23:01:53.620  9253  9253 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-30 23:01:54.067  9253  9253 D AndroidRuntime: Shutting down VM
+12-30 23:01:54.150  9293  9293 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 23:01:54.151  9293  9293 I AndroidRuntime: Using default boot image
+12-30 23:01:54.151  9293  9293 I AndroidRuntime: Leaving lock profiling enabled
+12-30 23:01:54.208  9293  9293 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-30 23:01:54.213  9293  9293 D AndroidRuntime: Shutting down VM
+12-30 23:01:55.207  1716  1716 E libc    : Access denied finding property "ro.camera.req.fmq.size"
+12-30 23:01:55.208  1716  1716 E libc    : Access denied finding property "ro.camera.res.fmq.size"
+12-30 23:02:00.796  9322  9322 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 23:02:00.798  9322  9322 I AndroidRuntime: Using default boot image
+12-30 23:02:00.798  9322  9322 I AndroidRuntime: Leaving lock profiling enabled
+12-30 23:02:00.969  9322  9322 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-30 23:02:08.026  9322  9322 D AndroidRuntime: Shutting down VM
+12-30 23:02:08.693  9366  9366 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 23:02:08.695  9366  9366 I AndroidRuntime: Using default boot image
+12-30 23:02:08.695  9366  9366 I AndroidRuntime: Leaving lock profiling enabled
+12-30 23:02:08.951  9366  9366 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-30 23:02:09.240  9366  9366 D AndroidRuntime: Shutting down VM
+12-30 23:02:10.600  9380  9380 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 23:02:10.602  9380  9380 I AndroidRuntime: Using default boot image
+12-30 23:02:10.602  9380  9380 I AndroidRuntime: Leaving lock profiling enabled
+12-30 23:02:10.653  9380  9380 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-30 23:02:10.906  9380  9380 D AndroidRuntime: Shutting down VM
+12-30 23:02:10.995  9419  9419 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 23:02:10.996  9419  9419 I AndroidRuntime: Using default boot image
+12-30 23:02:10.996  9419  9419 I AndroidRuntime: Leaving lock profiling enabled
+12-30 23:02:11.049  9419  9419 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-30 23:02:11.055  9419  9419 D AndroidRuntime: Shutting down VM
+12-30 23:02:13.648  9443  9443 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 23:02:13.650  9443  9443 I AndroidRuntime: Using default boot image
+12-30 23:02:13.650  9443  9443 I AndroidRuntime: Leaving lock profiling enabled
+12-30 23:02:13.707  9443  9443 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-30 23:02:13.963  9443  9443 D AndroidRuntime: Shutting down VM
+12-30 23:02:14.053  9481  9481 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 23:02:14.054  9481  9481 I AndroidRuntime: Using default boot image
+12-30 23:02:14.054  9481  9481 I AndroidRuntime: Leaving lock profiling enabled
+12-30 23:02:14.108  9481  9481 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-30 23:02:14.113  9481  9481 D AndroidRuntime: Shutting down VM
+12-30 23:02:15.392  9495  9495 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 23:02:15.393  9495  9495 I AndroidRuntime: Using default boot image
+12-30 23:02:15.393  9495  9495 I AndroidRuntime: Leaving lock profiling enabled
+12-30 23:02:15.448  9495  9495 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-30 23:02:15.605  9495  9495 D AndroidRuntime: Shutting down VM
+12-30 23:02:15.691  9534  9534 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 23:02:15.693  9534  9534 I AndroidRuntime: Using default boot image
+12-30 23:02:15.693  9534  9534 I AndroidRuntime: Leaving lock profiling enabled
+12-30 23:02:15.748  9534  9534 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-30 23:02:15.753  9534  9534 D AndroidRuntime: Shutting down VM
+12-30 23:02:17.036  9548  9548 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 23:02:17.039  9548  9548 I AndroidRuntime: Using default boot image
+12-30 23:02:17.039  9548  9548 I AndroidRuntime: Leaving lock profiling enabled
+12-30 23:02:17.091  9548  9548 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-30 23:02:17.278  9548  9548 D AndroidRuntime: Shutting down VM
+12-30 23:02:17.356  9586  9586 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 23:02:17.359  9586  9586 I AndroidRuntime: Using default boot image
+12-30 23:02:17.359  9586  9586 I AndroidRuntime: Leaving lock profiling enabled
+12-30 23:02:17.411  9586  9586 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-30 23:02:17.686  9586  9586 D AndroidRuntime: Shutting down VM
+12-30 23:02:17.693  9586  9624 I AndroidRuntime: NOTE: attach of thread 'Binder:9586_3' failed
+12-30 23:02:17.780  9625  9625 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 23:02:17.782  9625  9625 I AndroidRuntime: Using default boot image
+12-30 23:02:17.782  9625  9625 I AndroidRuntime: Leaving lock profiling enabled
+12-30 23:02:17.834  9625  9625 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-30 23:02:17.839  9625  9625 D AndroidRuntime: Shutting down VM
+12-30 23:02:19.114  9639  9639 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 23:02:19.116  9639  9639 I AndroidRuntime: Using default boot image
+12-30 23:02:19.116  9639  9639 I AndroidRuntime: Leaving lock profiling enabled
+12-30 23:02:19.168  9639  9639 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-30 23:02:19.424  9639  9639 D AndroidRuntime: Shutting down VM
+12-30 23:02:19.520  9677  9677 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 23:02:19.521  9677  9677 I AndroidRuntime: Using default boot image
+12-30 23:02:19.521  9677  9677 I AndroidRuntime: Leaving lock profiling enabled
+12-30 23:02:19.573  9677  9677 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-30 23:02:19.577  9677  9677 D AndroidRuntime: Shutting down VM
+12-30 23:02:20.853  9692  9692 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 23:02:20.855  9692  9692 I AndroidRuntime: Using default boot image
+12-30 23:02:20.855  9692  9692 I AndroidRuntime: Leaving lock profiling enabled
+12-30 23:02:20.907  9692  9692 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-30 23:02:21.068  9692  9692 D AndroidRuntime: Shutting down VM
+12-30 23:02:21.151  9730  9730 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 23:02:21.152  9730  9730 I AndroidRuntime: Using default boot image
+12-30 23:02:21.152  9730  9730 I AndroidRuntime: Leaving lock profiling enabled
+12-30 23:02:21.204  9730  9730 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-30 23:02:21.211  9730  9730 D AndroidRuntime: Shutting down VM
+12-30 23:02:22.379  1716  4239 E libc    : Access denied finding property "ro.camera.req.fmq.size"
+12-30 23:02:22.379  1716  4239 E libc    : Access denied finding property "ro.camera.res.fmq.size"
+12-30 23:02:22.536  9751  9751 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 23:02:22.538  9751  9751 I AndroidRuntime: Using default boot image
+12-30 23:02:22.538  9751  9751 I AndroidRuntime: Leaving lock profiling enabled
+12-30 23:02:22.667  9751  9751 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-30 23:02:23.391  9751  9751 D AndroidRuntime: Shutting down VM
+12-30 23:02:23.397  9751  9789 I AndroidRuntime: NOTE: attach of thread 'Binder:9751_3' failed
+12-30 23:02:23.550  9790  9790 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 23:02:23.553  9790  9790 I AndroidRuntime: Using default boot image
+12-30 23:02:23.553  9790  9790 I AndroidRuntime: Leaving lock profiling enabled
+12-30 23:02:23.678  9790  9790 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-30 23:02:23.742  9790  9790 D AndroidRuntime: Shutting down VM
+12-30 23:02:26.536  9813  9813 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 23:02:26.538  9813  9813 I AndroidRuntime: Using default boot image
+12-30 23:02:26.538  9813  9813 I AndroidRuntime: Leaving lock profiling enabled
+12-30 23:02:26.671  9813  9813 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-30 23:02:27.881  9813  9813 D AndroidRuntime: Shutting down VM
+12-30 23:02:28.089  9853  9853 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 23:02:28.091  9853  9853 I AndroidRuntime: Using default boot image
+12-30 23:02:28.091  9853  9853 I AndroidRuntime: Leaving lock profiling enabled
+12-30 23:02:28.246  9853  9853 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-30 23:02:28.311  9853  9853 D AndroidRuntime: Shutting down VM
+12-30 23:02:29.716  9867  9867 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 23:02:29.741  9867  9867 I AndroidRuntime: Using default boot image
+12-30 23:02:29.742  9867  9867 I AndroidRuntime: Leaving lock profiling enabled
+12-30 23:02:29.886  9867  9867 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-30 23:02:30.458  9867  9867 D AndroidRuntime: Shutting down VM
+12-30 23:02:30.640  9905  9905 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 23:02:30.642  9905  9905 I AndroidRuntime: Using default boot image
+12-30 23:02:30.642  9905  9905 I AndroidRuntime: Leaving lock profiling enabled
+12-30 23:02:30.777  9905  9905 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-30 23:02:30.823  9905  9905 D AndroidRuntime: Shutting down VM
+12-30 23:02:32.223  9919  9919 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 23:02:32.225  9919  9919 I AndroidRuntime: Using default boot image
+12-30 23:02:32.225  9919  9919 I AndroidRuntime: Leaving lock profiling enabled
+12-30 23:02:32.351  9919  9919 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-30 23:02:32.829  9919  9919 D AndroidRuntime: Shutting down VM
+12-30 23:02:32.848  9919  9989 I AndroidRuntime: NOTE: attach of thread 'Binder:9919_3' failed
+12-30 23:02:33.077  9991  9991 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 23:02:33.079  9991  9991 I AndroidRuntime: Using default boot image
+12-30 23:02:33.079  9991  9991 I AndroidRuntime: Leaving lock profiling enabled
+12-30 23:02:33.224  9991  9991 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-30 23:02:33.240  9991  9991 D AndroidRuntime: Shutting down VM
+12-30 23:02:35.929 10016 10016 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 23:02:35.931 10016 10016 I AndroidRuntime: Using default boot image
+12-30 23:02:35.931 10016 10016 I AndroidRuntime: Leaving lock profiling enabled
+12-30 23:02:36.047 10016 10016 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-30 23:02:36.438 10016 10016 D AndroidRuntime: Shutting down VM
+12-30 23:02:36.447 10016 10054 I AndroidRuntime: NOTE: attach of thread 'Binder:10016_3' failed
+12-30 23:02:36.726 10060 10060 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 23:02:36.731 10060 10060 I AndroidRuntime: Using default boot image
+12-30 23:02:36.731 10060 10060 I AndroidRuntime: Leaving lock profiling enabled
+12-30 23:02:36.827 10060 10060 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-30 23:02:37.398 10060 10060 D AndroidRuntime: Shutting down VM
+12-30 23:02:37.541 10098 10098 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 23:02:37.544 10098 10098 I AndroidRuntime: Using default boot image
+12-30 23:02:37.544 10098 10098 I AndroidRuntime: Leaving lock profiling enabled
+12-30 23:02:37.648 10098 10098 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-30 23:02:38.065 10098 10098 D AndroidRuntime: Shutting down VM
+12-30 23:02:38.071 10098 10136 I AndroidRuntime: NOTE: attach of thread 'Binder:10098_3' failed
+12-30 23:02:38.230 10137 10137 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 23:02:38.233 10137 10137 I AndroidRuntime: Using default boot image
+12-30 23:02:38.233 10137 10137 I AndroidRuntime: Leaving lock profiling enabled
+12-30 23:02:38.361 10137 10137 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-30 23:02:38.408 10137 10137 D AndroidRuntime: Shutting down VM
+12-30 23:02:40.077  8512 10152 F m.yai.procamer: runtime.cc:630] #54 pc 0000000000100fce  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start(void*)+30)
+12-30 23:02:40.077  8512 10152 F m.yai.procamer: runtime.cc:630] #55 pc 0000000000098fe7  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+55)
+12-30 23:02:40.077  8512 10152 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 10152 (pool-8-thread-1), pid 8512 (m.yai.procamera)
+12-30 23:02:40.107 10157 10157 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+12-30 23:02:40.107 10157 10157 F DEBUG   : Build fingerprint: 'google/sdk_gphone_x86_64/generic_x86_64:10/QSR1.211112.011/13135432:userdebug/dev-keys'
+12-30 23:02:40.107 10157 10157 F DEBUG   : Revision: '0'
+12-30 23:02:40.107 10157 10157 F DEBUG   : ABI: 'x86_64'
+12-30 23:02:40.108 10157 10157 F DEBUG   : Timestamp: 2026-12-30 23:02:40+0000
+12-30 23:02:40.108 10157 10157 F DEBUG   : pid: 8512, tid: 10152, name: pool-8-thread-1  >>> com.yai.procamera <<<
+12-30 23:02:40.108 10157 10157 F DEBUG   : uid: 10147
+12-30 23:02:40.108 10157 10157 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+12-30 23:02:40.108 10157 10157 F DEBUG   : Abort message: 'JNI DETECTED ERROR IN APPLICATION: java_class == null
+12-30 23:02:40.108 10157 10157 F DEBUG   :     in call to GetMethodID
+12-30 23:02:40.108 10157 10157 F DEBUG   :     from boolean[] ai.onnxruntime.OrtSession.run(long, long, long, java.lang.String[], long[], long, java.lang.String[], long, ai.onnxruntime.OnnxValue[], long[], long)'
+12-30 23:02:40.108 10157 10157 F DEBUG   :     rax 0000000000000000  rbx 0000000000002140  rcx 0000718b827573f8  rdx 0000000000000006
+12-30 23:02:40.108 10157 10157 F DEBUG   :     r8  00007189a2064900  r9  0000000000000000  r10 00007189a1592d20  r11 0000000000000246
+12-30 23:02:40.108 10157 10157 F DEBUG   :     r12 00007189a1596008  r13 0000718b85c20258  r14 00007189a1592da8  r15 00000000000027a8
+12-30 23:02:40.108 10157 10157 F DEBUG   :     rdi 0000000000002140  rsi 00000000000027a8
+12-30 23:02:40.108 10157 10157 F DEBUG   :     rbp 00007189a2064900  rsp 00007189a1592d18  rip 0000718b827573f8
+12-30 23:02:40.164 10157 10157 F DEBUG   : 
+12-30 23:02:40.164 10157 10157 F DEBUG   : backtrace:
+12-30 23:02:40.164 10157 10157 F DEBUG   :       #00 pc 00000000000943f8  /apex/com.android.runtime/lib64/bionic/libc.so (syscall+24) (BuildId: b5c6019a3b4ea61b5e9a2f56319b584e)
+12-30 23:02:40.164 10157 10157 F DEBUG   :       #01 pc 0000000000097146  /apex/com.android.runtime/lib64/bionic/libc.so (abort+182) (BuildId: b5c6019a3b4ea61b5e9a2f56319b584e)
+12-30 23:02:40.164 10157 10157 F DEBUG   :       #02 pc 000000000055321f  /apex/com.android.runtime/lib64/libart.so (art::Runtime::Abort(char const*)+2399) (BuildId: 07c1a2774578f1e2358fb54658aa19df)
+12-30 23:02:40.164 10157 10157 F DEBUG   :       #03 pc 000000000000c873  /system/lib64/libbase.so (android::base::LogMessage::~LogMessage()+611) (BuildId: 40d2b536dbf0730fdc31abd2b469f94f)
+12-30 23:02:40.164 10157 10157 F DEBUG   :       #04 pc 00000000005ad21c  /apex/com.android.runtime/lib64/libart.so (art::Thread::AssertNoPendingException() const+812) (BuildId: 07c1a2774578f1e2358fb54658aa19df)
+12-30 23:02:40.164 10157 10157 F DEBUG   :       #05 pc 000000000019cda5  /apex/com.android.runtime/lib64/libart.so (art::ClassLinker::FindClass(art::Thread*, char const*, art::Handle<art::mirror::ClassLoader>)+53) (BuildId: 07c1a2774578f1e2358fb54658aa19df)
+12-30 23:02:40.164 10157 10157 F DEBUG   :       #06 pc 0000000000187c1e  /apex/com.android.runtime/lib64/libart.so (art::ClassLinker::DoResolveType(art::dex::TypeIndex, art::Handle<art::mirror::DexCache>, art::Handle<art::mirror::ClassLoader>)+142) (BuildId: 07c1a2774578f1e2358fb54658aa19df)
+12-30 23:02:40.164 10157 10157 F DEBUG   :       #07 pc 00000000005d943a  /apex/com.android.runtime/lib64/libart.so (_ZN3art8verifier4impl12_GLOBAL__N_114MethodVerifierILb0EE6VerifyEv$09bf97eb2c0d684adb6d215f7005036e+1770) (BuildId: 07c1a2774578f1e2358fb54658aa19df)
+12-30 23:02:40.164 10157 10157 F DEBUG   :       #08 pc 00000000005dd6a4  /apex/com.android.runtime/lib64/libart.so (art::verifier::MethodVerifier::FindLocksAtDexPc(art::ArtMethod*, unsigned int, std::__1::vector<art::verifier::MethodVerifier::DexLockInfo, std::__1::allocator<art::verifier::MethodVerifier::DexLockInfo>>*, unsigned int)+836) (BuildId: 07c1a2774578f1e2358fb54658aa19df)
+12-30 23:02:40.164 10157 10157 F DEBUG   :       #09 pc 000000000048b67f  /apex/com.android.runtime/lib64/libart.so (art::Monitor::VisitLocks(art::StackVisitor*, void (*)(art::ObjPtr<art::mirror::Object>, void*), void*, bool)+847) (BuildId: 07c1a2774578f1e2358fb54658aa19df)
+12-30 23:02:40.164 10157 10157 F DEBUG   :       #10 pc 000000000048c627  /apex/com.android.runtime/lib64/libart.so (art::MonitorObjectsStackVisitor::VisitFrame()+135) (BuildId: 07c1a2774578f1e2358fb54658aa19df)
+12-30 23:02:40.164 10157 10157 F DEBUG   :       #11 pc 0000000000577408  /apex/com.android.runtime/lib64/libart.so (_ZN3art12StackVisitor9WalkStackILNS0_16CountTransitionsE0EEEvb+2024) (BuildId: 07c1a2774578f1e2358fb54658aa19df)
+12-30 23:02:40.164 10157 10157 F DEBUG   :       #12 pc 00000000005abf7c  /apex/com.android.runtime/lib64/libart.so (art::Thread::DumpJavaStack(std::__1::basic_ostream<char, std::__1::char_traits<char>>&, bool, bool) const+700) (BuildId: 07c1a2774578f1e2358fb54658aa19df)
+12-30 23:02:40.164 10157 10157 F DEBUG   :       #13 pc 00000000005a77d8  /apex/com.android.runtime/lib64/libart.so (art::Thread::DumpStack(std::__1::basic_ostream<char, std::__1::char_traits<char>>&, bool, BacktraceMap*, bool) const+696) (BuildId: 07c1a2774578f1e2358fb54658aa19df)
+12-30 23:02:40.164 10157 10157 F DEBUG   :       #14 pc 00000000005c49cb  /apex/com.android.runtime/lib64/libart.so (art::DumpCheckpoint::Run(art::Thread*)+859) (BuildId: 07c1a2774578f1e2358fb54658aa19df)
+12-30 23:02:40.164 10157 10157 F DEBUG   :       #15 pc 00000000005bd345  /apex/com.android.runtime/lib64/libart.so (art::ThreadList::RunCheckpoint(art::Closure*, art::Closure*)+1509) (BuildId: 07c1a2774578f1e2358fb54658aa19df)
+12-30 23:02:40.164 10157 10157 F DEBUG   :       #16 pc 00000000005bc2e1  /apex/com.android.runtime/lib64/libart.so (art::ThreadList::Dump(std::__1::basic_ostream<char, std::__1::char_traits<char>>&, bool)+1601) (BuildId: 07c1a2774578f1e2358fb54658aa19df)
+12-30 23:02:40.164 10157 10157 F DEBUG   :       #17 pc 0000000000552eb9  /apex/com.android.runtime/lib64/libart.so (art::Runtime::Abort(char const*)+1529) (BuildId: 07c1a2774578f1e2358fb54658aa19df)
+12-30 23:02:40.164 10157 10157 F DEBUG   :       #18 pc 000000000000c873  /system/lib64/libbase.so (android::base::LogMessage::~LogMessage()+611) (BuildId: 40d2b536dbf0730fdc31abd2b469f94f)
+12-30 23:02:40.165 10157 10157 F DEBUG   :       #19 pc 00000000003ede84  /apex/com.android.runtime/lib64/libart.so (art::JavaVMExt::JniAbort(char const*, char const*)+1604) (BuildId: 07c1a2774578f1e2358fb54658aa19df)
+12-30 23:02:40.165 10157 10157 F DEBUG   :       #20 pc 000000000040140b  /apex/com.android.runtime/lib64/libart.so (art::JNI::GetMethodID(_JNIEnv*, _jclass*, char const*, char const*)+219) (BuildId: 07c1a2774578f1e2358fb54658aa19df)
+12-30 23:02:40.165 10157 10157 F DEBUG   :       #21 pc 000000000000a786  /data/app/com.yai.procamera-LMYpH1hecANtgAgF91Mn0A==/base.apk (offset 0x9918000) (convertToTensorInfo+518) (BuildId: 26143349fa9e2334eb941ea7e6492c9025f83059)
+12-30 23:02:40.165 10157 10157 F DEBUG   :       #22 pc 000000000000c03b  /data/app/com.yai.procamera-LMYpH1hecANtgAgF91Mn0A==/base.apk (offset 0x9918000) (convertOrtValueToONNXValue+203) (BuildId: 26143349fa9e2334eb941ea7e6492c9025f83059)
+12-30 23:02:40.165 10157 10157 F DEBUG   :       #23 pc 0000000000010640  /data/app/com.yai.procamera-LMYpH1hecANtgAgF91Mn0A==/base.apk (offset 0x9918000) (Java_ai_onnxruntime_OrtSession_run+784) (BuildId: 26143349fa9e2334eb941ea7e6492c9025f83059)
+12-30 23:02:40.165 10157 10157 F DEBUG   :       #24 pc 0000000000021bcf  /data/app/com.yai.procamera-LMYpH1hecANtgAgF91Mn0A==/oat/x86_64/base.odex (art_jni_trampoline+479)
+12-30 23:02:40.165 10157 10157 F DEBUG   :       #25 pc 0000000000169354  /apex/com.android.runtime/lib64/libart.so (art_quick_invoke_stub+756) (BuildId: 07c1a2774578f1e2358fb54658aa19df)
+12-30 23:02:40.165 10157 10157 F DEBUG   :       #26 pc 0000000000179c50  /apex/com.android.runtime/lib64/libart.so (art::ArtMethod::Invoke(art::Thread*, unsigned int*, unsigned int, art::JValue*, char const*)+288) (BuildId: 07c1a2774578f1e2358fb54658aa19df)
+12-30 23:02:40.165 10157 10157 F DEBUG   :       #27 pc 000000000034101c  /apex/com.android.runtime/lib64/libart.so (art::interpreter::ArtInterpreterToCompiledCodeBridge(art::Thread*, art::ArtMethod*, art::ShadowFrame*, unsigned short, art::JValue*)+380) (BuildId: 07c1a2774578f1e2358fb54658aa19df)
+12-30 23:02:40.165 10157 10157 F DEBUG   :       #28 pc 000000000033c5ca  /apex/com.android.runtime/lib64/libart.so (bool art::interpreter::DoCall<true, false>(art::ArtMethod*, art::Thread*, art::ShadowFrame&, art::Instruction const*, unsigned short, art::JValue*)+826) (BuildId: 07c1a2774578f1e2358fb54658aa19df)
+12-30 23:02:40.165 10157 10157 F DEBUG   :       #29 pc 000000000066f59b  /apex/com.android.runtime/lib64/libart.so (MterpInvokeDirectRange+523) (BuildId: 07c1a2774578f1e2358fb54658aa19df)
+12-30 23:02:40.165 10157 10157 F DEBUG   :       #30 pc 0000000000162c19  /apex/com.android.runtime/lib64/libart.so (mterp_op_invoke_direct_range+25) (BuildId: 07c1a2774578f1e2358fb54658aa19df)
+12-30 23:02:40.165 10157 10157 F DEBUG   :       #31 pc 00000000003ba330  /data/app/com.yai.procamera-LMYpH1hecANtgAgF91Mn0A==/base.apk (ai.onnxruntime.OrtSession.a+748)
+12-30 23:02:40.165 10157 10157 F DEBUG   :       #32 pc 000000000030dccd  /apex/com.android.runtime/lib64/libart.so (_ZN3art11interpreterL7ExecuteEPNS_6ThreadERKNS_20CodeItemDataAccessorERNS_11ShadowFrameENS_6JValueEbb.llvm.7016904451726766706+253) (BuildId: 07c1a2774578f1e2358fb54658aa19df)
+12-30 23:02:40.165 10157 10157 F DEBUG   :       #33 pc 000000000065855a  /apex/com.android.runtime/lib64/libart.so (artQuickToInterpreterBridge+1210) (BuildId: 07c1a2774578f1e2358fb54658aa19df)
+12-30 23:02:40.165 10157 10157 F DEBUG   :       #34 pc 00000000001747cc  /apex/com.android.runtime/lib64/libart.so (art_quick_to_interpreter_bridge+140) (BuildId: 07c1a2774578f1e2358fb54658aa19df)
+12-30 23:02:40.165 10157 10157 F DEBUG   :       #35 pc 000000000210ef4e  /memfd:/jit-cache (deleted) (r60.a+1550)
+12-30 23:02:40.165 10157 10157 F DEBUG   :       #36 pc 000000000017629b  /apex/com.android.runtime/lib64/libart.so (art_quick_osr_stub+27) (BuildId: 07c1a2774578f1e2358fb54658aa19df)
+12-30 23:02:40.165 10157 10157 F DEBUG   :       #37 pc 00000000003aaa9b  /apex/com.android.runtime/lib64/libart.so (art::jit::Jit::MaybeDoOnStackReplacement(art::Thread*, art::ArtMethod*, unsigned int, int, art::JValue*)+2539) (BuildId: 07c1a2774578f1e2358fb54658aa19df)
+12-30 23:02:40.165 10157 10157 F DEBUG   :       #38 pc 0000000000675726  /apex/com.android.runtime/lib64/libart.so (MterpMaybeDoOnStackReplacement+182) (BuildId: 07c1a2774578f1e2358fb54658aa19df)
+12-30 23:02:40.165 10157 10157 F DEBUG   :       #39 pc 0000000000167243  /apex/com.android.runtime/lib64/libart.so (MterpHelpers+294) (BuildId: 07c1a2774578f1e2358fb54658aa19df)
+12-30 23:02:40.165 10157 10157 F DEBUG   :       #40 pc 00000000001b5ea4  /data/app/com.yai.procamera-LMYpH1hecANtgAgF91Mn0A==/base.apk (r60.a+224)
+12-30 23:02:40.165 10157 10157 F DEBUG   :       #41 pc 00000000006692ed  /apex/com.android.runtime/lib64/libart.so (MterpInvokeVirtual+1789) (BuildId: 07c1a2774578f1e2358fb54658aa19df)
+12-30 23:02:40.165 10157 10157 F DEBUG   :       #42 pc 0000000000162819  /apex/com.android.runtime/lib64/libart.so (mterp_op_invoke_virtual+25) (BuildId: 07c1a2774578f1e2358fb54658aa19df)
+12-30 23:02:40.165 10157 10157 F DEBUG   :       #43 pc 000000000036943c  /data/app/com.yai.procamera-LMYpH1hecANtgAgF91Mn0A==/base.apk (y93.run+156)
+12-30 23:02:40.165 10157 10157 F DEBUG   :       #44 pc 000000000030dccd  /apex/com.android.runtime/lib64/libart.so (_ZN3art11interpreterL7ExecuteEPNS_6ThreadERKNS_20CodeItemDataAccessorERNS_11ShadowFrameENS_6JValueEbb.llvm.7016904451726766706+253) (BuildId: 07c1a2774578f1e2358fb54658aa19df)
+12-30 23:02:40.165 10157 10157 F DEBUG   :       #45 pc 000000000065855a  /apex/com.android.runtime/lib64/libart.so (artQuickToInterpreterBridge+1210) (BuildId: 07c1a2774578f1e2358fb54658aa19df)
+12-30 23:02:40.165 10157 10157 F DEBUG   :       #46 pc 00000000001747cc  /apex/com.android.runtime/lib64/libart.so (art_quick_to_interpreter_bridge+140) (BuildId: 07c1a2774578f1e2358fb54658aa19df)
+12-30 23:02:40.165 10157 10157 F DEBUG   :       #47 pc 0000000000339dcf  /system/framework/x86_64/boot.oat (java.util.concurrent.ThreadPoolExecutor.runWorker+1103) (BuildId: 8af0842d9671b8329faced5b56780226962c7750)
+12-30 23:02:40.165 10157 10157 F DEBUG   :       #48 pc 0000000000336f83  /system/framework/x86_64/boot.oat (java.util.concurrent.ThreadPoolExecutor$Worker.run+67) (BuildId: 8af0842d9671b8329faced5b56780226962c7750)
+12-30 23:02:40.165 10157 10157 F DEBUG   :       #49 pc 00000000001bee71  /system/framework/x86_64/boot.oat (java.lang.Thread.run+81) (BuildId: 8af0842d9671b8329faced5b56780226962c7750)
+12-30 23:02:40.165 10157 10157 F DEBUG   :       #50 pc 0000000000169354  /apex/com.android.runtime/lib64/libart.so (art_quick_invoke_stub+756) (BuildId: 07c1a2774578f1e2358fb54658aa19df)
+12-30 23:02:40.165 10157 10157 F DEBUG   :       #51 pc 0000000000179c50  /apex/com.android.runtime/lib64/libart.so (art::ArtMethod::Invoke(art::Thread*, unsigned int*, unsigned int, art::JValue*, char const*)+288) (BuildId: 07c1a2774578f1e2358fb54658aa19df)
+12-30 23:02:40.165 10157 10157 F DEBUG   :       #52 pc 0000000000549d29  /apex/com.android.runtime/lib64/libart.so (art::(anonymous namespace)::InvokeWithArgArray(art::ScopedObjectAccessAlreadyRunnable const&, art::ArtMethod*, art::(anonymous namespace)::ArgArray*, art::JValue*, char const*)+89) (BuildId: 07c1a2774578f1e2358fb54658aa19df)
+12-30 23:02:40.165 10157 10157 F DEBUG   :       #53 pc 000000000054afc5  /apex/com.android.runtime/lib64/libart.so (art::InvokeVirtualOrInterfaceWithJValues(art::ScopedObjectAccessAlreadyRunnable const&, _jobject*, _jmethodID*, jvalue const*)+437) (BuildId: 07c1a2774578f1e2358fb54658aa19df)
+12-30 23:02:40.165 10157 10157 F DEBUG   :       #54 pc 00000000005a0a8e  /apex/com.android.runtime/lib64/libart.so (art::Thread::CreateCallback(void*)+1438) (BuildId: 07c1a2774578f1e2358fb54658aa19df)
+12-30 23:02:40.165 10157 10157 F DEBUG   :       #55 pc 0000000000100fce  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start(void*)+30) (BuildId: b5c6019a3b4ea61b5e9a2f56319b584e)
+12-30 23:02:40.165 10157 10157 F DEBUG   :       #56 pc 0000000000098fe7  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+55) (BuildId: b5c6019a3b4ea61b5e9a2f56319b584e)

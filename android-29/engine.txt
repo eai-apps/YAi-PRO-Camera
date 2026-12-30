@@ -1,27 +1,23 @@
 
 expo.modules.proengine.EngineTest:........
 Error in longExposure(expo.modules.proengine.EngineTest):
-java.lang.AssertionError: Видеочипу не хватило памяти
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.assertTrue(Assert.java:42)
-	at org.junit.Assert.assertNotNull(Assert.java:713)
-	at expo.modules.proengine.EngineTest.photo(EngineTest.kt:41)
-	at expo.modules.proengine.EngineTest.photo$default(EngineTest.kt:41)
+java.lang.IllegalStateException: no 'ready', got [{kind=stats, iso=100, ns=1.0E7, focus=0.0, sharp=1, tele=, levels=[], sound=[], mic=, heat=0}]
+	at expo.modules.proengine.EngineTest.await(EngineTest.kt:36)
+	at expo.modules.proengine.EngineTest.await$default(EngineTest.kt:36)
+	at expo.modules.proengine.EngineTest.setup(EngineTest.kt:37)
 	at expo.modules.proengine.EngineTest.longExposure(EngineTest.kt:84)
-..
+....
 
-Time: 103.909
+Time: 151.062
 There was 1 failure:
 1) longExposure(expo.modules.proengine.EngineTest)
-java.lang.AssertionError: Видеочипу не хватило памяти
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.assertTrue(Assert.java:42)
-	at org.junit.Assert.assertNotNull(Assert.java:713)
-	at expo.modules.proengine.EngineTest.photo(EngineTest.kt:41)
-	at expo.modules.proengine.EngineTest.photo$default(EngineTest.kt:41)
+java.lang.IllegalStateException: no 'ready', got [{kind=stats, iso=100, ns=1.0E7, focus=0.0, sharp=1, tele=, levels=[], sound=[], mic=, heat=0}]
+	at expo.modules.proengine.EngineTest.await(EngineTest.kt:36)
+	at expo.modules.proengine.EngineTest.await$default(EngineTest.kt:36)
+	at expo.modules.proengine.EngineTest.setup(EngineTest.kt:37)
 	at expo.modules.proengine.EngineTest.longExposure(EngineTest.kt:84)
 
 FAILURES!!!
-Tests run: 11,  Failures: 1
+Tests run: 13,  Failures: 1
 
 
