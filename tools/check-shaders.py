@@ -20,7 +20,10 @@ def program(fragment):
     if not G.glGetProgramiv(p, G.GL_LINK_STATUS): sys.exit(G.glGetProgramInfoLog(p).decode())
     return p
 flat = 'precision highp float;\nuniform sampler2D uPic;\n'
-for name, body in {'plain': flat + text['PAINT'], 'soft': flat + '#define SOFT\n' + text['PAINT'], 'tools': flat + '#define TOOLS\n' + text['PAINT'], 'both': flat + '#define SOFT\n#define TOOLS\n' + text['PAINT'], 'spread': flat + text['SPREAD'], 'melt': 'precision highp float;\n' + text['MELT']}.items(): program(body); print('compiled', name)
+plain = 'precision highp float;\n'
+kinds = {'+'.join(k) or 'plain': flat + ''.join(f'#define {x}\n' for x in k) + text['PAINT'] for k in [[], ['SOFT'], ['TOOLS'], ['FX'], ['SOFT', 'TOOLS'], ['SOFT', 'FX'], ['TOOLS', 'FX'], ['SOFT', 'TOOLS', 'FX']]}
+kinds.update({'field': flat + text['FIELD'], 'bokeh': plain + '#define TAPS 48\n' + text['BOKEH'], 'bokeh+': plain + '#define TAPS 176\n' + text['BOKEH'], 'settle': plain + text['SETTLE'], 'merge': flat + text['MERGE'], 'resolve': flat + text['RESOLVE'], 'trace': flat + text['TRACE']})
+for name, body in kinds.items(): program(body); print('compiled', name)
 
 def texture(a):
     t = G.glGenTextures(1); G.glBindTexture(G.GL_TEXTURE_2D, t); G.glPixelStorei(G.GL_UNPACK_ALIGNMENT, 1); G.glPixelStorei(G.GL_PACK_ALIGNMENT, 1)

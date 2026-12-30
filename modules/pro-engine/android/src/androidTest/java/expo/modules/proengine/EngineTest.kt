@@ -69,4 +69,22 @@ class EngineTest {
         Join.start(context, parts.map { Join.Piece(it, 0, 0, false) }, {}) { u, w -> one = u; words = w; gate.countDown() }
         assertTrue(gate.await(150, TimeUnit.SECONDS)); assertNotNull(words, one); made.add(one!!); val sum = parts.sumOf { film(it).ms }; assertTrue(film(one!!).ms in sum - 700..sum + 700)
     }
+    /** The model knows that the lower half of this drawing, a big near ball on a floor, is nearer than the wall. */
+    @Test fun depthSeesWhatIsNear() {
+        val side = Depth.QUICK; val b = android.graphics.Bitmap.createBitmap(side, side, android.graphics.Bitmap.Config.ARGB_8888); val c = android.graphics.Canvas(b); val p = android.graphics.Paint(1)
+        c.drawColor(0xFFB9C4D0.toInt()); p.color = 0xFF6B4A30.toInt(); c.drawRect(0f, side * .6f, side.toFloat(), side.toFloat(), p); p.shader = android.graphics.RadialGradient(side * .45f, side * .6f, side * .35f, 0xFFFF7A55.toInt(), 0xFF5A1408.toInt(), android.graphics.Shader.TileMode.CLAMP); c.drawCircle(side * .5f, side * .68f, side * .24f, p)
+        val rgba = java.nio.ByteBuffer.allocateDirect(side * side * 4); for (y in 0 until side) for (x in 0 until side) { val v = b.getPixel(x, side - 1 - y); rgba.put((v shr 16).toByte()); rgba.put((v shr 8).toByte()); rgba.put(v.toByte()); rgba.put(-1) }
+        Depth(context).use { d -> val f = d.find(rgba, side, floatArrayOf(.5f, .32f), true); val wall = f.pixels.get((side * 9 / 10 * side + side / 2) * 4 + 3).toInt() and 255; Log.i("ProTest", "depth ball ${f.focus} wall ${wall / 255f} in ${f.ms} ms"); assertTrue("ball ${f.focus} wall $wall", f.focus > wall / 255f + .3f) }
+    }
+    @Test fun lensRetroAndEffectsWhileFilming() {
+        setup("video"); val retro = Look(mapOf("grade" to listOf(1.1, 1, .8, .05, .03, .02, 1, .9, 1, .5, .1), "film" to listOf(1, 1, .9, 1, 1, .8, .8, .3, .4, .3, .004, .5, .8, 1, 1, 1), "fx" to listOf(5, .5, .3), "melt" to 1)); stage.set(retro)
+        stage.touch(.5f, .5f, false); Thread.sleep(6000); stage.record(); Thread.sleep(3000); val u = stage.stop(); made.addAll(u); assertTrue(film(u[0]).ms > 1500); assertTrue("$events", events.none { it["kind"] == "error" })
+        for (kind in 1..11) { stage.set(Look(mapOf("fx" to listOf(kind, .7, .2)))); Thread.sleep(500) }; assertTrue("$events", events.none { it["kind"] == "error" })
+    }
+    @Test fun longExposure() { for (how in listOf("water", "lights", "crowd")) { setup("photo", false, "trace" to how, "seconds" to 2); val u = photo(); assertEquals(1, u.size); val (w, h) = size(u[0]); Log.i("ProTest", "$how $w x $h"); assertTrue(h > w) } }
+    @Test fun nightSeriesAndUltraZoom() {
+        if (android.os.Build.VERSION.SDK_INT < 30) return
+        setup("photo", false, "series" to 4, "lift" to 1.1); assertEquals(1, photo().size)
+        setup("photo"); stage.zoomTo(50f); Thread.sleep(800); assertEquals(1, photo().size)
+    }
 }

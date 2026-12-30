@@ -2,7 +2,7 @@
   "expo": {
     "name": "YAi Pro Camera",
     "slug": "yai-pro-camera",
-    "version": "0.1.3",
+    "version": "0.2.0",
     "orientation": "default",
     "userInterfaceStyle": "dark",
     "backgroundColor": "#000000",
@@ -29,6 +29,7 @@
     },
     "plugins": [
       "expo-font",
+      ["expo-location", { "locationWhenInUsePermission": "Чтобы записать в снимок место съёмки, если ты это включишь.", "isAndroidBackgroundLocationEnabled": false }],
       ["expo-splash-screen", { "backgroundColor": "#000000", "image": "./assets/adaptive.png", "imageWidth": 160 }],
       "./plugins/withNative"
     ]

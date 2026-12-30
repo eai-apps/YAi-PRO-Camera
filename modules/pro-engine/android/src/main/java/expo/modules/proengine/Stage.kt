@@ -74,16 +74,25 @@ internal class Stage(private val context: Context, private val screen: SurfaceTe
     fun set(value: Hand) = hand.post { guard { wish = value; for (e in listOfNotNull(eye, second)) e.wish = if (e === eye) value else Hand(emptyMap()); eye?.repeat() } }
     fun set(value: Look) { look = value }
     fun hear(value: Hears) = hand.post { guard { hears = value; listen() } }
-    fun zoomTo(value: Float) = hand.post { guard { zoom = value; eye?.let { it.zoom = value; it.repeat() } } }
-    fun focusFree() = hand.post { guard { eye?.focusFree() } }
+    fun zoomTo(value: Float) = hand.post { guard { zoom = value; aim = null; eye?.let { it.zoom = value; it.repeat() } } }
+    fun focusFree() = hand.post { guard { aim = null; eye?.focusFree() } }
     /** A touch on the viewfinder, 0..1 from its upper left corner. */
     fun touch(x: Float, y: Float, hold: Boolean) = hand.post { guard {
         val e = eye ?: return@guard; val px = x - .5f; val py = .5f - y; val a = Math.toRadians(screenHold.toDouble()); val c = Math.cos(a).toFloat(); val s = Math.sin(a).toFloat()
         val size = room(); var nx = c * px - s * py; var ny = s * px + c * py; var view = size.first.toFloat() / size.second; if (screenHold % 180 != 0) view = 1 / view
         if (e.upright > view) nx *= view / e.upright else ny *= e.upright / view
+        val more = over(e); nx /= more; ny /= more
+        // The open lens looks at the same point as the camera; the point is kept as the phone stands upright.
+        if (look.melt > 0) aim = floatArrayOf((nx + .5f).coerceIn(0f, 1f), (ny + .5f).coerceIn(0f, 1f))
         val to = FloatArray(4); Matrix.multiplyMV(to, 0, e.matrix, 0, floatArrayOf(nx + .5f, ny + .5f, 0f, 1f), 0)
         e.focusAt(PointF(to[0].coerceIn(0f, 1f), to[1].coerceIn(0f, 1f)), hold)
     } }
+    @Volatile private var aim: FloatArray? = null
+    /** Enlargement that the camera itself does not give. */
+    private fun over(e: Eye) = if (e === eye) max(1f, zoom / max(1f, e.lens.zoomRange.second)) else 1f
+    /** The chosen point in the picture as people see it when the phone is held so. */
+    private fun seen(hold: Int, mirrored: Boolean): FloatArray? = aim?.let { p -> val a = Math.toRadians(-hold.toDouble()); val c = Math.cos(a).toFloat(); val s = Math.sin(a).toFloat(); val x = (if (mirrored) .5f - p[0] else p[0] - .5f); val y = p[1] - .5f
+        val h = if (mirrored) -1 else 1; floatArrayOf(c * x - s * h * y + .5f, s * h * x + c * y + .5f) }
     private fun room(): Pair<Int, Int> { val v = IntArray(2); EGL14.eglQuerySurface(display, window, EGL14.EGL_WIDTH, v, 0); EGL14.eglQuerySurface(display, window, EGL14.EGL_HEIGHT, v, 1); return max(1, v[0]) to max(1, v[1]) }
 
     private fun listen() {
@@ -92,11 +101,11 @@ internal class Stage(private val context: Context, private val screen: SurfaceTe
         ear?.gain = hears.gain
     }
     private fun texture(): Int { val id = IntArray(1); use(window); G.glGenTextures(1, id, 0); G.glBindTexture(GLES11Ext.GL_TEXTURE_EXTERNAL_OES, id[0]); Sheet.soften(GLES11Ext.GL_TEXTURE_EXTERNAL_OES); return id[0] }
-    private fun drop(e: Eye?) { e ?: return; e.close(); G.glDeleteTextures(1, intArrayOf(e.texture), 0) }
+    private fun drop(e: Eye?) { e ?: return; if (e === eye) trace?.let { trace = null; it.free(); it.give(null, "Камера закрылась") }; e.close(); G.glDeleteTextures(1, intArrayOf(e.texture), 0) }
     private fun reopen() {
         if (setup.lens.isEmpty()) return
         check(context.checkSelfPermission(Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) { "Нет доступа к камере" }
-        val lens = lenses.firstOrNull { it.key == setup.lens } ?: error("Такого объектива нет"); shape = setup.shapeKey; ready = false; use(window)
+        val lens = lenses.firstOrNull { it.key == setup.lens } ?: error("Такого объектива нет"); shape = setup.shapeKey; ready = false; aim = null; use(window)
         drop(second); second = null; drop(eye); eye = null
         eye = Eye(manager, hand, lens, setup, setup.second.isNotEmpty(), texture(), this).also { it.wish = wish; it.zoom = zoom; it.open() }
     }
@@ -115,9 +124,9 @@ internal class Stage(private val context: Context, private val screen: SurfaceTe
 
     // ---- painting
     private var began = System.nanoTime(); private var lastScreen = 0L; private var lastLevels = 0L
-    private var tiny: Sheet? = null; private var levels: Sheet? = null; private var small: Sheet? = null; private var soft: Sheet? = null
-    private var people: People? = null; private val thinker = Executors.newSingleThreadExecutor(); private var thinking = false; private var maskTexture = 0; private var maskHold = 0; private var presence = 0f
-    private val maskPixels = ByteBuffer.allocateDirect(People.SIDE * People.SIDE)
+    private var tiny: Sheet? = null; private var levels: Sheet? = null; private var field: Sheet? = null; private var second2: Sheet? = null
+    private var depth: Depth? = null; private val thinker = Executors.newSingleThreadExecutor(); private var thinking = false; private var side = Depth.QUICK; private var pace = 0f; private var thoughts = 0
+    private var mapTexture = 0; private var mapSide = 0; private var mapHold = 0; private var target = .5f; private var focus = -1f; private var lastFocus = 0L; private var depthBroken = false
     @Volatile private var bins: List<List<Int>> = emptyList()
 
     override fun frame(eye: Eye) = guard {
@@ -126,7 +135,7 @@ internal class Stage(private val context: Context, private val screen: SurfaceTe
         if (eye !== this.eye) return@guard
         val now = System.nanoTime(); val seconds = (now - began) / 1e9f
         if (!ready) { ready = true; hello(eye) }
-        val melt = look.melt; if (melt > 0 && setup.mode != "slow") prepare(eye, melt)
+        val melt = look.melt; if (melt > 0 && setup.mode != "slow") prepare(eye, melt, now); expose(eye, now)
         // A fast camera gives more pictures than the screen can show.
         if (setup.mode != "slow" || now - lastScreen > 30_000_000) {
             lastScreen = now; val (w, h) = room(); G.glBindFramebuffer(G.GL_FRAMEBUFFER, 0); compose(w, h, screenHold, 0, true, seconds); EGL14.eglSwapBuffers(display, window)
@@ -140,12 +149,16 @@ internal class Stage(private val context: Context, private val screen: SurfaceTe
         if (abs(now - stamp) < 1_000_000_000L) return stamp
         val boot = SystemClock.elapsedRealtimeNanos(); return if (abs(boot - stamp) < 1_000_000_000L) stamp + now - boot else now
     }
-    private fun stroke(e: Eye, hold: Int, out: Int, onScreen: Boolean) = Stroke(e.picture.let { e.texture }, e.matrix, e.upright).apply { this.hold = hold; this.out = out; flip = e.lens.front && !onScreen && !setup.mirror; tools = onScreen }
+    private fun stroke(e: Eye, hold: Int, out: Int, onScreen: Boolean) = Stroke(e.picture.let { e.texture }, e.matrix, e.upright).apply { this.hold = hold; this.out = out; flip = e.lens.front && !onScreen && !setup.mirror; tools = onScreen; over = over(e) }
     private fun compose(w: Int, h: Int, hold: Int, out: Int, onScreen: Boolean, seconds: Float) {
         val e = eye ?: return; val other = second?.takeIf { it.seen }; val l = look
         G.glViewport(0, 0, w, h); G.glClearColor(0f, 0f, 0f, 1f); G.glClear(G.GL_COLOR_BUFFER_BIT)
         val first = stroke(if (l.swapped && other != null) other else e, hold, out, onScreen)
-        if (other == null) { if (l.melt > 0 && setup.mode != "slow" && soft != null && maskTexture != 0) { first.mask = maskTexture; first.maskHold = maskHold; first.soft = soft!!.texture; first.power = min(1f, presence * 1.4f) }; painter.paint(first, l, w, h, seconds); return }
+        if (other == null) { 
+            val t = trace; val painter = if (t == null || t.count == 0) painter else flat
+            val one = if (t == null || t.count == 0) first.apply { if (l.melt > 0 && setup.mode != "slow" && field != null && mapTexture != 0) { soft = field!!.texture; power = 1f } } else Stroke(t.now.texture, plain, e.upright).apply { this.hold = hold; this.out = out; flip = first.flip; tools = onScreen; over = first.over }
+            if (l.paper) { G.glClearColor(Darkroom.PAPER[0], Darkroom.PAPER[1], Darkroom.PAPER[2], 1f); G.glClear(G.GL_COLOR_BUFFER_BIT); one.place = Darkroom.WINDOW }
+            painter.paint(one, l, w, h, seconds); return }
         val next = stroke(if (l.swapped) e else other, hold, out, onScreen); val fw = if (out % 180 != 0) h else w; val fh = if (out % 180 != 0) w else h
         when (l.layout) {
             "rows" -> { first.place = floatArrayOf(0f, .5f, 1f, .5f); next.place = floatArrayOf(0f, 0f, 1f, .5f) }
@@ -155,21 +168,46 @@ internal class Stage(private val context: Context, private val screen: SurfaceTe
         }
         painter.paint(first, l, w, h, seconds); painter.paint(next, l, w, h, seconds)
     }
-    /** Mask of people and the soft background. The mask is found beside the camera and may be a frame or two old. */
-    private fun prepare(e: Eye, strength: Float) {
-        val t = tiny ?: Sheet(People.SIDE, People.SIDE).also { tiny = it }
-        val sw = if (e.upright < 1) 288 else (288 * e.upright).toInt(); val sh = if (e.upright < 1) (288 / e.upright).toInt() else 288
-        if (soft?.width != sw || soft?.height != sh) { small?.free(); soft?.free(); small = Sheet(sw, sh); soft = Sheet(sw, sh) }
+    /** The picture through an open lens. Nearness is found beside the camera and may be a few frames old; the colours of the present frame put its edges right. */
+    private fun prepare(e: Eye, open: Float, now: Long) {
+        if (depthBroken) return
+        val sw = if (e.upright < 1) 540 else (540 * e.upright).toInt(); val sh = if (e.upright < 1) (540 / e.upright).toInt() else 540
+        if (field?.width != sw || field?.height != sh) { field?.free(); second2?.free(); field = Sheet(sw, sh); second2 = Sheet(sw, sh) }
         if (!thinking) {
-            thinking = true; val hold = phoneHold; t.use(); painter.paint(Stroke(e.texture, e.matrix, e.upright).apply { this.hold = hold; whole = true }, Look(emptyMap()), t.width, t.height, 0f); val pixels = t.read()
-            thinker.execute { val here = try { (people ?: People(context).also { people = it }).find(pixels, maskPixels) } catch (x: Throwable) { Log.w(TAG, "people", x); -1f }
-                hand.post { guard { use(window); if (here >= 0) { if (maskTexture == 0) { val id = IntArray(1); G.glGenTextures(1, id, 0); maskTexture = id[0] }
-                    G.glBindTexture(G.GL_TEXTURE_2D, maskTexture); Sheet.soften(G.GL_TEXTURE_2D); G.glPixelStorei(G.GL_UNPACK_ALIGNMENT, 1); maskPixels.rewind(); G.glTexImage2D(G.GL_TEXTURE_2D, 0, G.GL_LUMINANCE, People.SIDE, People.SIDE, 0, G.GL_LUMINANCE, G.GL_UNSIGNED_BYTE, maskPixels)
-                    maskHold = hold; presence = here; thinking = false } } } }
+            if (tiny?.width != side) { tiny?.free(); tiny = Sheet(side, side) }; val t = tiny!!; val size = side
+            thinking = true; val hold = phoneHold; val point = seen(hold, false); t.use(); painter.paint(Stroke(e.texture, e.matrix, e.upright).apply { this.hold = hold; whole = true }, Look(emptyMap()), size, size, 0f); val pixels = t.read()
+            thinker.execute { val found = try { (depth ?: Depth(context).also { depth = it }).find(pixels, size, point, false) } catch (x: Throwable) { Log.w(TAG, "depth", x); null }
+                hand.post { guard { thinking = false; use(window)
+                    if (found == null) { depthBroken = true; trouble("Телефон не справился с размытием фона") } else {
+                        if (mapTexture == 0) { val id = IntArray(1); G.glGenTextures(1, id, 0); mapTexture = id[0] }
+                        Darkroom.fill(mapTexture, found.pixels, found.side); mapSide = found.side; mapHold = hold; target = found.focus
+                        // A quick phone gets a finer map.
+                        pace = if (thoughts++ < 2) found.ms.toFloat() else pace * .8f + found.ms * .2f; if (thoughts == 8 && pace < 70) side = Depth.GOOD
+                    } } } }
         }
-        if (maskTexture != 0) painter.melt(e.texture, e.matrix, e.upright, maskTexture, maskHold, strength, small!!, soft!!)
+        // The focus glides from one subject to another as an assistant would pull it.
+        val dt = min(.2f, (now - lastFocus) / 1e9f); lastFocus = now; focus = if (focus < 0) target else focus + (target - focus) * (1 - Math.exp(-dt / .22).toFloat())
+        if (mapTexture != 0) painter.lens(e.texture, e.matrix, e.upright, mapTexture, mapSide, mapHold, focus, Depth.gain(focus, open), Depth.CALM, field!!, second2!!, false)
         G.glBindFramebuffer(G.GL_FRAMEBUFFER, 0)
     }
+
+    // ---- long exposure
+    private class Trace(val how: Float, val seconds: Double, val a: Sheet, val b: Sheet, val began: Long, val hold: Int, val look: Look, val give: (List<String>?, String) -> Unit) { var count = 0; var now = a; var enough = false; fun free() { a.free(); b.free() } }
+    private var trace: Trace? = null; private val flat by lazy { Painter(false) }; private val plain = FloatArray(16).also { Matrix.setIdentityM(it, 0) }
+    private fun expose(e: Eye, now: Long) {
+        val t = trace ?: return
+        val next = if (t.now === t.a) t.b else t.a; painter.trace(e.texture, e.matrix, e.upright, t.now, next, t.how, ++t.count); t.now = next; G.glBindFramebuffer(G.GL_FRAMEBUFFER, 0)
+        if (!t.enough && (now - t.began) / 1e9 < t.seconds) return
+        trace = null
+        try {
+            val lying = t.hold % 180 != 0; val w = if (lying) t.a.height else t.a.width; val h = if (lying) t.a.width else t.a.height; val s = Sheet(w, h); s.use()
+            if (t.look.paper) { G.glClearColor(Darkroom.PAPER[0], Darkroom.PAPER[1], Darkroom.PAPER[2], 1f); G.glClear(G.GL_COLOR_BUFFER_BIT) }
+            flat.paint(Stroke(t.now.texture, plain, e.upright).apply { hold = t.hold; flip = e.lens.front && !setup.mirror; if (t.look.paper) place = Darkroom.WINDOW }, t.look, w, h, 7f); val pixels = s.read(); G.glBindFramebuffer(G.GL_FRAMEBUFFER, 0); s.free()
+            lab.execute { try { t.give(listOf(Darkroom.save(context, pixels, w, h, null).toString()), "") } catch (x: Throwable) { t.give(null, x.message ?: "Не удалось сохранить снимок") } }
+        } catch (x: Throwable) { Log.w(TAG, "trace", x); t.give(null, x.message ?: "Не получилось") } finally { t.free() }
+    }
+    /** Ends a long exposure before its time; what has been gathered is saved. */
+    fun traceStop() = hand.post { trace?.enough = true }
     private fun measure(e: Eye) {
         val s = levels ?: Sheet(96, 96).also { levels = it }; val l = look
         s.use(); painter.paint(Stroke(e.texture, e.matrix, e.upright), l, s.width, s.height, 0f); val p = s.read(); val all = Array(4) { IntArray(48) }
@@ -189,6 +227,7 @@ internal class Stage(private val context: Context, private val screen: SurfaceTe
                 put("sharp", when (r?.get(CaptureResult.CONTROL_AF_STATE)) { 2, 4 -> 1; 5, 6 -> -1; else -> 0 }); put("tele", r?.get(CaptureResult.LOGICAL_MULTI_CAMERA_ACTIVE_PHYSICAL_ID) ?: "")
                 put("levels", if (look.levels) bins else emptyList<Any>()); put("sound", ear?.level() ?: emptyList<Double>()); put("mic", ear?.name ?: "")
                 put("heat", (context.getSystemService(Context.POWER_SERVICE) as PowerManager).currentThermalStatus)
+                trace?.let { put("trace", min(1.0, (System.nanoTime() - it.began) / 1e9 / it.seconds)) }
                 tape?.let { put("ms", it.lengthMs()); put("bytes", it.sizeBytes()); put("paused", it.paused) }
             })
         } catch (x: Throwable) { Log.w(TAG, "report", x) }
@@ -226,12 +265,28 @@ internal class Stage(private val context: Context, private val screen: SurfaceTe
         val hold = phoneHold; val turn = if (e.lens.front) (e.lens.sensorTurn - hold + 360) % 360 else (e.lens.sensorTurn + hold) % 360
         val l = look; val now = setup; val mirror = now.mirror && e.lens.front; val square = !now.film && now.shape < 1.05
         if (second?.seen == true) { pair(hold, l, give); return@post }
+        if (now.trace.isNotEmpty()) {
+            if (trace != null) { give(null, "Снимок ещё делается"); return@post }
+            try { use(window); val w = if (e.upright < 1) min(e.size.width, e.size.height) else max(e.size.width, e.size.height); val h = (w / e.upright).toInt()
+                trace = Trace(when (now.trace) { "lights" -> 2f; "crowd" -> 3f; else -> 1f }, now.seconds, Sheet(w, h, true), Sheet(w, h, true), System.nanoTime(), hold, l, give); G.glBindFramebuffer(G.GL_FRAMEBUFFER, 0)
+            } catch (x: Throwable) { Log.w(TAG, "trace", x); give(null, x.message ?: "Не получилось") }
+            return@post
+        }
+        val plan = Darkroom.Plan(l, square, mirror, !now.film, seen(hold, e.lens.front), over(e), if (now.film) 0f else now.lift)
+        if (now.series > 1 && !now.film && e.canPhoto) {
+            e.series(now.series, turn) { shots, words ->
+                if (shots.isEmpty()) { give(null, words); return@series }
+                lab.execute { try { give(listOf(Darkroom.develop(context, shots.map { it.jpeg }, plan).toString()), "") }
+                    catch (x: Throwable) { Log.w(TAG, "series", x); val saved = runCatching { Gallery.write(context, "jpg") { it.write(shots[0].jpeg) }.toString() }.getOrNull(); if (saved != null) give(listOf(saved), "Обработка не удалась, сохранён исходный снимок") else give(null, x.message ?: "Не удалось сохранить снимок") } }
+            }
+            return@post
+        }
         e.photo(flash, turn) { shot, words ->
             if (shot == null) { give(null, words); return@photo }
             lab.execute { try {
-                val made = mutableListOf<String>(); val change = l.graded || l.melt > 0 && !now.film || square || mirror
+                val made = mutableListOf<String>(); val change = l.changed || l.melt > 0 && !now.film || square || mirror || plan.over > 1.01f || plan.lift > 0
                 if (!change || keep) made.add(Gallery.write(context, "jpg") { it.write(shot.jpeg) }.toString())
-                if (change) made.add(0, Darkroom.develop(context, shot.jpeg, l, square, mirror).toString())
+                if (change) made.add(0, Darkroom.develop(context, listOf(shot.jpeg), plan).toString())
                 shot.dng?.let { d -> made.add(Gallery.write(context, "dng") { it.write(d) }.toString()) }
                 give(made, words)
             } catch (x: Throwable) { Log.w(TAG, "photo", x); val saved = runCatching { Gallery.write(context, "jpg") { it.write(shot.jpeg) }.toString() }.getOrNull(); if (saved != null) give(listOf(saved), "Обработка не удалась, сохранён исходный снимок") else give(null, x.message ?: "Не удалось сохранить снимок") } }
@@ -251,11 +306,11 @@ internal class Stage(private val context: Context, private val screen: SurfaceTe
                 if (tape != null) { val saved = runCatching { end() }.getOrDefault(emptyList()); tell(mapOf("kind" to "stopped", "message" to "", "uris" to saved)) }
                 closed = true; ear?.leave(); ear = null
                 if (display != EGL14.EGL_NO_DISPLAY && window != EGL14.EGL_NO_SURFACE) { runCatching { use(window) }; drop(second); drop(eye); second = null; eye = null
-                    listOf(tiny, levels, small, soft).forEach { it?.free() }; if (::painter.isInitialized) painter.free()
+                    trace?.free(); trace = null; listOf(tiny, levels, field, second2).forEach { it?.free() }; if (::painter.isInitialized) painter.free()
                     EGL14.eglMakeCurrent(display, EGL14.EGL_NO_SURFACE, EGL14.EGL_NO_SURFACE, EGL14.EGL_NO_CONTEXT); EGL14.eglDestroySurface(display, window); EGL14.eglDestroyContext(display, gl); EGL14.eglReleaseThread() }
             } catch (x: Throwable) { Log.w(TAG, "close", x) } finally { closed = true; gate.countDown() }
             // close() can come twice (the surface goes, then the view): the second time there is nothing left to hand over.
-            if (!thinker.isShutdown) { thinker.execute { people?.close(); people = null }; thinker.shutdown(); lab.shutdown(); thread.quitSafely() }
+            if (!thinker.isShutdown) { thinker.execute { depth?.close(); depth = null }; thinker.shutdown(); lab.shutdown(); thread.quitSafely() }
         }
         // The screen takes its surface back right after this call.
         gate.await(3, TimeUnit.SECONDS)

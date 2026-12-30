@@ -1,11 +1,15 @@
+import type React from 'react';
 import { useState } from 'react';
 import { Linking, ScrollView, View } from 'react-native';
-import type { Hand, LensFacts } from '../../modules/pro-engine';
-import { evList, evName, filmShutter, filters, focusList, focusName, isoList, kelvinList, nearest, shutterList, shutterName } from '../logic';
+import { SvgXml } from 'react-native-svg';
+import Ionicons from '@expo/vector-icons/Ionicons';
+import type { Hand, LensFacts, PhoneFacts } from '../../modules/pro-engine';
+import { apertureName, apertures, effects, evList, evName, filmShutter, filters, focusList, focusName, isoList, kelvinList, nearest, openOf, retros, scenesOf, shutterList, shutterName } from '../logic';
 import { readStats, useReading } from '../meters';
 import type { Layout, Settings } from '../settings';
 import { tr } from '../i18n';
-import { Chip, Chips, color, Round, T, touch } from './kit';
+import { bodies } from './bodies';
+import { Chip, Chips, color, Glass, Icon, Round, T, touch } from './kit';
 import { Dial } from './Dial';
 import { Pressable } from 'react-native';
 
@@ -55,14 +59,30 @@ export function ToolRow({ s, patch }: { s: Settings; patch: Patch }) {
     </ScrollView>;
 }
 export const RETRO = 'https://yaicam.pages.dev';
+const Row = ({ children }: { children: React.ReactNode }) => <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 6, paddingHorizontal: 12 }}>{children}</ScrollView>;
+const amounts = Array.from({ length: 21 }, (_, i) => i / 20), hues = Array.from({ length: 24 }, (_, i) => i / 24);
+/** Colour, retro cameras and effects: three shelves of one drawer. */
 export function FilterRow({ s, patch }: { s: Settings; patch: Patch }) {
-    return <View style={{ gap: 7 }}>
-        {filters.find(f => f.id === s.filter)?.retro && <Pressable accessibilityRole="link" onPress={() => { void Linking.openURL(RETRO).catch(() => undefined); }} style={{ marginHorizontal: 12, padding: 9, borderRadius: 11, backgroundColor: '#4A2C17' }}><T size={12.5} bold tone="#FFD9A8" style={{ textAlign: 'center' }}>Хотите больше — скачайте YAi Retro Camera</T></Pressable>}
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 6, paddingHorizontal: 12 }}>{filters.map(f => <Chip key={f.id} label={f.name} on={s.filter === f.id} onPress={() => patch({ filter: f.id })}/>)}</ScrollView></View>;
+    const [shelf, setShelf] = useState<'colour' | 'retro' | 'fx'>(s.retro ? 'retro' : s.effect !== 'none' ? 'fx' : 'colour'), effect = effects.find(e => e.id === s.effect), retro = retros.find(r => r.id === s.retro);
+    return <View style={{ gap: 9 }}>
+        <View style={{ flexDirection: 'row', justifyContent: 'center', gap: 18 }}>{([['colour', 'Цвет'], ['retro', 'Ретро-камеры'], ['fx', 'Эффекты']] as const).map(([id, name]) => <Pressable key={id} accessibilityRole="tab" accessibilityLabel={tr(name)} accessibilityState={{ selected: shelf === id }} hitSlop={8} onPress={() => { touch(); setShelf(id); }}><T size={12.5} bold tone={shelf === id ? color.ink : color.faint}>{name}</T><View style={{ height: 2, borderRadius: 1, marginTop: 3, backgroundColor: shelf === id ? color.gold : 'transparent' }}/></Pressable>)}</View>
+        {shelf === 'colour' && <Row>{filters.map(f => <Chip key={f.id} label={f.name} on={!s.retro && s.filter === f.id} onPress={() => patch({ filter: f.id, retro: '' })}/>)}</Row>}
+        {shelf === 'retro' && <><Row>{retros.map(r => { const on = s.retro === r.id; return <Pressable key={r.id} accessibilityRole="button" accessibilityLabel={tr(r.name)} accessibilityHint={tr(r.words)} accessibilityState={{ selected: on }} onPress={() => { touch(true); patch({ retro: on ? '' : r.id, filter: 'none' }); }} style={{ width: 98, alignItems: 'center', paddingTop: 5, paddingBottom: 6, borderRadius: 14, borderWidth: 1.4, borderColor: on ? color.gold : '#FFFFFF1F', backgroundColor: on ? '#FFCC2E1F' : '#FFFFFF0D' }}><SvgXml xml={bodies[r.id]} width={84} height={63}/><T size={10.5} bold tone={on ? color.gold : color.ink} numberOfLines={1}>{r.name}</T></Pressable>; })}</Row>
+            {retro && <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 14 }}><T size={11.5} tone={color.soft} style={{ flex: 1 }}>{retro.words}</T><Pressable accessibilityRole="link" hitSlop={6} onPress={() => { void Linking.openURL(RETRO).catch(() => undefined); }}><T size={11.5} bold tone="#FFD9A8">Больше — в YAi Retro Camera</T></Pressable></View>}</>}
+        {shelf === 'fx' && <><Row>{effects.map(e => <Chip key={e.id} label={e.name} on={s.effect === e.id} onPress={() => patch({ effect: e.id })}/>)}</Row>
+            {effect && !effect.fixed && <View style={{ paddingHorizontal: 12 }}><Dial key={effect.id} list={amounts} at={nearest(amounts, s.fxAmount)} name={v => tr('Сила {}', `${Math.round(v * 100)}%`)} label={tr('Сила эффекта')} onChange={v => patch({ fxAmount: v })}/></View>}
+            {effect?.hue && <View style={{ flexDirection: 'row', justifyContent: 'center', paddingHorizontal: 12 }}>{hues.map((h, i) => { const on = nearest(hues, s.fxHue) === i; return <Pressable key={h} accessibilityRole="button" accessibilityLabel={tr('Цвет {}', i + 1)} accessibilityState={{ selected: on }} onPress={() => { touch(); patch({ fxHue: h }); }} style={{ flex: 1, maxWidth: 24, height: 30, justifyContent: 'center' }}><View style={{ height: on ? 26 : 14, borderRadius: 3, backgroundColor: `hsl(${h * 360}, 85%, 55%)`, borderWidth: on ? 2 : 0, borderColor: '#fff' }}/></Pressable>; })}</View>}</>}
+    </View>;
 }
+/** The aperture of the painted lens, in the numbers photographers know. */
 export function MeltRow({ s, patch }: { s: Settings; patch: Patch }) {
-    const list = Array.from({ length: 21 }, (_, i) => i / 20);
-    return <View style={{ paddingHorizontal: 12 }}><Dial list={list} at={nearest(list, s.melt)} name={v => tr('Размытие {}', `${Math.round(v * 100)}%`)} label={tr('Размытие фона')} onChange={v => patch({ melt: v })}/></View>;
+    return <View style={{ paddingHorizontal: 12 }}><Dial list={apertures} at={nearest(apertures, 1.4 / Math.max(.05, s.melt))} name={apertureName} label={tr('Диафрагма: размытие фона')} onChange={v => patch({ melt: openOf(v) })}/></View>;
+}
+export function SceneRow({ s, phone, patch }: { s: Settings; phone: PhoneFacts; patch: Patch }) {
+    const all = scenesOf(phone), now = all.find(x => x.id === s.scene);
+    return <View style={{ gap: 8 }}><Row>{all.map(x => { const on = x.id === s.scene; return <Pressable key={x.id} accessibilityRole="button" accessibilityLabel={tr(x.name)} accessibilityState={{ selected: on }} onPress={() => { touch(true); patch({ scene: x.id }); }}><Glass on={on} style={{ width: 70, height: 56, borderRadius: 16, alignItems: 'center', justifyContent: 'center', gap: 3 }}><Ionicons name={x.icon as Icon} size={20} color={on ? '#000' : color.ink}/><T size={9.5} bold={on} tone={on ? '#000' : color.ink} numberOfLines={1}>{x.name}</T></Glass></Pressable>; })}</Row>
+        {!!now?.words && <T size={11.5} tone={color.soft} style={{ textAlign: 'center', paddingHorizontal: 20 }}>{now.words}</T>}
+        {now?.trace && <View style={{ flexDirection: 'row', justifyContent: 'center', gap: 6 }}>{[2, 4, 8, 15, 30].map(n => <Chip key={n} label={`${n} с`} raw on={s.seconds === n} onPress={() => patch({ seconds: n })}/>)}</View>}</View>;
 }
 export function DuoRow({ s, patch }: { s: Settings; patch: Patch }) {
     const all: { id: Layout; name: string }[] = [{ id: 'pip', name: 'Окошко' }, { id: 'round', name: 'Кружок' }, { id: 'rows', name: 'Верх и низ' }, { id: 'sides', name: 'Рядом' }];

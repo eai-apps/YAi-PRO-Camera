@@ -58,6 +58,7 @@ export function SettingsPage({ s, patch, phone, onClose, onPhone }: { s: Setting
             <Choice label="Форма снимка" value={s.shape} options={[{ value: 4 / 3, name: '4:3', raw: true }, { value: 16 / 9, name: '16:9', raw: true }, { value: 1, name: '1:1', raw: true }]} onChange={shape => patch({ shape })}/>
             <Toggle label="Сохранять и RAW (DNG)" hint={lens.raw ? 'Большие файлы для обработки на компьютере' : 'Этот объектив не отдаёт RAW'} on={s.raw && lens.raw} off={!lens.raw} onChange={raw => patch({ raw })}/>
             <Toggle label="Сохранять снимок и без фильтра" on={s.keep} onChange={keep => patch({ keep })}/>
+            <Toggle label="Место в снимках" hint="Город виден на экране, координаты пишутся в файл снимка" on={s.gps} onChange={gps => patch({ gps })}/>
             <Toggle label="Зеркальные селфи" hint="Как в видоискателе" on={s.mirror} onChange={mirror => patch({ mirror })}/>
         </Group>
         <Group title="Звук">

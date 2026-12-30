@@ -37,11 +37,14 @@ class ProEngineModule : Module() {
 
         AsyncFunction("ask") { what: List<String>, promise: Promise -> Permissions.askForPermissionsWithPermissionsManager(appContext.permissions, promise, *what.map { "android.permission.$it" }.toTypedArray()) }
         Function("granted") { what: String -> context.checkSelfPermission("android.permission.$what") == android.content.pm.PackageManager.PERMISSION_GRANTED }
-        AsyncFunction("report") { Lens.report(context) }
+        AsyncFunction("report") { Lens.report(context) + mapOf("skills" to listOf("series", "trace", "over")) }
         AsyncFunction("microphones") { Ear.devices(context).map { Ear.title(it) }.distinct() }
         Function("focus") { x: Double, y: Double, hold: Boolean -> stage().touch(x.toFloat(), y.toFloat(), hold) ; Unit }
         Function("focusFree") { stage().focusFree(); Unit }
         AsyncFunction("photo") { flash: String, keep: Boolean, promise: Promise -> stage().photo(flash, keep) { uris, words -> promise.give(uris, words) }; Unit }
+        Function("traceStop") { stage().traceStop(); Unit }
+        /** Where the phone is; nothing at all takes the place out of new photos. */
+        Function("place") { lat: Double?, lon: Double?, alt: Double? -> Place.now = if (lat == null || lon == null) null else android.location.Location("app").apply { latitude = lat; longitude = lon; alt?.let { altitude = it }; time = System.currentTimeMillis() }; Unit }
         AsyncFunction("record") { stage().record(); Unit }
         AsyncFunction("pause") { stage().pause(); Unit }
         AsyncFunction("resume") { stage().resume(); Unit }

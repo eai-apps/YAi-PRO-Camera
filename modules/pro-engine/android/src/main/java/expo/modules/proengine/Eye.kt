@@ -66,6 +66,8 @@ internal class Eye(private val manager: CameraManager, private val hand: Handler
         fun shape(s: Size) = abs(s.width.toDouble() / s.height - wantedShape) < .02
         size = when {
             small -> all.filter { shape(it) && it.width <= 1920 }.minByOrNull { abs(it.width - 1280) }
+            // A long exposure is painted from the running picture, so it takes the largest one that still runs well.
+            setup.trace.isNotEmpty() -> all.filter { shape(it) && it.width <= 3300 && lens.rate(it) >= 24 }.maxByOrNull { it.width }
             setup.film -> all.firstOrNull { it.width == setup.width && it.height == setup.height } ?: all.filter { shape(it) && it.width <= setup.width }.maxByOrNull { it.width }
             else -> all.filter { shape(it) && it.width <= 1920 }.maxByOrNull { it.width }
         } ?: all.filter { it.width <= 1920 }.maxByOrNull { it.width.toLong() * it.height } ?: all.first()
@@ -80,7 +82,7 @@ internal class Eye(private val manager: CameraManager, private val hand: Handler
         val shape = if (setup.film) size.width.toDouble() / size.height else if (setup.shape > 1.6) 16.0 / 9 else 4.0 / 3
         val jpegs = lens.map?.getOutputSizes(ImageFormat.JPEG)?.toList() ?: return
         val fits = jpegs.filter { abs(it.width.toDouble() / it.height - shape) < .03 }.ifEmpty { jpegs }
-        val photo = (if (setup.film || level == 2) fits.filter { it.width <= max(size.width, 1920) }.ifEmpty { fits } else fits).maxByOrNull { it.width.toLong() * it.height } ?: return
+        val photo = (if (setup.film || level == 2 || setup.trace.isNotEmpty()) fits.filter { it.width <= max(size.width, 1920) }.ifEmpty { fits } else fits).maxByOrNull { it.width.toLong() * it.height } ?: return
         stillSize = photo; still = ImageReader.newInstance(photo.width, photo.height, ImageFormat.JPEG, 3)
         if (setup.dng && !setup.film && lens.raw && level == 0) lens.map.getOutputSizes(ImageFormat.RAW_SENSOR).maxByOrNull { it.width.toLong() * it.height }?.let { negative = ImageReader.newInstance(it.width, it.height, ImageFormat.RAW_SENSOR, 2) }
     }
@@ -149,7 +151,7 @@ internal class Eye(private val manager: CameraManager, private val hand: Handler
         // Focus
         if (w.focus != null && lens.near > 0) { b.set(R.CONTROL_AF_MODE, R.CONTROL_AF_MODE_OFF); b.set(R.LENS_FOCUS_DISTANCE, w.focus.coerceIn(0f, lens.near)) }
         else {
-            val mode = if (focused) R.CONTROL_AF_MODE_AUTO else if (setup.film) R.CONTROL_AF_MODE_CONTINUOUS_VIDEO else R.CONTROL_AF_MODE_CONTINUOUS_PICTURE
+            val mode = if (focused) (if (w.close && lens.traits.get(C.CONTROL_AF_AVAILABLE_MODES)?.contains(R.CONTROL_AF_MODE_MACRO) == true) R.CONTROL_AF_MODE_MACRO else R.CONTROL_AF_MODE_AUTO) else if (setup.film) R.CONTROL_AF_MODE_CONTINUOUS_VIDEO else R.CONTROL_AF_MODE_CONTINUOUS_PICTURE
             has(C.CONTROL_AF_AVAILABLE_MODES, mode) { b.set(R.CONTROL_AF_MODE, it) }
         }
         spot?.let { s ->
@@ -281,13 +283,19 @@ internal class Eye(private val manager: CameraManager, private val hand: Handler
             val b = request(true, flash); b.addTarget(reader.surface); rawReader?.let { b.addTarget(it.surface) }
             // The film goes on while a photo is taken: the frame belongs to both.
             if (setup.film) b.addTarget(target)
-            b.set(R.JPEG_QUALITY, 97); b.set(R.JPEG_ORIENTATION, turn)
+            Place.now?.let { b.set(R.JPEG_GPS_LOCATION, it) }; b.set(R.JPEG_QUALITY, 97); b.set(R.JPEG_ORIENTATION, turn)
             hand.postDelayed(guard, 10_000 + (wish.ns ?: 0L) / 500_000)
             s.capture(b.build(), object : CameraCaptureSession.CaptureCallback() {
                 override fun onCaptureCompleted(x: CameraCaptureSession, r: R, done: TotalCaptureResult) { facts = done; check() }
                 override fun onCaptureFailed(x: CameraCaptureSession, r: R, failure: CaptureFailure) = end(null, "Камера не смогла снять (${failure.reason})")
             }, hand)
         } catch (e: Exception) { Log.w(TAG, "photo", e); end(null, e.message ?: "Камера не ответила") }
+    }
+    /** Several photos one after another; what came is given even if the camera got tired on the way. */
+    fun series(count: Int, turn: Int, give: (List<Shot>, String) -> Unit) {
+        val all = mutableListOf<Shot>()
+        fun next() { photo("off", turn) { shot, words -> if (shot != null) all.add(shot); if (shot == null || all.size >= count || closed) give(all, words) else next() } }
+        next()
     }
     fun close() {
         if (closed) return; closed = true

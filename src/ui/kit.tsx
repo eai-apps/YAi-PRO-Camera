@@ -3,6 +3,7 @@ import { Animated, BackHandler, Easing, Pressable, ScrollView, StyleProp, StyleS
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import * as Haptics from 'expo-haptics';
+import { GlassView, isLiquidGlassAvailable } from 'expo-glass-effect';
 import { tr, units, useLanguage } from '../i18n';
 
 export type Icon = React.ComponentProps<typeof Ionicons>['name'];
@@ -13,6 +14,13 @@ export const touch = (hard = false) => { void Haptics.impactAsync(hard ? Haptics
 export function T({ size = 13, bold, tone = color.ink, raw, mono, style, children, ...rest }: TextProps & { size?: number; bold?: boolean; tone?: string; raw?: boolean; mono?: boolean }) {
     useLanguage();
     return <Text {...rest} maxFontSizeMultiplier={1.25} style={[{ color: tone, fontSize: size, fontWeight: bold ? '600' : '400', ...mono ? { fontVariant: ['tabular-nums'] as const } : {} }, style]}>{typeof children === 'string' ? raw ? units(children) : tr(children) : children}</Text>;
+}
+const liquid = (() => { try { return isLiquidGlassAvailable(); } catch { return false; } })();
+const edge = { borderWidth: StyleSheet.hairlineWidth * 2, borderColor: '#FFFFFF33', boxShadow: 'inset 0px 1.2px 1px #FFFFFF59, inset 0px -1px 2px #FFFFFF1A, 0px 3px 10px #00000059' } as const;
+/** Real liquid glass where the iPhone has it; elsewhere a clear plate with a lit edge. */
+export function Glass({ children, style, on }: { children?: React.ReactNode; style?: StyleProp<ViewStyle>; on?: boolean }) {
+    if (liquid) return <GlassView glassEffectStyle="regular" colorScheme="dark" isInteractive tintColor={on ? color.gold : undefined} style={style}>{children}</GlassView>;
+    return <View style={[edge, { backgroundColor: on ? color.gold : '#3A3C4266' }, style]}>{children}</View>;
 }
 /** Buttons stay where they are; what is drawn on them follows the way the phone is held. */
 export const Turned = createContext(0);
@@ -26,13 +34,13 @@ export function Upright({ children, style }: { children: React.ReactNode; style?
 }
 export function Round({ icon, label, on, tone, size = 38, off, clear, onPress, onLongPress }: { icon: Icon; label: string; on?: boolean; tone?: string; size?: number; off?: boolean; clear?: boolean; onPress: () => void; onLongPress?: () => void }) {
     return <Pressable accessibilityRole="button" accessibilityLabel={tr(label)} accessibilityState={{ selected: !!on, disabled: !!off }} disabled={off} hitSlop={5} onPress={() => { touch(); onPress(); }} onLongPress={onLongPress}
-        style={({ pressed }) => ({ width: size, height: size, borderRadius: size / 2, alignItems: 'center', justifyContent: 'center', backgroundColor: clear ? 'transparent' : on ? color.gold : color.glass, opacity: off ? .3 : pressed ? .6 : 1 })}>
-        <Upright><Ionicons name={icon} size={size * .52} color={on && !clear ? '#000' : on ? color.gold : tone ?? color.ink}/></Upright>
+        style={({ pressed }) => ({ opacity: off ? .3 : pressed ? .6 : 1, transform: [{ scale: pressed ? .94 : 1 }] })}>
+        {(() => { const face = <Upright><Ionicons name={icon} size={size * .52} color={on && !clear ? '#000' : on ? color.gold : tone ?? color.ink}/></Upright>, shape = { width: size, height: size, borderRadius: size / 2, alignItems: 'center', justifyContent: 'center' } as const; return clear ? <View style={shape}>{face}</View> : <Glass on={on} style={shape}>{face}</Glass>; })()}
     </Pressable>;
 }
 export function Chip({ label, on, raw, off, onPress }: { label: string; on?: boolean; raw?: boolean; off?: boolean; onPress: () => void }) {
     return <Pressable accessibilityRole="button" accessibilityLabel={raw ? label : tr(label)} accessibilityState={{ selected: !!on, disabled: !!off }} disabled={off} onPress={() => { touch(); onPress(); }}
-        style={({ pressed }) => ({ paddingHorizontal: 12, minHeight: 32, borderRadius: 16, justifyContent: 'center', backgroundColor: on ? color.gold : color.press, opacity: off ? .35 : pressed ? .7 : 1 })}>
+        style={({ pressed }) => ({ paddingHorizontal: 12, minHeight: 32, borderRadius: 16, justifyContent: 'center', backgroundColor: on ? color.gold : '#FFFFFF1A', borderWidth: StyleSheet.hairlineWidth, borderColor: on ? color.gold : '#FFFFFF2E', opacity: off ? .35 : pressed ? .7 : 1 })}>
         <T raw={raw} size={12.5} bold={on} tone={on ? '#000' : color.ink}>{label}</T></Pressable>;
 }
 export const Chips = ({ children }: { children: React.ReactNode }) => <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 7 }}>{children}</View>;
