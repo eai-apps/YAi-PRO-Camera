@@ -1,0 +1,11 @@
+node_modules/
+android/
+!modules/*/android/
+ios/
+!modules/*/ios/
+dist*/
+.expo/
+*.apk
+*.log
+build/
+__pycache__/

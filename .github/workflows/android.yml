@@ -1,0 +1,85 @@
+name: Android
+# Every push to main: checks -> APK -> engine and robot on Android 10 and 16 -> beta release with a permanent link.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, 'test/**']
+    paths-ignore: ['**.md', 'tasks/**', 'modules/pro-engine/ios/**', '.github/workflows/ios.yml', 'tools/ios/**']
+permissions: { contents: read }
+concurrency: { group: 'android-${{ github.ref }}', cancel-in-progress: true }
+env: { CI: '1', EXPO_NO_TELEMETRY: '1' }
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 70
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo "ANDROID_VERSION_CODE=$((100 + GITHUB_RUN_NUMBER))" >> "$GITHUB_ENV"
+      - uses: actions/setup-node@v4
+        with: { node-version: '22', cache: npm }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17', cache: gradle }
+      - run: npm ci --no-audit --no-fund
+      - run: npm run typecheck && npm test -- --runInBand
+      - run: |
+          sudo apt-get install -y -qq libegl1 libgles2 libgl1-mesa-dri >/dev/null && pip3 install -q --break-system-packages PyOpenGL numpy && python3 tools/check-shaders.py
+      - run: npx expo prebuild --clean --platform android --no-install
+      - name: APK
+        run: |
+          cd android && set -o pipefail
+          ./gradlew :app:assembleRelease :pro-engine:assembleDebugAndroidTest --console=plain -PreactNativeArchitectures=arm64-v8a,armeabi-v7a,x86_64 2>&1 | tee /tmp/gradle.log | grep -E '^e: |FAILED|BUILD|What went wrong' -A4 || { tail -60 /tmp/gradle.log; exit 1; }
+          cd .. && cp android/app/build/outputs/apk/release/app-release.apk YAi-Pro-Camera.apk
+          cp "$(find modules/pro-engine/android/build/outputs/apk/androidTest -name '*.apk' | head -1)" engine-test.apk; ls -la *.apk
+      - name: Look into the APK
+        run: |
+          tools=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          "$tools/aapt2" dump badging YAi-Pro-Camera.apk | grep -E "^package|dkVersion|uses-permission|native-code"
+          "$tools/zipalign" -c -P 16 4 YAi-Pro-Camera.apk && echo "ready for 16 KB pages" || echo "::warning::zip is not aligned for 16 KB"
+          rm -rf /tmp/so && mkdir /tmp/so && unzip -q YAi-Pro-Camera.apk 'lib/arm64-v8a/*' -d /tmp/so && for f in /tmp/so/lib/arm64-v8a/*.so; do readelf -lW "$f" | awk -v f="$(basename "$f")" '/LOAD/ && $NF=="0x1000" {print "::warning::4 KB library " f; exit}'; done
+          "$tools/apksigner" verify --print-certs YAi-Pro-Camera.apk | grep -m1 SHA-256
+      - uses: actions/upload-artifact@v4
+        with: { name: apk, path: '*.apk' }
+  phone:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions: { contents: write }
+    strategy:
+      fail-fast: false
+      matrix: { include: [{ api: 29, camera: emulated, gpu: swiftshader_indirect }, { api: 36, camera: virtualscene, gpu: swangle_indirect }] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: actions/download-artifact@v4
+        with: { name: apk }
+      - run: sudo chmod 666 /dev/kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          target: google_apis
+          arch: x86_64
+          ram-size: 4096M
+          cores: 4
+          profile: pixel_5
+          emulator-options: -no-window -gpu ${{ matrix.gpu }} -noaudio -no-boot-anim -no-snapshot-save -skin 540x1170 -camera-back ${{ matrix.camera }} -camera-front emulated
+          script: bash scripts/smoke.sh ${{ matrix.api }}
+      - if: always()
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: bash scripts/keep-shots.sh android-${{ matrix.api }}
+  release:
+    needs: phone
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: apk }
+      - env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          version=$(node -p "require('./src/release.json').version")
+          sha256sum YAi-Pro-Camera.apk > SHA256SUMS.txt
+          node -e "const r=require('./src/release.json');console.log(r.notes.map(n=>'- '+n).join('\n')+'\n\nAndroid 10 и новее.')" > /tmp/notes.md
+          gh release delete beta --yes --cleanup-tag 2>/dev/null || true
+          gh release create beta YAi-Pro-Camera.apk SHA256SUMS.txt --target "$GITHUB_SHA" --prerelease --title "Бета $version" --notes-file /tmp/notes.md

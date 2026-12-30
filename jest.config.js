@@ -1,0 +1,1 @@
+module.exports = { preset: 'ts-jest', testMatch: ['**/__tests__/*.test.ts'], modulePathIgnorePatterns: ['/android/', '/ios/'], transform: { '^.+\\.tsx?$': ['ts-jest', { tsconfig: { module: 'commonjs', target: 'es2022', esModuleInterop: true, jsx: 'react-jsx', strict: true, skipLibCheck: true }, diagnostics: false }] } };
