@@ -1,3 +1,8 @@
 
-expo.modules.proengine.EngineTest:......INSTRUMENTATION_RESULT: shortMsg=Process crashed.
-INSTRUMENTATION_CODE: 0
+expo.modules.proengine.EngineTest:.......
+
+Time: 57.839
+
+OK (7 tests)
+
+
