@@ -213,8 +213,8 @@ export function CameraScreen({ s, patch, latest, phone: whole, shown, onShots, o
         {turned ? <View style={{ flex: 1, flexDirection: 'row' }}><View style={{ flex: 1, justifyContent: 'center' }}>{picture}</View>
             <View style={{ width: wide ? 330 : 250, paddingTop: insets.top + 6, paddingBottom: insets.bottom + 14, paddingRight: insets.right, justifyContent: 'space-between' }}>{top}<View style={{ gap: 14 }}>{zooms}{extra}{!filming && modeRow}{controls}</View></View></View>
             : <View style={{ flex: 1 }}><View style={{ position: 'absolute', top: topRoom, left: 0, right: 0 }}>{picture}</View>
-                <View style={{ position: 'absolute', top: 0, left: 0, right: 0, paddingTop: insets.top + 1, paddingBottom: 3, backgroundColor: topRoom < insets.top + 44 ? '#00000066' : 'transparent' }}>{top}</View>
+                <View style={{ position: 'absolute', top: 0, left: 0, right: 0, paddingTop: insets.top + 1, paddingBottom: 3, backgroundColor: topRoom < insets.top + 44 ? '#00000099' : 'transparent' }}>{top}</View>
                 <View pointerEvents="box-none" style={{ position: 'absolute', bottom: 0, left: 0, right: 0 }}><View pointerEvents="box-none" style={{ paddingBottom: 8 }}>{zooms}</View>
-                    <View style={{ gap: 8, paddingTop: 8, paddingBottom: insets.bottom + 12, backgroundColor: '#000000A6' }}>{extra}{!filming && modeRow}{controls}</View></View></View>}
+                    <View style={{ gap: 8, paddingTop: 8, paddingBottom: insets.bottom + 12, backgroundColor: '#000000CC' }}>{extra}{!filming && modeRow}{controls}</View></View></View>}
     </View></Turned.Provider>;
 }

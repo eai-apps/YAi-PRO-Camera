@@ -62,6 +62,6 @@ export function Page({ title, onClose, right, children, fixed }: { title: string
     const room = { width: Math.min(width, 700), alignSelf: 'center' as const };
     return <Animated.View style={[StyleSheet.absoluteFill, { backgroundColor: color.ground, opacity: rise, transform: [{ translateY: rise.interpolate({ inputRange: [0, 1], outputRange: [40, 0] }) }] }]}>
         <View style={[room, { paddingTop: insets.top + 4, paddingHorizontal: 12, flexDirection: 'row', alignItems: 'center', gap: 10, height: insets.top + 50 }]}><Round icon="chevron-back" label="Назад" size={34} onPress={onClose}/><T size={18} bold style={{ flex: 1 }} numberOfLines={1}>{title}</T>{right}</View>
-        {fixed ? <View style={[room, { flex: 1 }]}>{children}</View> : <ScrollView style={{ flex: 1 }} contentContainerStyle={[room, { paddingHorizontal: 14, paddingBottom: insets.bottom + 28 }]} keyboardShouldPersistTaps="handled">{children}</ScrollView>}
+        {fixed ? <View style={[room, { flex: 1 }]}>{children}</View> : <ScrollView style={{ flex: 1, marginBottom: insets.bottom }} contentContainerStyle={[room, { paddingHorizontal: 14, paddingBottom: 28 }]} keyboardShouldPersistTaps="handled">{children}</ScrollView>}
     </Animated.View>;
 }

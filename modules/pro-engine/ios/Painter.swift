@@ -11,7 +11,7 @@ struct Uniforms {
 /// A picture on the video chip: two planes of a camera frame or one of a finished photo.
 struct Plate { let y: MTLTexture, c: MTLTexture?, /** clockwise turn that puts it upright */ turn: Int, /** selfie, seen as in a mirror */ own: Bool
   var upright: Float { turn % 180 != 0 ? Float(y.height) / Float(y.width) : Float(y.width) / Float(y.height) } }
-struct Stroke { var plate: Plate, place = SIMD4<Float>(0, 0, 1, 1), hold = 0, out = 0, flip = false, round: Float = 0, whole = false, tools = false, mask: MTLTexture?, maskHold = 0, soft: MTLTexture?, power: Float = 0 }
+struct Stroke { var plate: Plate, place = SIMD4<Float>(0, 0, 1, 1), hold = 0, out = 0, flip = false, round: Float = 0, whole = false, tools = false, mask: MTLTexture? = nil, maskHold = 0, soft: MTLTexture? = nil, power: Float = 0 }
 
 /// All painting with Metal. Geometry and colours are those of Painter.kt: change both.
 final class Painter {
