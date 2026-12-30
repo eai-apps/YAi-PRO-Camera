@@ -1,4 +1,5 @@
 import AVFoundation
+import CoreLocation
 import ExpoModulesCore
 
 final class Refusal: Exception, @unchecked Sendable { private let words: String; init(_ e: Error) { words = (e as? Trouble)?.words ?? e.localizedDescription; super.init() }; override var reason: String { words } }
@@ -27,11 +28,13 @@ public final class ProEngineModule: Module {
 
     AsyncFunction("ask") { (what: [String]) async in for w in what { _ = await AVCaptureDevice.requestAccess(for: ProEngineModule.kind(w)) } }
     Function("granted") { (what: String) in AVCaptureDevice.authorizationStatus(for: ProEngineModule.kind(what)) == .authorized }
-    AsyncFunction("report") { () in Lens.report() }.runOnQueue(.main)
+    AsyncFunction("report") { () in Lens.report().merging(["skills": ["trace", "over"]]) { $1 } }.runOnQueue(.main)
     AsyncFunction("microphones") { () -> [String] in Array(NSOrderedSet(array: (AVAudioSession.sharedInstance().availableInputs ?? []).map(Stage.title))) as? [String] ?? [] }
     Function("focus") { (x: Double, y: Double, hold: Bool) in DispatchQueue.main.async { if let v = ProCameraView.current { v.stage?.touch(x, y, hold, view: v.bounds.size) } } }
     Function("focusFree") { ProCameraView.current?.stage?.focusFree() }
     AsyncFunction("photo") { (flash: String, keep: Bool) async throws -> [String] in try await self.tidy { try await self.stage().photo(flash, keep: keep) } }
+    Function("traceStop") { ProCameraView.current?.stage?.traceStop() }
+    Function("place") { (lat: Double?, lon: Double?, alt: Double?) in Gallery.place = lat.flatMap { a in lon.map { CLLocation(coordinate: CLLocationCoordinate2D(latitude: a, longitude: $0), altitude: alt ?? 0, horizontalAccuracy: 30, verticalAccuracy: alt == nil ? -1 : 30, timestamp: Date()) } } }
     AsyncFunction("record") { () async throws in try await self.tidy { try self.stage().record() } }
     AsyncFunction("pause") { () async throws in try await self.tidy { try self.stage().pause() } }
     AsyncFunction("resume") { () async throws in try await self.tidy { try self.stage().resume() } }

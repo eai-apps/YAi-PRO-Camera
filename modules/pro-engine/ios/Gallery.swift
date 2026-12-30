@@ -1,4 +1,5 @@
 import AVFoundation
+import CoreLocation
 import Photos
 import QuickLook
 import UIKit
@@ -6,6 +7,8 @@ import UIKit
 /// Finished work goes to «Photos». The app only remembers which of the pictures there are its own.
 enum Gallery {
   private static let book = "taken"
+  /// Where the device is, if the person allowed to write it into photos.
+  static var place: CLLocation?
   private static var own: [String] { get { UserDefaults.standard.stringArray(forKey: book) ?? [] } set { UserDefaults.standard.set(Array(newValue.suffix(5000)), forKey: book) } }
   private static func allowed() async -> Bool { let s = await PHPhotoLibrary.requestAuthorization(for: .readWrite); return s == .authorized || s == .limited }
   /// Photo with its RAW, or a film. The files are moved, not copied.
@@ -15,6 +18,7 @@ enum Gallery {
     if let raw { let u = FileManager.default.temporaryDirectory.appendingPathComponent("\(UUID().uuidString).dng"); try raw.write(to: u); temp = u }
     try await PHPhotoLibrary.shared().performChanges {
       let r = PHAssetCreationRequest.forAsset(), move = PHAssetResourceCreationOptions(); move.shouldMoveFile = true
+      r.location = place
       if let photo { r.addResource(with: .photo, data: photo, options: nil); if let temp { r.addResource(with: .alternatePhoto, fileURL: temp, options: move) } }
       if let film { r.addResource(with: .video, fileURL: film, options: move) }
       id = r.placeholderForCreatedAsset?.localIdentifier ?? ""

@@ -29,7 +29,7 @@
     },
     "plugins": [
       "expo-font",
-      ["expo-location", { "locationWhenInUsePermission": "Чтобы записать в снимок место съёмки, если ты это включишь.", "isAndroidBackgroundLocationEnabled": false }],
+      ["expo-location", { "locationWhenInUsePermission": "Чтобы записать в снимок место съёмки, если ты это включишь.", "locationAlwaysPermission": false, "locationAlwaysAndWhenInUsePermission": false, "isAndroidBackgroundLocationEnabled": false }],
       ["expo-splash-screen", { "backgroundColor": "#000000", "image": "./assets/adaptive.png", "imageWidth": 160 }],
       "./plugins/withNative"
     ]

@@ -1,3 +1,6 @@
+require 'fileutils'
+# One model for both systems: it lives with the Android engine and is copied here while the pods are installed.
+FileUtils.mkdir_p(File.join(__dir__, 'model')); FileUtils.cp(File.join(__dir__, '../android/src/main/assets/depth.onnx'), File.join(__dir__, 'model/depth.onnx'))
 Pod::Spec.new do |s|
   s.name           = 'ProEngine'
   s.version        = '0.1.0'
@@ -9,7 +12,9 @@ Pod::Spec.new do |s|
   s.source         = { :git => '' }
   s.static_framework = true
   s.dependency 'ExpoModulesCore'
-  s.frameworks     = 'AVFoundation', 'AVKit', 'Metal', 'MetalKit', 'QuartzCore', 'Photos', 'QuickLook', 'Vision', 'CoreMotion', 'ImageIO'
+  s.dependency 'onnxruntime-objc'
+  s.resource_bundles = { 'ProEngineModel' => ['model/depth.onnx'] }
+  s.frameworks     = 'AVFoundation', 'AVKit', 'Metal', 'MetalKit', 'QuartzCore', 'Photos', 'QuickLook', 'Vision', 'CoreMotion', 'CoreLocation', 'ImageIO'
   s.swift_version  = '5.9'
   s.pod_target_xcconfig = { 'DEFINES_MODULE' => 'YES', 'SWIFT_COMPILATION_MODE' => 'wholemodule' }
   s.source_files   = '**/*.swift'

@@ -29,8 +29,10 @@ final class Stage: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate, AVCap
   func set(_ v: Hand) { control.async { self.hand = v; self.adjust() } }
   func set(_ v: Look) { work.async { self.look = v } }
   func hear(_ v: Hears) { control.async { self.hears = v; self.listen() } }
-  func zoomTo(_ v: Double) { control.async { self.zoom = v; self.applyZoom() } }
+  func zoomTo(_ v: Double) { control.async { self.zoom = v; self.work.async { self.aim = nil }; self.applyZoom() } }
   private func change(_ d: AVCaptureDevice, _ f: () -> Void) { do { try d.lockForConfiguration(); f(); d.unlockForConfiguration() } catch { trouble(error) } }
+  /// Enlargement that the camera itself does not give.
+  private func over(_ l: Lens) -> Float { Float(max(1, zoom * l.one / Double(l.device.maxAvailableVideoZoomFactor))) }
   private func applyZoom() { guard let l = eye?.lens else { return }; change(l.device) { l.device.videoZoomFactor = min(max(CGFloat(self.zoom * l.one), l.device.minAvailableVideoZoomFactor), l.device.maxAvailableVideoZoomFactor) } }
 
   // MARK: opening
@@ -53,7 +55,7 @@ final class Stage: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate, AVCap
       for e in [one, two].compactMap({ $0 }) { if let l = e.link, l.isVideoStabilizationSupported { l.preferredVideoStabilizationMode = setup.steady && setup.film ? .auto : .off } }
       s.commitConfiguration()
       if let m = s as? AVCaptureMultiCamSession, m.hardwareCost > 1 { throw Trouble("Телефон не принял эти настройки камеры") }
-      watch(s); session = s; spotted = false; locked = false; work.sync { eye = one; second = two; maskTexture = nil }; learn(one); if let t = two { learn(t) }
+      watch(s); session = s; spotted = false; locked = false; work.sync { eye = one; second = two; found = nil; focus = -1; aim = nil }; learn(one); if let t = two { learn(t) }
       adjust(); applyZoom(); listen(); s.startRunning()
     } catch { key = ""; if setup.second.isEmpty { tell(["kind": "lost", "message": (error as? Trouble)?.words ?? error.localizedDescription, "busy": false, "lens": setup.lens]) } else { trouble(error, "one") } }
     #endif
@@ -107,6 +109,7 @@ final class Stage: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate, AVCap
         var g = d.deviceWhiteBalanceGains(for: AVCaptureDevice.WhiteBalanceTemperatureAndTintValues(temperature: Float(k), tint: Float(h.tint))); let top = d.maxWhiteBalanceGain
         g.redGain = min(max(1, g.redGain), top); g.greenGain = min(max(1, g.greenGain), top); g.blueGain = min(max(1, g.blueGain), top); d.setWhiteBalanceModeLocked(with: g, completionHandler: nil)
       } else { let mode: AVCaptureDevice.WhiteBalanceMode = h.lockColour ? .locked : .continuousAutoWhiteBalance; if d.whiteBalanceMode != mode, d.isWhiteBalanceModeSupported(mode) { d.whiteBalanceMode = mode } }
+      if d.isAutoFocusRangeRestrictionSupported { let want: AVCaptureDevice.AutoFocusRangeRestriction = h.close ? .near : .none; if d.autoFocusRangeRestriction != want { d.autoFocusRangeRestriction = want } }
       if let f = h.focus, l.near > 0 { d.setFocusModeLocked(lensPosition: Float(1 - min(1, max(0, f / l.near))), completionHandler: nil) }
       else if !spotted, d.focusMode != .continuousAutoFocus, d.isFocusModeSupported(.continuousAutoFocus) { d.focusMode = .continuousAutoFocus }
     }
@@ -118,13 +121,14 @@ final class Stage: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate, AVCap
       guard let e = self.eye, view.width > 0, view.height > 0 else { return }; let d = e.lens.device, px = x - 0.5, py = 0.5 - y, r = Double(turnOfScreen) * .pi / 180
       let up = Double(self.work.sync { () -> Float in guard let f = e.frame else { return 0.75 }; let w = Float(CVPixelBufferGetWidth(f)), h = Float(CVPixelBufferGetHeight(f)); return e.turn % 180 != 0 ? h / w : w / h })
       var nx = cos(r) * px - sin(r) * py, ny = sin(r) * px + cos(r) * py, shape = Double(view.width / view.height); if turnOfScreen % 180 != 0 { shape = 1 / shape }; if up > shape { nx *= shape / up } else { ny *= up / shape }
+      let more = Double(self.over(e.lens)); nx /= more; ny /= more; let point = SIMD2(Float(min(1, max(0, nx + 0.5))), Float(min(1, max(0, ny + 0.5)))); self.work.async { if self.look.melt > 0 { self.aim = point } }
       if e.lens.front { nx = -nx }; let t = Double(e.turn) * .pi / 180, bx = cos(t) * nx - sin(t) * ny, by = sin(t) * nx + cos(t) * ny, p = CGPoint(x: min(1, max(0, bx + 0.5)), y: min(1, max(0, 0.5 - by)))
       self.spotted = true; self.locked = false
       self.change(d) { if self.hand.focus == nil, d.isFocusPointOfInterestSupported, d.isFocusModeSupported(.autoFocus) { d.focusPointOfInterest = p; d.focusMode = .autoFocus }; if self.hand.iso == nil, d.isExposurePointOfInterestSupported { d.exposurePointOfInterest = p; d.exposureMode = .continuousAutoExposure } }
       if hold { self.control.asyncAfter(deadline: .now() + 0.9) { if self.spotted { self.locked = true; self.adjust() } } }
     }
   }
-  func focusFree() { control.async { guard let d = self.eye?.lens.device else { return }; self.spotted = false; self.locked = false; self.change(d) { let c = CGPoint(x: 0.5, y: 0.5); if d.isFocusPointOfInterestSupported { d.focusPointOfInterest = c }; if d.isExposurePointOfInterestSupported { d.exposurePointOfInterest = c } }; self.adjust() } }
+  func focusFree() { control.async { guard let d = self.eye?.lens.device else { return }; self.spotted = false; self.locked = false; self.work.async { self.aim = nil }; self.change(d) { let c = CGPoint(x: 0.5, y: 0.5); if d.isFocusPointOfInterestSupported { d.focusPointOfInterest = c }; if d.isExposurePointOfInterestSupported { d.exposurePointOfInterest = c } }; self.adjust() } }
 
   // MARK: sound
   private func listen() {
@@ -158,11 +162,15 @@ final class Stage: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate, AVCap
     e.frame = b; if !ready { ready = true; hello(e) }
     autoreleasepool { frame(e, b, host(at, session)) }
   }
-  private var tiny: MTLTexture?, tinyBuffer: CVPixelBuffer?, small: MTLTexture?, soft: MTLTexture?, maskTexture: MTLTexture?, maskHold = 0, presence: Float = 0, thinking = false
-  private let thinker = DispatchQueue(label: "yai.pro.people", qos: .userInitiated), finder = VNGeneratePersonSegmentationRequest()
+  private var field: MTLTexture?, spare: MTLTexture?, found: Depth.Found?, mapHold = 0, focus: Float = -1, lastFocus = 0.0, thinking = false, depth: Depth?, depthBroken = false
+  /// The chosen sharp point as the device stands upright, from the lower left corner.
+  private var aim: SIMD2<Float>?
+  private let thinker = DispatchQueue(label: "yai.pro.depth", qos: .userInitiated)
+  /// The same point in the picture as people see it when the device is held so.
+  private func seen(_ hold: Int) -> SIMD2<Float>? { aim.map { p in let a = -Float(hold) * .pi / 180, x = p.x - 0.5, y = p.y - 0.5; return SIMD2(cos(a) * x - sin(a) * y + 0.5, sin(a) * x + cos(a) * y + 0.5) } }
   private func frame(_ e: Eye, _ b: CVPixelBuffer, _ at: CMTime) {
     guard let plate = painter.plate(b, turn: e.turn, own: e.lens.front), let commands = painter.queue.makeCommandBuffer() else { return }
-    let now = CACurrentMediaTime(), seconds = Float(now - began), melt = setup.mode != "slow" && look.melt > 0; if melt { prepare(plate, commands) }
+    let now = CACurrentMediaTime(), seconds = Float(now - began), melt = setup.mode != "slow" && look.melt > 0; if melt { prepare(plate, commands, now) }; expose(plate, commands, now)
     if setup.mode != "slow" || now - lastScreen > 0.03, let d = screen.nextDrawable() { lastScreen = now; compose(plate, on: d.texture, commands, screenHold, 0, true, seconds); commands.present(d) }
     if let tape, let t = tape.stamp(at), let into = tape.buffer(), let target = painter.texture(into, 0, .bgra8Unorm) { compose(plate, on: target, commands, tapeHold, tapeOut, false, seconds); commands.addCompletedHandler { _ in tape.add(into, at: t) } }
     // The camera's own picture must stay alive until the chip has read it.
@@ -173,7 +181,10 @@ final class Stage: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate, AVCap
   private func compose(_ plate: Plate, on target: MTLTexture, _ c: MTLCommandBuffer, _ hold: Int, _ out: Int, _ onScreen: Bool, _ seconds: Float) {
     let two = second.flatMap { e in e.frame.flatMap { painter.plate($0, turn: e.turn, own: e.lens.front) } }
     func stroke(_ p: Plate) -> Stroke { Stroke(plate: p, hold: hold, out: out, flip: p.own && !onScreen && !setup.mirror, tools: onScreen) }
-    guard let two else { var s = stroke(plate); if look.melt > 0, setup.mode != "slow", let m = maskTexture, let f = soft { s.mask = m; s.maskHold = maskHold; s.soft = f; s.power = min(1, presence * 1.4) }; painter.paint(c, s, look, on: target, clear: true, seconds: seconds); return }
+    guard let two else { var s = stroke(plate)
+      if let t = tracing, t.count > 0 { s.plate = Plate(y: t.now, c: nil, turn: 0, own: false) } else if look.melt > 0, setup.mode != "slow", found != nil, let f = field { s.soft = f; s.power = 1 }
+      if let l = eye?.lens { s.over = over(l) }; if look.paper { s.place = Painter.window }
+      painter.paint(c, s, look, on: target, clear: true, seconds: seconds); return }
     var a = stroke(look.swapped ? two : plate), b = stroke(look.swapped ? plate : two); let fw = Float(out % 180 != 0 ? target.height : target.width), fh = Float(out % 180 != 0 ? target.width : target.height)
     switch look.layout {
     case "rows": a.place = SIMD4(0, 0.5, 1, 0.5); b.place = SIMD4(0, 0, 1, 0.5)
@@ -182,21 +193,39 @@ final class Stage: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate, AVCap
       b.place = SIMD4(gx + (1 - 2 * gx - pw) * look.x, 1 - gy - ph - (1 - 2 * gy - ph) * look.y, pw, ph); b.round = round ? 0.18 : 0.035 }
     painter.paint(c, a, look, on: target, clear: true, seconds: seconds); painter.paint(c, b, look, on: target, clear: false, seconds: seconds)
   }
-  static func square() -> CVPixelBuffer? { var b: CVPixelBuffer?; CVPixelBufferCreate(nil, 256, 256, kCVPixelFormatType_32BGRA, [kCVPixelBufferMetalCompatibilityKey: true, kCVPixelBufferIOSurfacePropertiesKey: [String: Any]()] as CFDictionary, &b); return b }
-  /// Looks for people on a small upright picture. Returns the mask as a texture and how surely somebody is there.
-  static func people(_ request: VNGeneratePersonSegmentationRequest, _ b: CVPixelBuffer, fine: Bool) -> (MTLTexture, Float)? {
-    request.qualityLevel = fine ? .accurate : .balanced; request.outputPixelFormat = kCVPixelFormatType_OneComponent8; try? VNImageRequestHandler(cvPixelBuffer: b, orientation: .up).perform([request]); guard let m = request.results?.first?.pixelBuffer else { return nil }
-    CVPixelBufferLockBaseAddress(m, .readOnly); defer { CVPixelBufferUnlockBaseAddress(m, .readOnly) }; let w = CVPixelBufferGetWidth(m), h = CVPixelBufferGetHeight(m), row = CVPixelBufferGetBytesPerRow(m); guard let p = CVPixelBufferGetBaseAddress(m)?.assumingMemoryBound(to: UInt8.self) else { return nil }
-    let d = MTLTextureDescriptor.texture2DDescriptor(pixelFormat: .r8Unorm, width: w, height: h, mipmapped: false); guard let t = Painter.device?.makeTexture(descriptor: d) else { return nil }; t.replace(region: MTLRegionMake2D(0, 0, w, h), mipmapLevel: 0, withBytes: p, bytesPerRow: row)
-    var sum = 0, n = 0; for y in stride(from: 0, to: h, by: 4) { for x in stride(from: 0, to: w, by: 4) { sum += Int(p[y * row + x]); n += 1 } }; return (t, min(1, max(0, (Float(sum) / Float(max(1, n)) / 255 - 0.008) / 0.02)))
-  }
-  private func prepare(_ plate: Plate, _ c: MTLCommandBuffer) {
-    let up = plate.upright, w = up < 1 ? 288 : Int(288 * up), h = up < 1 ? Int(288 / up) : 288; if soft?.width != w || soft?.height != h { small = painter.sheet(w, h); soft = painter.sheet(w, h) }
-    if !thinking, let own = painter.queue.makeCommandBuffer(), let b = Stage.square(), let t = painter.texture(b, 0, .bgra8Unorm) {
-      thinking = true; let hold = phoneHold; painter.paint(own, Stroke(plate: plate, hold: hold, whole: true), Look(), on: t, clear: true, seconds: 0)
-      own.addCompletedHandler { _ in withExtendedLifetime(plate.y) {}; self.thinker.async { let found = Stage.people(self.finder, b, fine: false); self.work.async { if let (m, p) = found { self.maskTexture = m; self.maskHold = hold; self.presence = self.presence * 0.7 + p * 0.3 }; self.thinking = false } } }; own.commit()
+  /// The picture through an open lens; nearness is found beside the camera and may be a few frames old.
+  private func prepare(_ plate: Plate, _ c: MTLCommandBuffer, _ now: Double) {
+    if depthBroken { return }; let up = plate.upright, w = up < 1 ? 540 : Int(540 * up), h = up < 1 ? Int(540 / up) : 540; if field?.width != w || field?.height != h { field = painter.sheet(w, h); spare = painter.sheet(w, h) }
+    if !thinking, let own = painter.queue.makeCommandBuffer(), let b = Depth.square(Depth.quick), let t = painter.texture(b, 0, .bgra8Unorm) {
+      thinking = true; let hold = phoneHold, point = seen(hold); painter.paint(own, Stroke(plate: plate, hold: hold, whole: true), Look(), on: t, clear: true, seconds: 0)
+      own.addCompletedHandler { _ in withExtendedLifetime(plate.y) {}; self.thinker.async {
+        let answer = Result { () throws -> Depth.Found in let d = try self.depth ?? Depth(); self.depth = d; return try d.find(b, aim: point, still: false) }
+        self.work.async { self.thinking = false; switch answer { case .success(let f): self.found = f; self.mapHold = hold; case .failure(let e): self.depthBroken = true; self.trouble(e) } } } }; own.commit()
     }
-    if let m = maskTexture, let s = small, let f = soft { painter.melt(c, plate, mask: m, maskHold: maskHold, strength: look.melt, small: s, result: f) }
+    guard let f = found, let field, let spare else { return }; let dt = min(0.2, now - lastFocus); lastFocus = now; focus = focus < 0 ? f.focus : focus + (f.focus - focus) * Float(1 - exp(-dt / 0.22))
+    painter.lens(c, plate, map: f.map, mapHold: mapHold, focus: focus, open: look.melt, field: field, second: spare, fine: false)
+  }
+
+  // MARK: long exposure
+  private final class Trace { let how: Float, seconds: Double, a: MTLTexture, b: MTLTexture, began: Double, hold: Int, look: Look, give: (Result<Data, Error>) -> Void; var count = 0, now: MTLTexture, enough = false
+    init(how: Float, seconds: Double, a: MTLTexture, b: MTLTexture, began: Double, hold: Int, look: Look, give: @escaping (Result<Data, Error>) -> Void) { self.how = how; self.seconds = seconds; self.a = a; self.b = b; self.began = began; self.hold = hold; self.look = look; self.give = give; now = a } }
+  private var tracing: Trace?
+  private func expose(_ plate: Plate, _ c: MTLCommandBuffer, _ now: Double) {
+    guard let t = tracing else { return }; let next = t.now === t.a ? t.b : t.a; t.count += 1; painter.trace(c, plate, past: t.now, next: next, how: t.how, count: t.count); t.now = next
+    if !t.enough, now - t.began < t.seconds { return }; tracing = nil; let flip = plate.own && !setup.mirror
+    c.addCompletedHandler { _ in self.work.async {
+      guard let own = self.painter.queue.makeCommandBuffer() else { t.give(.failure(Trouble("Видеочип занят"))); return }; let lying = t.hold % 180 != 0
+      t.give(Result { try Darkroom.jpeg(width: (lying ? next.height : next.width) / 2 * 2, height: (lying ? next.width : next.height) / 2 * 2, painter: self.painter, commands: own, facts: nil) { target, c in var s = Stroke(plate: Plate(y: next, c: nil, turn: 0, own: false), hold: t.hold, flip: flip); if t.look.paper { s.place = Painter.window }; self.painter.paint(c, s, t.look, on: target, clear: true, seconds: 7) } })
+    } }
+  }
+  func traceStop() { work.async { self.tracing?.enough = true } }
+  private func longExposure(_ hold: Int, _ l: Look, _ plan: Setup) async throws -> Data {
+    try await withCheckedThrowingContinuation { c in work.async {
+      guard self.tracing == nil else { c.resume(throwing: Trouble("Снимок ещё делается")); return }
+      guard let e = self.eye, let f = e.frame, let p = self.painter.plate(f, turn: e.turn, own: false) else { c.resume(throwing: Trouble("Камера ещё не готова")); return }
+      let w = p.turn % 180 != 0 ? p.y.height : p.y.width, h = p.turn % 180 != 0 ? p.y.width : p.y.height; guard let a = self.painter.sheet(w, h), let b = self.painter.sheet(w, h) else { c.resume(throwing: Trouble("Видеочипу не хватило памяти")); return }
+      self.tracing = Trace(how: plan.trace == "lights" ? 2 : plan.trace == "crowd" ? 3 : 1, seconds: plan.seconds, a: a, b: b, began: CACurrentMediaTime(), hold: hold, look: l) { c.resume(with: $0) }
+    } }
   }
   private func measure(_ b: CVPixelBuffer) {
     CVPixelBufferLockBaseAddress(b, .readOnly); defer { CVPixelBufferUnlockBaseAddress(b, .readOnly) }; guard let y = CVPixelBufferGetBaseAddressOfPlane(b, 0)?.assumingMemoryBound(to: UInt8.self), let k = CVPixelBufferGetBaseAddressOfPlane(b, 1)?.assumingMemoryBound(to: UInt8.self) else { return }
@@ -209,7 +238,7 @@ final class Stage: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate, AVCap
   private func report() {
     guard !closed, ready, let l = eye?.lens else { return }; let d = l.device; let heat: Int = { switch ProcessInfo.processInfo.thermalState { case .nominal: return 0; case .fair: return 1; case .serious: return 3; default: return 4 } }()
     var m: [String: Any] = ["kind": "stats", "iso": Int(d.iso), "ns": d.exposureDuration.seconds * 1e9, "focus": Double(1 - d.lensPosition) * l.near, "sharp": d.isAdjustingFocus ? 0 : 1, "levels": look.levels ? bins : [], "sound": peaks.map { $0 <= 0 ? -60 : max(-60, 20 * log10(Double($0))) }, "mic": AVAudioSession.sharedInstance().currentRoute.inputs.first?.portName ?? "", "heat": heat]
-    peaks = peaks.map { _ in 0 }; if let tape { m["ms"] = tape.lengthMs; m["bytes"] = tape.bytes; m["paused"] = tape.paused }; tell(m)
+    peaks = peaks.map { _ in 0 }; if let tape { m["ms"] = tape.lengthMs; m["bytes"] = tape.bytes; m["paused"] = tape.paused }; if let t = tracing { m["trace"] = min(1, (CACurrentMediaTime() - t.began) / t.seconds) }; tell(m)
   }
 
   // MARK: filming
@@ -246,8 +275,10 @@ final class Stage: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate, AVCap
     func photoOutput(_ o: AVCapturePhotoOutput, didFinishCaptureFor s: AVCaptureResolvedPhotoSettings, error: Error?) { if let error, failed == nil { failed = error }; done(self) }
   }
   func photo(_ flash: String, keep: Bool) async throws -> [String] {
-    let (l, plan, hold, pair, e) = work.sync { (look, setup, phoneHold, second != nil, eye) }; guard let e, work.sync(execute: { ready }) else { throw Trouble("Камера ещё не готова") }
+    let (l, plan, hold, pair, e, point) = work.sync { (look, setup, phoneHold, second != nil, eye, seen(phoneHold)) }; guard let e, work.sync(execute: { ready }) else { throw Trouble("Камера ещё не готова") }
     if pair { let d = try work.sync { try both(hold) }; return [try await Gallery.save(photo: d)] }
+    if !plan.trace.isEmpty { return [try await Gallery.save(photo: try await longExposure(hold, l, plan))] }
+    let more = over(e.lens)
     let shot: Shot = try await withCheckedThrowingContinuation { c in control.async {
       let o = self.photoOutput; guard self.session?.isRunning == true, let link = o.connection(with: .video) else { c.resume(throwing: Trouble("Сейчас фото недоступно")); return }
       let turn = ((e.lens.front ? e.turn - hold : e.turn + hold) % 360 + 360) % 360
@@ -260,8 +291,8 @@ final class Stage: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate, AVCap
       let made = Shot { done in self.control.async { self.shots[s.uniqueID] = nil }; if done.photo == nil { c.resume(throwing: done.failed ?? Trouble("Камера не отдала снимок. Попробуй ещё раз.")) } else { c.resume(returning: done) } }
       self.shots[s.uniqueID] = made; o.capturePhoto(with: s, delegate: made)
     } }
-    guard let data = shot.photo else { throw Trouble("Камера не отдала снимок. Попробуй ещё раз.") }; let shape = plan.film ? 0 : plan.shape, change = l.graded || l.melt > 0 && !plan.film || shape > 1.4 || shape > 0 && shape < 1.2; var out: [String] = []
-    if change { let made = try Darkroom.develop(data, l, shape: shape); out.append(try await Gallery.save(photo: made, raw: keep ? nil : shot.raw)) }
+    guard let data = shot.photo else { throw Trouble("Камера не отдала снимок. Попробуй ещё раз.") }; let shape = plan.film ? 0 : plan.shape, change = l.changed || more > 1.01 || l.melt > 0 && !plan.film || shape > 1.4 || shape > 0 && shape < 1.2; var out: [String] = []
+    if change { let made = try Darkroom.develop(data, l, shape: shape, melt: !plan.film, aim: point.map { e.lens.front && !plan.mirror ? SIMD2(1 - $0.x, $0.y) : $0 }, over: more); out.append(try await Gallery.save(photo: made, raw: keep ? nil : shot.raw)) }
     if !change || keep { out.append(try await Gallery.save(photo: data, raw: shot.raw)) }
     return out
   }
@@ -271,13 +302,13 @@ final class Stage: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate, AVCap
     let lying = hold % 180 != 0; return try Darkroom.jpeg(width: lying ? 1920 : 1080, height: lying ? 1080 : 1920, painter: painter, commands: c, facts: nil) { t, c in self.compose(p, on: t, c, hold, 0, false, 0) }
   }
   func close() {
-    stopLost(""); control.async { self.closed = true; self.timer?.cancel(); self.watchers.forEach(NotificationCenter.default.removeObserver); self.session?.stopRunning(); self.ear?.stopRunning(); self.session = nil; self.ear = nil; try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation) }
+    stopLost(""); work.async { if let t = self.tracing { self.tracing = nil; t.give(.failure(Trouble("Камера закрылась"))) } }; control.async { self.closed = true; self.timer?.cancel(); self.watchers.forEach(NotificationCenter.default.removeObserver); self.session?.stopRunning(); self.ear?.stopRunning(); self.session = nil; self.ear = nil; try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation) }
   }
 }
 
 /// Filters, portrait and other shapes for a finished photo: the shaders of the viewfinder at the full size of the photo.
 enum Darkroom {
-  static func develop(_ data: Data, _ look: Look, shape: Double) throws -> Data {
+  static func develop(_ data: Data, _ look: Look, shape: Double, melt: Bool = true, aim: SIMD2<Float>? = nil, over: Float = 1) throws -> Data {
     guard let d = Painter.device, let from = CGImageSourceCreateWithData(data as CFData, nil), let image = CGImageSourceCreateImageAtIndex(from, 0, nil) else { throw Trouble("Снимок не прочитался") }
     let facts = CGImageSourceCopyPropertiesAtIndex(from, 0, nil) as? [CFString: Any], painter = try Painter(), way = facts?[kCGImagePropertyOrientation] as? UInt32 ?? 1, turn = [3: 180, 4: 180, 6: 90, 5: 90, 8: 270, 7: 270][way] ?? 0
     // Plain drawing keeps the numbers of the colours; the loader of MetalKit may turn them over.
@@ -287,10 +318,11 @@ enum Darkroom {
     // A mirrored selfie is already mirrored in the pixels or noted by the camera: ways 2, 4, 5 and 7.
     let plate = Plate(y: t, c: nil, turn: turn, own: [2, 4, 5, 7].contains(way)); var ow = turn % 180 != 0 ? h : w, oh = turn % 180 != 0 ? w : h
     if shape > 0 { let own = Double(max(ow, oh)) / Double(min(ow, oh)); if shape > own { if ow > oh { oh = Int(Double(ow) / shape) } else { ow = Int(Double(oh) / shape) } } else { if ow > oh { ow = Int(Double(oh) * shape) } else { oh = Int(Double(ow) * shape) } } }
-    var stroke = Stroke(plate: plate); guard let commands = painter.queue.makeCommandBuffer() else { throw Trouble("Видеочип занят") }
-    if look.melt > 0, let b = Stage.square(), let tiny = painter.texture(b, 0, .bgra8Unorm), let first = painter.queue.makeCommandBuffer() {
-      painter.paint(first, Stroke(plate: plate, whole: true), Look(), on: tiny, clear: true, seconds: 0); first.commit(); first.waitUntilCompleted(); let up = plate.upright, sw = up > 1 ? Int(420 * up) : 420, sh = up > 1 ? 420 : Int(420 / up)
-      if let (m, here) = Stage.people(VNGeneratePersonSegmentationRequest(), b, fine: true), let a = painter.sheet(sw, sh), let s = painter.sheet(sw, sh) { painter.melt(commands, plate, mask: m, maskHold: 0, strength: look.melt, small: a, result: s); stroke.mask = m; stroke.soft = s; stroke.power = min(1, here * 1.4) }
+    if over > 1.01 { let k = max(1 / Double(over), min(1, 2400 / Double(max(ow, oh)))); ow = Int(Double(ow) * k); oh = Int(Double(oh) * k) }
+    var stroke = Stroke(plate: plate); stroke.over = over; if look.paper { stroke.place = Painter.window }; guard let commands = painter.queue.makeCommandBuffer() else { throw Trouble("Видеочип занят") }
+    if melt, look.melt > 0, let b = Depth.square(Depth.photo), let tiny = painter.texture(b, 0, .bgra8Unorm), let first = painter.queue.makeCommandBuffer() {
+      painter.paint(first, Stroke(plate: plate, whole: true), Look(), on: tiny, clear: true, seconds: 0); first.commit(); first.waitUntilCompleted(); let up = plate.upright, sw = up > 1 ? Int(1440 * up) : 1440, sh = up > 1 ? 1440 : Int(1440 / up), f = try Depth().find(b, aim: aim, still: true)
+      if let a = painter.sheet(sw, sh), let s = painter.sheet(sw, sh) { painter.lens(commands, plate, map: f.map, mapHold: 0, focus: f.focus, open: look.melt, field: a, second: s, fine: true); stroke.soft = a; stroke.power = 1 }
     }
     return try jpeg(width: ow / 2 * 2, height: oh / 2 * 2, painter: painter, commands: commands, facts: facts) { target, c in painter.paint(c, stroke, look, on: target, clear: true, seconds: 7) }
   }
