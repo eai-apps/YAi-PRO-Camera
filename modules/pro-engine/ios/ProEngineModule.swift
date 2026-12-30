@@ -22,7 +22,8 @@ public final class ProEngineModule: Module {
       Prop("tilt") { (v: ProCameraView, on: Bool) in v.tilt = on }
       Prop("active") { (v: ProCameraView, on: Bool) in DispatchQueue.main.async { v.active = on } }
     }
-    OnAppEntersBackground { ProCameraView.current?.active = false }
+    OnAppEntersBackground { DispatchQueue.main.async { ProCameraView.last?.away = true } }
+    OnAppEntersForeground { DispatchQueue.main.async { ProCameraView.last?.away = false } }
 
     AsyncFunction("ask") { (what: [String]) async in for w in what { _ = await AVCaptureDevice.requestAccess(for: ProEngineModule.kind(w)) } }
     Function("granted") { (what: String) in AVCaptureDevice.authorizationStatus(for: ProEngineModule.kind(what)) == .authorized }

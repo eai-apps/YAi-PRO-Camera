@@ -29,7 +29,8 @@ class ProEngineModule : Module() {
             // Last: by now every wish above has reached the view.
             Prop("active") { v: ProCameraView, on: Boolean -> v.post { v.active = on } }
         }
-        OnActivityEntersBackground { keys.listen(false, null); ProCameraView.current?.active = false }
+        OnActivityEntersBackground { ProCameraView.last?.get()?.away = true }
+        OnActivityEntersForeground { ProCameraView.last?.get()?.away = false }
 
         AsyncFunction("ask") { what: List<String>, promise: Promise -> Permissions.askForPermissionsWithPermissionsManager(appContext.permissions, promise, *what.map { "android.permission.$it" }.toTypedArray()) }
         Function("granted") { what: String -> context.checkSelfPermission("android.permission.$what") == android.content.pm.PackageManager.PERMISSION_GRANTED }

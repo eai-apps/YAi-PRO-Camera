@@ -18,24 +18,27 @@ import kotlin.math.atan2
 /** The viewfinder. The camera lives exactly as long as this view is on the screen and [active]. */
 @SuppressLint("ViewConstructor")
 class ProCameraView(context: Context, appContext: AppContext) : ExpoView(context, appContext), TextureView.SurfaceTextureListener, SensorEventListener {
-    val onStage by EventDispatcher<Map<String, Any>>()
+    val onStage by EventDispatcher()
     private val glass = TextureView(context).also { it.surfaceTextureListener = this; it.isOpaque = true; addView(it, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT)) }
     private var stage: Stage? = null
     private val sensors = context.getSystemService(Context.SENSOR_SERVICE) as SensorManager
     private var setup: Setup? = null; private var hand: Hand? = null; private var look: Look? = null; private var hears: Stage.Hears? = null; private var zoom = 1f
     private var hold = 0; private var lastTilt = 0L
     var tilt = false
-    var active = false; set(v) { if (field == v) return; field = v; if (v) open() else shut() }
+    /** What the screen asks for, and whether the person has left the app: the camera needs both answers. */
+    var active = false; set(v) { field = v; decide() }
+    var away = false; set(v) { field = v; decide() }
+    private fun decide() { if (active && !away) open() else shut() }
 
-    fun setup(v: Setup) { setup = v; stage?.set(v) }
-    fun hand(v: Hand) { hand = v; stage?.set(v) }
-    fun look(v: Look) { look = v; stage?.set(v) }
-    fun hears(v: Stage.Hears) { hears = v; stage?.hear(v) }
+    internal fun setup(v: Setup) { setup = v; stage?.set(v) }
+    internal fun hand(v: Hand) { hand = v; stage?.set(v) }
+    internal fun look(v: Look) { look = v; stage?.set(v) }
+    internal fun hears(v: Stage.Hears) { hears = v; stage?.hear(v) }
     fun zoom(v: Float) { zoom = v; stage?.zoomTo(v) }
     internal fun stage() = stage ?: error("Камера ещё не готова")
 
     private fun open() {
-        val surface = glass.surfaceTexture ?: return; if (!active || stage != null || glass.width == 0) return
+        val surface = glass.surfaceTexture ?: return; if (!active || away || stage != null || glass.width == 0) return
         turned()
         stage = Stage(context.applicationContext, surface) { m -> post { onStage(m) } }.also { s ->
             s.screenHold = screen(); s.phoneHold = hold; look?.let(s::set); hand?.let(s::set); s.zoomTo(zoom); setup?.let(s::set); hears?.let(s::hear) }
@@ -46,7 +49,7 @@ class ProCameraView(context: Context, appContext: AppContext) : ExpoView(context
     private fun turned() { stage?.screenHold = screen() }
 
     override fun onAttachedToWindow() {
-        super.onAttachedToWindow()
+        super.onAttachedToWindow(); last = java.lang.ref.WeakReference(this)
         // A phone keeps the buttons in their places and turns only the icons; a tablet turns as a whole.
         if (resources.configuration.smallestScreenWidthDp < 600) appContext.currentActivity?.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
         (sensors.getDefaultSensor(Sensor.TYPE_GRAVITY) ?: sensors.getDefaultSensor(Sensor.TYPE_ACCELEROMETER))?.let { sensors.registerListener(this, it, 60_000) }
@@ -67,5 +70,5 @@ class ProCameraView(context: Context, appContext: AppContext) : ExpoView(context
         }
         if (tilt && e.timestamp - lastTilt > 60_000_000) { lastTilt = e.timestamp; onStage(mapOf("kind" to "tilt", "roll" to ((angle - hold + 540) % 360 - 180), "flat" to flat, "x" to x.toDouble(), "y" to y.toDouble())) }
     }
-    companion object { @Volatile internal var current: ProCameraView? = null }
+    companion object { @Volatile internal var current: ProCameraView? = null; internal var last: java.lang.ref.WeakReference<ProCameraView>? = null }
 }

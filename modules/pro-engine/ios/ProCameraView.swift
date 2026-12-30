@@ -11,7 +11,11 @@ final class ProCameraView: ExpoView {
   private(set) var stage: Stage?
   private var setup: Setup?, hand: Hand?, look: Look?, hears: Hears?, zoomed = 1.0, hold = 0
   var tilt = false
-  var active = false { didSet { if active != oldValue { active ? open() : shut() } } }
+  var active = false { didSet { decide() } }
+  /// The person has left the app; the camera comes back by itself.
+  var away = false { didSet { decide() } }
+  static weak var last: ProCameraView?
+  private func decide() { active && !away ? open() : shut() }
   required init(appContext: AppContext? = nil) {
     super.init(appContext: appContext); clipsToBounds = true; backgroundColor = .black
     glass.device = Painter.device; glass.pixelFormat = .bgra8Unorm; glass.framebufferOnly = true; glass.isOpaque = true; glass.maximumDrawableCount = 3; glass.allowsNextDrawableTimeout = true; glass.colorspace = CGColorSpace(name: CGColorSpace.sRGB); layer.addSublayer(glass)
@@ -26,7 +30,7 @@ final class ProCameraView: ExpoView {
   }
   private func side() -> Int { switch window?.windowScene?.interfaceOrientation { case .landscapeRight: return 270; case .landscapeLeft: return 90; case .portraitUpsideDown: return 180; default: return 0 } }
   private func open() {
-    guard active, stage == nil, window != nil else { return }
+    guard active, !away, stage == nil, window != nil else { return }
     do {
       let s = try Stage(screen: glass) { [weak self] m in DispatchQueue.main.async { self?.onStage(m) } }; stage = s; ProCameraView.current = self; s.screenHold = side(); s.phoneHold = hold
       if let look { s.set(look) }; if let hand { s.set(hand) }; s.zoomTo(zoomed); if let setup { s.set(setup) }; if let hears { s.hear(hears) }
@@ -34,7 +38,7 @@ final class ProCameraView: ExpoView {
   }
   private func shut() { stage?.close(); stage = nil; if ProCameraView.current === self { ProCameraView.current = nil } }
   override func didMoveToWindow() {
-    super.didMoveToWindow(); if window == nil { motion.stopDeviceMotionUpdates(); shut(); return }; if active { open() }
+    super.didMoveToWindow(); if window != nil { ProCameraView.last = self }; if window == nil { motion.stopDeviceMotionUpdates(); shut(); return }; if active { open() }
     guard motion.isDeviceMotionAvailable, !motion.isDeviceMotionActive else { return }; motion.deviceMotionUpdateInterval = 0.066
     motion.startDeviceMotionUpdates(to: .main) { [weak self] m, _ in
       guard let self, let g = m?.gravity else { return }; let flat = abs(g.z) > 0.86, angle = (atan2(g.x, -g.y) * 180 / .pi + 360).truncatingRemainder(dividingBy: 360)
