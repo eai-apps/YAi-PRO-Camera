@@ -25,7 +25,7 @@ export function PhonePage({ phone, bad, onClose }: { phone: PhoneFacts; bad: str
             <Row name="RAW" value={yes(l.raw)}/>
             <Row name="Видео, кадров в секунду" value={films(l)}/>
             <Row name="Замедленная съёмка" value={l.slow.map(v => `${v.h}: ${v.fps}`).join('\n') || yes(false)}/>
-            <Row name="Ручные ISO и выдержка" value={l.manual ? `ISO ${l.minIso}–${l.maxIso}\n${l.minNs < 3e8 ? `1/${Math.round(1e9 / l.minNs)}` : ''} – ${(l.maxNs / 1e9).toFixed(l.maxNs < 1e10 ? 1 : 0)} с` : yes(false)}/>
+            <Row name="Ручные ISO и выдержка" value={l.manual ? `ISO ${l.minIso}–${l.maxIso}\n${l.minNs < 3e8 ? `1/${Math.round(1e9 / l.minNs)}` : ''} – ${(l.maxNs / 1e9).toFixed(l.maxNs < 1e10 ? 1 : 0).replace('.', ',')} с` : yes(false)}/>
             <Row name="Ручной фокус" value={l.near > 0 ? tr('да, от {} см', Math.round(100 / l.near)) : yes(false)}/>
             <Row name="Баланс белого в кельвинах" value={yes(l.kelvin)}/>
             <Row name="Стабилизация" value={[l.optical && tr('оптическая'), l.steady && tr('электронная')].filter(Boolean).join(', ') || yes(false)}/>
