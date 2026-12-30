@@ -1,23 +1,8 @@
 
-expo.modules.proengine.EngineTest:........
-Error in longExposure(expo.modules.proengine.EngineTest):
-java.lang.IllegalStateException: no 'ready', got [{kind=stats, iso=100, ns=1.0E7, focus=0.0, sharp=1, tele=, levels=[], sound=[], mic=, heat=0}]
-	at expo.modules.proengine.EngineTest.await(EngineTest.kt:36)
-	at expo.modules.proengine.EngineTest.await$default(EngineTest.kt:36)
-	at expo.modules.proengine.EngineTest.setup(EngineTest.kt:37)
-	at expo.modules.proengine.EngineTest.longExposure(EngineTest.kt:84)
-....
+expo.modules.proengine.EngineTest:.............
 
-Time: 151.062
-There was 1 failure:
-1) longExposure(expo.modules.proengine.EngineTest)
-java.lang.IllegalStateException: no 'ready', got [{kind=stats, iso=100, ns=1.0E7, focus=0.0, sharp=1, tele=, levels=[], sound=[], mic=, heat=0}]
-	at expo.modules.proengine.EngineTest.await(EngineTest.kt:36)
-	at expo.modules.proengine.EngineTest.await$default(EngineTest.kt:36)
-	at expo.modules.proengine.EngineTest.setup(EngineTest.kt:37)
-	at expo.modules.proengine.EngineTest.longExposure(EngineTest.kt:84)
+Time: 128.034
 
-FAILURES!!!
-Tests run: 13,  Failures: 1
+OK (13 tests)
 
 
