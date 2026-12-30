@@ -1,0 +1,11 @@
+name: probe
+on: { push: { branches: [probe-runtime] } }
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          curl -s https://api.nuget.org/v3-flatcontainer/microsoft.ml.onnxruntime/index.json | tail -c 200
+          v=1.30.0; curl -fsSL -o o.zip https://api.nuget.org/v3-flatcontainer/microsoft.ml.onnxruntime/$v/microsoft.ml.onnxruntime.$v.nupkg; ls -l o.zip; sha512sum o.zip
+          c=$(curl -s --compressed https://api.nuget.org/v3/registration5-gz-semver2/microsoft.ml.onnxruntime/$v.json | jq -r .catalogEntry); curl -s --compressed "$c" | jq -r '.packageHash,.packageHashAlgorithm' ; openssl dgst -sha512 -binary o.zip | base64 -w0; echo
+          unzip -l o.zip | grep -iE "ios|catalyst|headers|build/native/include"; mkdir x; cd x; unzip -q ../o.zip 'runtimes/ios/*' || true; find . -type f; f=$(find . -name '*xcframework.zip' | head -1); [ -n "$f" ] && unzip -q "$f" -d fw && find fw | head -60 && find fw -name '*.modulemap' -exec cat {} + ; find fw -name onnxruntime -type f -exec ls -l {} + -exec file {} +
