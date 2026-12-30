@@ -1,0 +1,524 @@
+12-30 18:44:56.405  1356  1482 E FileLog : 	at libcore.io.IoBridge.open(IoBridge.java:574)
+12-30 18:44:56.405  1356  1482 E FileLog : 	at libcore.io.Linux.open(Native Method)
+12-30 18:44:56.405  1356  1482 E FileLog : 	at libcore.io.ForwardingOs.open(ForwardingOs.java:568)
+12-30 18:44:56.405  1356  1482 E FileLog : 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:274)
+12-30 18:44:56.405  1356  1482 E FileLog : 	at libcore.io.ForwardingOs.open(ForwardingOs.java:568)
+12-30 18:44:56.405  1356  1482 E FileLog : 	at libcore.io.IoBridge.open(IoBridge.java:560)
+12-30 18:44:56.549  1787  2125 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+12-30 18:44:56.550   492   537 I GoldfishComponentStore: loading dll of path libcodec2_goldfish_hevcdec.so
+12-30 18:44:56.955  1796  2169 D nativeloader: Load /product/priv-app/DevicePersonalizationPrebuiltPixel2021-bfinal_aiai_20250217.00_RC08/DevicePersonalizationPrebuiltPixel2021-bfinal_aiai_20250217.00_RC08.apk!/lib/x86_64/libcpuutils.so using class loader ns product-clns-9 (caller=/product/priv-app/DevicePersonalizationPrebuiltPixel2021-bfinal_aiai_20250217.00_RC08/DevicePersonalizationPrebuiltPix
+12-30 18:44:57.139  1686  2056 D nativeloader: Load /data/user_de/0/com.google.android.gms/app_chimera/m/00000001/CronetDynamite.apk!/lib/x86_64/libcronet.139.0.7205.3.so using isolated ns clns-10 (caller=/data/user_de/0/com.google.android.gms/app_chimera/m/00000001/CronetDynamite.apk): ok
+12-30 18:44:57.429  2179  2179 D nativeloader: InitLlndkLibrariesProduct: libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libRS.so:libandroid_net.so:libapexsupport.so:libavf.so:libbinder_ndk.so:libc.so:libcgrouprc.so:libclang_rt.asan-x86_64-android.so:libcom.android.tethering.connectivity_native.so:libdl.so:libft2.so:liblog.so:libm.so:libmediandk.so:libnativewindow.so:libneuralnetworks.so:libs
+12-30 18:44:58.208  2255  2255 I LocalTransport: Creating LocalTransport for user 0 (DEBUG=false)
+12-30 18:44:58.521  2275  2275 D nativeloader: InitLlndkLibrariesProduct: libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libRS.so:libandroid_net.so:libapexsupport.so:libavf.so:libbinder_ndk.so:libc.so:libcgrouprc.so:libclang_rt.asan-x86_64-android.so:libcom.android.tethering.connectivity_native.so:libdl.so:libft2.so:liblog.so:libm.so:libmediandk.so:libnativewindow.so:libneuralnetworks.so:libs
+12-30 18:44:58.590  2275  2275 D nativeloader: Load /product/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk!/lib/x86_64/libconscrypt_gmscore_jni.so using class loader ns product-clns-9 (caller=/product/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk): ok
+12-30 18:44:59.264  1418  1608 I GmsActivityDetector: 	at libcore.io.IoBridge.open(IoBridge.java:574)
+12-30 18:44:59.264  1418  1608 I GmsActivityDetector: 	at libcore.io.Linux.open(Native Method)
+12-30 18:44:59.264  1418  1608 I GmsActivityDetector: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:568)
+12-30 18:44:59.264  1418  1608 I GmsActivityDetector: 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:274)
+12-30 18:44:59.264  1418  1608 I GmsActivityDetector: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:568)
+12-30 18:44:59.264  1418  1608 I GmsActivityDetector: 	at libcore.io.IoBridge.open(IoBridge.java:560)
+12-30 18:45:00.336  2407  2407 D nativeloader: InitLlndkLibrariesProduct: libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libRS.so:libandroid_net.so:libapexsupport.so:libavf.so:libbinder_ndk.so:libc.so:libcgrouprc.so:libclang_rt.asan-x86_64-android.so:libcom.android.tethering.connectivity_native.so:libdl.so:libft2.so:liblog.so:libm.so:libmediandk.so:libnativewindow.so:libneuralnetworks.so:libs
+12-30 18:45:00.555  2441  2441 D nativeloader: InitLlndkLibrariesProduct: libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libRS.so:libandroid_net.so:libapexsupport.so:libavf.so:libbinder_ndk.so:libc.so:libcgrouprc.so:libclang_rt.asan-x86_64-android.so:libcom.android.tethering.connectivity_native.so:libdl.so:libft2.so:liblog.so:libm.so:libmediandk.so:libnativewindow.so:libneuralnetworks.so:libs
+12-30 18:45:00.844  2460  2460 D nativeloader: InitLlndkLibrariesProduct: libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libRS.so:libandroid_net.so:libapexsupport.so:libavf.so:libbinder_ndk.so:libc.so:libcgrouprc.so:libclang_rt.asan-x86_64-android.so:libcom.android.tethering.connectivity_native.so:libdl.so:libft2.so:liblog.so:libm.so:libmediandk.so:libnativewindow.so:libneuralnetworks.so:libs
+12-30 18:45:01.054  2407  2407 D nativeloader: Load /product/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk!/lib/x86_64/libconscrypt_gmscore_jni.so using class loader ns product-clns-9 (caller=/product/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk): ok
+12-30 18:45:01.659  2515  2515 D nativeloader:   com_android_tethering: libandroid_net_connectivity_com_android_net_module_util_jni.so:libframework-connectivity-jni.so:libframework-connectivity-tiramisu-jni.so:libmainlinecronet.133.0.6876.3.so:libservice-connectivity.so:libservice-thread-jni.so:stable_cronet_libcrypto.so:stable_cronet_libssl.so
+12-30 18:45:01.904  2580  2580 D nativeloader: InitLlndkLibrariesProduct: libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libRS.so:libandroid_net.so:libapexsupport.so:libavf.so:libbinder_ndk.so:libc.so:libcgrouprc.so:libclang_rt.asan-x86_64-android.so:libcom.android.tethering.connectivity_native.so:libdl.so:libft2.so:liblog.so:libm.so:libmediandk.so:libnativewindow.so:libneuralnetworks.so:libs
+12-30 18:45:02.330  2615  2615 D nativeloader: InitLlndkLibrariesProduct: libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libRS.so:libandroid_net.so:libapexsupport.so:libavf.so:libbinder_ndk.so:libc.so:libcgrouprc.so:libclang_rt.asan-x86_64-android.so:libcom.android.tethering.connectivity_native.so:libdl.so:libft2.so:liblog.so:libm.so:libmediandk.so:libnativewindow.so:libneuralnetworks.so:libs
+12-30 18:45:02.540  2407  2439 D nativeloader: Load /data/user_de/0/com.google.android.gms/app_chimera/m/00000001/CronetDynamite.apk!/lib/x86_64/libcronet.139.0.7205.3.so using isolated ns clns-10 (caller=/data/user_de/0/com.google.android.gms/app_chimera/m/00000001/CronetDynamite.apk): ok
+12-30 18:45:02.647  1418  1877 D nativeloader: Load /data/user_de/0/com.google.android.gms/app_chimera/m/00000001/CronetDynamite.apk!/lib/x86_64/libcronet.139.0.7205.3.so using isolated ns clns-10 (caller=/data/user_de/0/com.google.android.gms/app_chimera/m/00000001/CronetDynamite.apk): ok
+12-30 18:45:03.106  1952  1952 D StrictMode: 	at libcore.io.BlockGuardOs.access(BlockGuardOs.java:74)
+12-30 18:45:03.106  1952  1952 D StrictMode: 	at libcore.io.ForwardingOs.access(ForwardingOs.java:128)
+12-30 18:45:03.116  1952  1952 D StrictMode: 	at libcore.io.BlockGuardOs.access(BlockGuardOs.java:74)
+12-30 18:45:03.116  1952  1952 D StrictMode: 	at libcore.io.ForwardingOs.access(ForwardingOs.java:128)
+12-30 18:45:03.116  1952  1952 D StrictMode: 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:269)
+12-30 18:45:03.116  1952  1952 D StrictMode: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:568)
+12-30 18:45:03.116  1952  1952 D StrictMode: 	at libcore.io.IoBridge.open(IoBridge.java:560)
+12-30 18:45:03.116  1952  1952 D StrictMode: 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:272)
+12-30 18:45:03.116  1952  1952 D StrictMode: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:568)
+12-30 18:45:03.116  1952  1952 D StrictMode: 	at libcore.io.IoBridge.open(IoBridge.java:560)
+12-30 18:45:03.116  1952  1952 D StrictMode: 	at libcore.io.BlockGuardOs.fstat(BlockGuardOs.java:194)
+12-30 18:45:03.116  1952  1952 D StrictMode: 	at libcore.io.ForwardingOs.fstat(ForwardingOs.java:261)
+12-30 18:45:03.116  1952  1952 D StrictMode: 	at libcore.io.IoBridge.open(IoBridge.java:563)
+12-30 18:45:03.118  1952  1952 D StrictMode: 	at libcore.io.BlockGuardOs.write(BlockGuardOs.java:447)
+12-30 18:45:03.118  1952  1952 D StrictMode: 	at libcore.io.ForwardingOs.write(ForwardingOs.java:948)
+12-30 18:45:03.118  1952  1952 D StrictMode: 	at libcore.io.IoBridge.write(IoBridge.java:646)
+12-30 18:45:03.119  1952  1952 D StrictMode: 	at libcore.io.BlockGuardOs.chmod(BlockGuardOs.java:81)
+12-30 18:45:03.119  1952  1952 D StrictMode: 	at libcore.io.ForwardingOs.chmod(ForwardingOs.java:165)
+12-30 18:45:03.122  1952  1952 D StrictMode: 	at libcore.io.BlockGuardOs.stat(BlockGuardOs.java:419)
+12-30 18:45:03.122  1952  1952 D StrictMode: 	at libcore.io.ForwardingOs.stat(ForwardingOs.java:851)
+12-30 18:45:03.123  1952  1952 D StrictMode: 	at libcore.io.BlockGuardOs.remove(BlockGuardOs.java:365)
+12-30 18:45:03.123  1952  1952 D StrictMode: 	at libcore.io.ForwardingOs.remove(ForwardingOs.java:678)
+12-30 18:45:05.135  2852  2852 D nativeloader:   com_android_tethering: libandroid_net_connectivity_com_android_net_module_util_jni.so:libframework-connectivity-jni.so:libframework-connectivity-tiramisu-jni.so:libmainlinecronet.133.0.6876.3.so:libservice-connectivity.so:libservice-thread-jni.so:stable_cronet_libcrypto.so:stable_cronet_libssl.so
+12-30 18:45:05.357  1098  2903 E BackupHelper: 	at libcore.io.IoBridge.open(IoBridge.java:574)
+12-30 18:45:05.357  1098  2903 E BackupHelper: 	at libcore.io.Linux.open(Native Method)
+12-30 18:45:05.357  1098  2903 E BackupHelper: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:568)
+12-30 18:45:05.357  1098  2903 E BackupHelper: 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:274)
+12-30 18:45:05.357  1098  2903 E BackupHelper: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:568)
+12-30 18:45:05.357  1098  2903 E BackupHelper: 	at libcore.io.IoBridge.open(IoBridge.java:560)
+12-30 18:45:05.712  2909  2909 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-30 18:45:05.780  2909  2909 I AndroidRuntime: Using default boot image
+12-30 18:45:05.780  2909  2909 I AndroidRuntime: Leaving lock profiling enabled
+12-30 18:45:05.876  2909  2909 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libs
+12-30 18:45:06.036  2909  2909 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-30 18:45:06.077  2909  2909 I AconfigPackage: com.android.libcore.readonly is mapped to system
+12-30 18:45:06.078  2909  2909 I AconfigPackage: com.android.libcore is mapped to com.android.art
+12-30 18:45:06.499  1581  2233 W libc    : Access denied finding property "ro.hardware.chipname"
+12-30 18:45:07.687  1725  1725 I UserRestrictionsPolicyHandler: Build type DEBUG = true
+12-30 18:45:08.590  2954  3037 I ProTest : lenses [{key=1, front=true, hidden=false, inner=false, ratio=1.0, focal35=26.859779357910156, aperture=1.7300000190734863, level=full, manual=true, minIso=100, maxIso=1000, minNs=13611.0, maxNs=1.0319000832E10, near=10.204081535339355, kelvin=true, flat=true, raw=true, ten=true, steady=false, optical=false, torch=true, minEv=-4.0, maxEv=4.0, minZoom=1.0, 
+12-30 18:45:09.540  2954  3046 I ProTest : {kind=ready, lens=10, width=1280, height=720, photoWidth=1280, photoHeight=720, photo=true, raw=false}
+12-30 18:45:10.015  2954  3116 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+12-30 18:45:10.964  1418  2353 I SemanticLocation: 	at libcore.io.IoBridge.open(IoBridge.java:574)
+12-30 18:45:10.964  1418  2353 I SemanticLocation: 	at libcore.io.Linux.open(Native Method)
+12-30 18:45:10.964  1418  2353 I SemanticLocation: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:568)
+12-30 18:45:10.964  1418  2353 I SemanticLocation: 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:274)
+12-30 18:45:10.964  1418  2353 I SemanticLocation: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:568)
+12-30 18:45:10.964  1418  2353 I SemanticLocation: 	at libcore.io.IoBridge.open(IoBridge.java:560)
+12-30 18:45:10.964  1418  2353 I SemanticLocation: 	at libcore.io.IoBridge.open(IoBridge.java:574)
+12-30 18:45:10.964  1418  2353 I SemanticLocation: 	at libcore.io.Linux.open(Native Method)
+12-30 18:45:10.964  1418  2353 I SemanticLocation: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:568)
+12-30 18:45:10.964  1418  2353 I SemanticLocation: 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:274)
+12-30 18:45:10.964  1418  2353 I SemanticLocation: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:568)
+12-30 18:45:10.964  1418  2353 I SemanticLocation: 	at libcore.io.IoBridge.open(IoBridge.java:560)
+12-30 18:45:12.888  3220  3220 D nativeloader: InitLlndkLibrariesProduct: libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libRS.so:libandroid_net.so:libapexsupport.so:libavf.so:libbinder_ndk.so:libc.so:libcgrouprc.so:libclang_rt.asan-x86_64-android.so:libcom.android.tethering.connectivity_native.so:libdl.so:libft2.so:liblog.so:libm.so:libmediandk.so:libnativewindow.so:libneuralnetworks.so:libs
+12-30 18:45:13.642  3295  3295 D nativeloader: InitLlndkLibrariesProduct: libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libRS.so:libandroid_net.so:libapexsupport.so:libavf.so:libbinder_ndk.so:libc.so:libcgrouprc.so:libclang_rt.asan-x86_64-android.so:libcom.android.tethering.connectivity_native.so:libdl.so:libft2.so:liblog.so:libm.so:libmediandk.so:libnativewindow.so:libneuralnetworks.so:libs
+12-30 18:45:14.496  1882  2400 D nativeloader: Load /data/user_de/0/com.google.android.gms/app_chimera/m/00000001/CronetDynamite.apk!/lib/x86_64/libcronet.139.0.7205.3.so using isolated ns clns-11 (caller=/data/user_de/0/com.google.android.gms/app_chimera/m/00000001/CronetDynamite.apk): ok
+12-30 18:45:14.668  2954  3037 I ProTest : film 433 ms 1280x720 turn 90 sound false frames 13
+12-30 18:45:15.109  2954  3037 I ProTest : lenses [{key=1, front=true, hidden=false, inner=false, ratio=1.0, focal35=26.859779357910156, aperture=1.7300000190734863, level=full, manual=true, minIso=100, maxIso=1000, minNs=13611.0, maxNs=1.0319000832E10, near=10.204081535339355, kelvin=true, flat=true, raw=true, ten=true, steady=false, optical=false, torch=true, minEv=-4.0, maxEv=4.0, minZoom=1.0, 
+12-30 18:45:15.388  2954  3364 I ProTest : {kind=ready, lens=10, width=1280, height=720, photoWidth=1280, photoHeight=720, photo=true, raw=false}
+12-30 18:45:16.478  3415  3415 D nativeloader:   com_android_tethering: libandroid_net_connectivity_com_android_net_module_util_jni.so:libframework-connectivity-jni.so:libframework-connectivity-tiramisu-jni.so:libmainlinecronet.133.0.6876.3.so:libservice-connectivity.so:libservice-thread-jni.so:stable_cronet_libcrypto.so:stable_cronet_libssl.so
+12-30 18:45:16.813  1882  2051 D nativeloader: Load /product/priv-app/Velvet/Velvet.apk!/lib/x86_64/libcronet.135.0.7012.3.so using class loader ns product-clns-10 (caller=/product/priv-app/Velvet/Velvet.apk!classes3.dex): ok
+12-30 18:45:17.241  1581  2254 E GoogleSettingsUtils: 	at libcore.io.IoBridge.open(IoBridge.java:574)
+12-30 18:45:17.241  1581  2254 E GoogleSettingsUtils: 	at libcore.io.Linux.open(Native Method)
+12-30 18:45:17.241  1581  2254 E GoogleSettingsUtils: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:568)
+12-30 18:45:17.241  1581  2254 E GoogleSettingsUtils: 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:274)
+12-30 18:45:17.241  1581  2254 E GoogleSettingsUtils: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:568)
+12-30 18:45:17.241  1581  2254 E GoogleSettingsUtils: 	at libcore.io.IoBridge.open(IoBridge.java:560)
+12-30 18:45:17.561  3515  3515 D nativeloader:   com_android_tethering: libandroid_net_connectivity_com_android_net_module_util_jni.so:libframework-connectivity-jni.so:libframework-connectivity-tiramisu-jni.so:libmainlinecronet.133.0.6876.3.so:libservice-connectivity.so:libservice-thread-jni.so:stable_cronet_libcrypto.so:stable_cronet_libssl.so
+12-30 18:45:18.026  3545  3545 D nativeloader: InitLlndkLibrariesProduct: libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libRS.so:libandroid_net.so:libapexsupport.so:libavf.so:libbinder_ndk.so:libc.so:libcgrouprc.so:libclang_rt.asan-x86_64-android.so:libcom.android.tethering.connectivity_native.so:libdl.so:libft2.so:liblog.so:libm.so:libmediandk.so:libnativewindow.so:libneuralnetworks.so:libs
+12-30 18:45:18.495  3575  3575 D nativeloader:   com_android_tethering: libandroid_net_connectivity_com_android_net_module_util_jni.so:libframework-connectivity-jni.so:libframework-connectivity-tiramisu-jni.so:libmainlinecronet.133.0.6876.3.so:libservice-connectivity.so:libservice-thread-jni.so:stable_cronet_libcrypto.so:stable_cronet_libssl.so
+12-30 18:45:18.595  3598  3598 D nativeloader:   com_android_tethering: libandroid_net_connectivity_com_android_net_module_util_jni.so:libframework-connectivity-jni.so:libframework-connectivity-tiramisu-jni.so:libmainlinecronet.133.0.6876.3.so:libservice-connectivity.so:libservice-thread-jni.so:stable_cronet_libcrypto.so:stable_cronet_libssl.so
+12-30 18:45:18.859  2954  3364 I ProTest : {kind=ready, lens=1, width=1280, height=720, photoWidth=1920, photoHeight=1080, photo=true, raw=false}
+12-30 18:45:19.132  3629  3629 D nativeloader:   com_android_tethering: libandroid_net_connectivity_com_android_net_module_util_jni.so:libframework-connectivity-jni.so:libframework-connectivity-tiramisu-jni.so:libmainlinecronet.133.0.6876.3.so:libservice-connectivity.so:libservice-thread-jni.so:stable_cronet_libcrypto.so:stable_cronet_libssl.so
+12-30 18:45:19.843  3660  3660 D nativeloader:   com_android_tethering: libandroid_net_connectivity_com_android_net_module_util_jni.so:libframework-connectivity-jni.so:libframework-connectivity-tiramisu-jni.so:libmainlinecronet.133.0.6876.3.so:libservice-connectivity.so:libservice-thread-jni.so:stable_cronet_libcrypto.so:stable_cronet_libssl.so
+12-30 18:45:20.459  3687  3687 D nativeloader: InitLlndkLibrariesProduct: libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libRS.so:libandroid_net.so:libapexsupport.so:libavf.so:libbinder_ndk.so:libc.so:libcgrouprc.so:libclang_rt.asan-x86_64-android.so:libcom.android.tethering.connectivity_native.so:libdl.so:libft2.so:liblog.so:libm.so:libmediandk.so:libnativewindow.so:libneuralnetworks.so:libs
+12-30 18:45:20.689  3718  3718 D nativeloader: InitLlndkLibrariesProduct: libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libRS.so:libandroid_net.so:libapexsupport.so:libavf.so:libbinder_ndk.so:libc.so:libcgrouprc.so:libclang_rt.asan-x86_64-android.so:libcom.android.tethering.connectivity_native.so:libdl.so:libft2.so:liblog.so:libm.so:libmediandk.so:libnativewindow.so:libneuralnetworks.so:libs
+12-30 18:45:21.535  2954  3037 I ProTest : film 5129 ms 1280x720 turn 90 sound false frames 24
+12-30 18:45:21.875  2954  3037 I ProTest : lenses [{key=1, front=true, hidden=false, inner=false, ratio=1.0, focal35=26.859779357910156, aperture=1.7300000190734863, level=full, manual=true, minIso=100, maxIso=1000, minNs=13611.0, maxNs=1.0319000832E10, near=10.204081535339355, kelvin=true, flat=true, raw=true, ten=true, steady=false, optical=false, torch=true, minEv=-4.0, maxEv=4.0, minZoom=1.0, 
+12-30 18:45:21.968  3815  3815 D nativeloader: InitLlndkLibrariesProduct: libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libRS.so:libandroid_net.so:libapexsupport.so:libavf.so:libbinder_ndk.so:libc.so:libcgrouprc.so:libclang_rt.asan-x86_64-android.so:libcom.android.tethering.connectivity_native.so:libdl.so:libft2.so:liblog.so:libm.so:libmediandk.so:libnativewindow.so:libneuralnetworks.so:libs
+12-30 18:45:22.048  2954  3813 I ProTest : {kind=ready, lens=10, width=1280, height=720, photoWidth=1280, photoHeight=720, photo=true, raw=false}
+12-30 18:45:22.589  2407  2602 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-30 18:45:22.589  2407  2602 W libc    : Access denied finding property "service.adb.tls.port"
+12-30 18:45:25.378  2954  3037 I ProTest : film 2485 ms 1280x720 turn 0 sound false frames 14
+12-30 18:45:25.588  2954  3037 I ProTest : lenses [{key=1, front=true, hidden=false, inner=false, ratio=1.0, focal35=26.859779357910156, aperture=1.7300000190734863, level=full, manual=true, minIso=100, maxIso=1000, minNs=13611.0, maxNs=1.0319000832E10, near=10.204081535339355, kelvin=true, flat=true, raw=true, ten=true, steady=false, optical=false, torch=true, minEv=-4.0, maxEv=4.0, minZoom=1.0, 
+12-30 18:45:25.737  2954  3969 I ProTest : {kind=ready, lens=10, width=1280, height=720, photoWidth=1280, photoHeight=720, photo=true, raw=false}
+12-30 18:45:25.868  2407  2427 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-30 18:45:25.868  2407  2427 W libc    : Access denied finding property "service.adb.tls.port"
+12-30 18:45:26.277  4015  4015 D nativeloader:   com_android_tethering: libandroid_net_connectivity_com_android_net_module_util_jni.so:libframework-connectivity-jni.so:libframework-connectivity-tiramisu-jni.so:libmainlinecronet.133.0.6876.3.so:libservice-connectivity.so:libservice-thread-jni.so:stable_cronet_libcrypto.so:stable_cronet_libssl.so
+12-30 18:45:26.317  4012  4012 D nativeloader: InitLlndkLibrariesProduct: libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libRS.so:libandroid_net.so:libapexsupport.so:libavf.so:libbinder_ndk.so:libc.so:libcgrouprc.so:libclang_rt.asan-x86_64-android.so:libcom.android.tethering.connectivity_native.so:libdl.so:libft2.so:liblog.so:libm.so:libmediandk.so:libnativewindow.so:libneuralnetworks.so:libs
+12-30 18:45:26.434  4010  4010 D nativeloader: InitLlndkLibrariesProduct: libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libRS.so:libandroid_net.so:libapexsupport.so:libavf.so:libbinder_ndk.so:libc.so:libcgrouprc.so:libclang_rt.asan-x86_64-android.so:libcom.android.tethering.connectivity_native.so:libdl.so:libft2.so:liblog.so:libm.so:libmediandk.so:libnativewindow.so:libneuralnetworks.so:libs
+12-30 18:45:26.447  4004  4004 D nativeloader: InitLlndkLibrariesProduct: libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libRS.so:libandroid_net.so:libapexsupport.so:libavf.so:libbinder_ndk.so:libc.so:libcgrouprc.so:libclang_rt.asan-x86_64-android.so:libcom.android.tethering.connectivity_native.so:libdl.so:libft2.so:liblog.so:libm.so:libmediandk.so:libnativewindow.so:libneuralnetworks.so:libs
+12-30 18:45:26.576  4053  4053 D nativeloader: InitLlndkLibrariesProduct: libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libRS.so:libandroid_net.so:libapexsupport.so:libavf.so:libbinder_ndk.so:libc.so:libcgrouprc.so:libclang_rt.asan-x86_64-android.so:libcom.android.tethering.connectivity_native.so:libdl.so:libft2.so:liblog.so:libm.so:libmediandk.so:libnativewindow.so:libneuralnetworks.so:libs
+12-30 18:45:26.778  1581  2416 W libc    : Access denied finding property "ro.hardware.chipname"
+12-30 18:45:28.908   683  1011 W FileUtils: 	at libcore.io.Linux.chmod(Native Method)
+12-30 18:45:28.908   683  1011 W FileUtils: 	at libcore.io.ForwardingOs.chmod(ForwardingOs.java:165)
+12-30 18:45:28.908   683  1011 W FileUtils: 	at libcore.io.BlockGuardOs.chmod(BlockGuardOs.java:83)
+12-30 18:45:29.607  4053  4277 D nativeloader: Load /product/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk!/lib/x86_64/libconscrypt_gmscore_jni.so using class loader ns product-clns-11 (caller=/product/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk): ok
+12-30 18:45:30.953  1581  3419 D nativeloader: Load /data/user_de/0/com.google.android.gms/app_chimera/m/00000001/CronetDynamite.apk!/lib/x86_64/libcronet.139.0.7205.3.so using isolated ns clns-10 (caller=/data/user_de/0/com.google.android.gms/app_chimera/m/00000001/CronetDynamite.apk): ok
+12-30 18:45:31.389  1418  1616 I SemanticLocation: 	at libcore.io.IoBridge.open(IoBridge.java:574)
+12-30 18:45:31.389  1418  1616 I SemanticLocation: 	at libcore.io.Linux.open(Native Method)
+12-30 18:45:31.389  1418  1616 I SemanticLocation: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:568)
+12-30 18:45:31.389  1418  1616 I SemanticLocation: 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:274)
+12-30 18:45:31.389  1418  1616 I SemanticLocation: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:568)
+12-30 18:45:31.389  1418  1616 I SemanticLocation: 	at libcore.io.IoBridge.open(IoBridge.java:560)
+12-30 18:45:31.390  1418  1616 I SemanticLocation: 	at libcore.io.IoBridge.open(IoBridge.java:574)
+12-30 18:45:31.390  1418  1616 I SemanticLocation: 	at libcore.io.Linux.open(Native Method)
+12-30 18:45:31.390  1418  1616 I SemanticLocation: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:568)
+12-30 18:45:31.390  1418  1616 I SemanticLocation: 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:274)
+12-30 18:45:31.390  1418  1616 I SemanticLocation: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:568)
+12-30 18:45:31.390  1418  1616 I SemanticLocation: 	at libcore.io.IoBridge.open(IoBridge.java:560)
+12-30 18:45:31.444  4346  4346 D nativeloader: InitLlndkLibrariesProduct: libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libRS.so:libandroid_net.so:libapexsupport.so:libavf.so:libbinder_ndk.so:libc.so:libcgrouprc.so:libclang_rt.asan-x86_64-android.so:libcom.android.tethering.connectivity_native.so:libdl.so:libft2.so:liblog.so:libm.so:libmediandk.so:libnativewindow.so:libneuralnetworks.so:libs
+12-30 18:45:31.779  1418  1616 I SemanticLocation: 	at libcore.io.IoBridge.open(IoBridge.java:574)
+12-30 18:45:31.779  1418  1616 I SemanticLocation: 	at libcore.io.Linux.open(Native Method)
+12-30 18:45:31.779  1418  1616 I SemanticLocation: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:568)
+12-30 18:45:31.779  1418  1616 I SemanticLocation: 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:274)
+12-30 18:45:31.779  1418  1616 I SemanticLocation: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:568)
+12-30 18:45:31.779  1418  1616 I SemanticLocation: 	at libcore.io.IoBridge.open(IoBridge.java:560)
+12-30 18:45:31.994  2407  2427 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-30 18:45:31.994  2407  2427 W libc    : Access denied finding property "service.adb.tls.port"
+12-30 18:45:32.995   492   537 I GoldfishComponentStore: loading dll of path libcodec2_goldfish_avcdec.so
+12-30 18:45:33.450  1581  3842 W libc    : Access denied finding property "ro.hardware.chipname"
+12-30 18:45:35.861   492   536 I GoldfishComponentStore: loading dll of path libcodec2_goldfish_avcdec.so
+12-30 18:45:37.272  1581  2786 E GoogleSettingsUtils: 	at libcore.io.IoBridge.open(IoBridge.java:574)
+12-30 18:45:37.272  1581  2786 E GoogleSettingsUtils: 	at libcore.io.Linux.open(Native Method)
+12-30 18:45:37.272  1581  2786 E GoogleSettingsUtils: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:568)
+12-30 18:45:37.272  1581  2786 E GoogleSettingsUtils: 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:274)
+12-30 18:45:37.272  1581  2786 E GoogleSettingsUtils: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:568)
+12-30 18:45:37.272  1581  2786 E GoogleSettingsUtils: 	at libcore.io.IoBridge.open(IoBridge.java:560)
+12-30 18:45:38.894  2407  2439 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-30 18:45:38.894  2407  2439 W libc    : Access denied finding property "service.adb.tls.port"
+12-30 18:45:39.845  2954  3037 I ProTest : film 2252 ms 1280x720 turn 90 sound false frames 14
+12-30 18:45:39.900  2954  3037 I ProTest : film 2237 ms 1280x720 turn 90 sound false frames 10
+12-30 18:45:39.918  2954  3037 I ProTest : film 4523 ms 1280x720 turn 90 sound true frames 24
+12-30 18:45:40.102  2954  3037 I ProTest : lenses [{key=1, front=true, hidden=false, inner=false, ratio=1.0, focal35=26.859779357910156, aperture=1.7300000190734863, level=full, manual=true, minIso=100, maxIso=1000, minNs=13611.0, maxNs=1.0319000832E10, near=10.204081535339355, kelvin=true, flat=true, raw=true, ten=true, steady=false, optical=false, torch=true, minEv=-4.0, maxEv=4.0, minZoom=1.0, 
+12-30 18:45:40.513  2954  4573 I ProTest : {kind=ready, lens=10, width=1280, height=720, photoWidth=1280, photoHeight=720, photo=true, raw=false}
+12-30 18:45:40.543  4578  4578 D nativeloader:   com_android_tethering: libandroid_net_connectivity_com_android_net_module_util_jni.so:libframework-connectivity-jni.so:libframework-connectivity-tiramisu-jni.so:libmainlinecronet.133.0.6876.3.so:libservice-connectivity.so:libservice-thread-jni.so:stable_cronet_libcrypto.so:stable_cronet_libssl.so
+12-30 18:45:41.055  1882  2051 I ContentCaptureHelper: Setting logging level to DEBUG
+12-30 18:45:43.072  2407  2439 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-30 18:45:43.084  2407  2439 W libc    : Access denied finding property "service.adb.tls.port"
+12-30 18:45:43.434  2954  4573 I ProTest : {kind=stopped, message=, uris=[content://media/external/video/media/23]}
+12-30 18:45:43.716  2954  3037 I ProTest : film 2179 ms 1280x720 turn 90 sound false frames 15
+12-30 18:45:43.966  1581  2786 E GoogleSettingsUtils: 	at libcore.io.IoBridge.open(IoBridge.java:574)
+12-30 18:45:43.966  1581  2786 E GoogleSettingsUtils: 	at libcore.io.Linux.open(Native Method)
+12-30 18:45:43.966  1581  2786 E GoogleSettingsUtils: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:568)
+12-30 18:45:43.966  1581  2786 E GoogleSettingsUtils: 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:274)
+12-30 18:45:43.966  1581  2786 E GoogleSettingsUtils: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:568)
+12-30 18:45:43.966  1581  2786 E GoogleSettingsUtils: 	at libcore.io.IoBridge.open(IoBridge.java:560)
+12-30 18:45:44.655  4053  4209 D nativeloader: Load libcurve25519.so using class loader ns product-clns-10 (caller=/product/priv-app/PrebuiltBugle/PrebuiltBugle.apk!classes6.dex): dlopen failed: library "libcurve25519.so" not found
+12-30 18:45:44.838  4053  4230 D nativeloader: Load /product/priv-app/PrebuiltBugle/PrebuiltBugle.apk!/lib/x86_64/libcronet.135.0.7012.3.so using class loader ns product-clns-10 (caller=/product/priv-app/PrebuiltBugle/PrebuiltBugle.apk!classes6.dex): ok
+12-30 18:45:45.575  2407  2439 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-30 18:45:45.576  2407  2439 W libc    : Access denied finding property "service.adb.tls.port"
+12-30 18:45:45.981  2407  2848 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-30 18:45:45.981  2407  2848 W libc    : Access denied finding property "service.adb.tls.port"
+12-30 18:45:46.559  1581  2786 E GoogleSettingsUtils: 	at libcore.io.IoBridge.open(IoBridge.java:574)
+12-30 18:45:46.559  1581  2786 E GoogleSettingsUtils: 	at libcore.io.Linux.open(Native Method)
+12-30 18:45:46.559  1581  2786 E GoogleSettingsUtils: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:568)
+12-30 18:45:46.559  1581  2786 E GoogleSettingsUtils: 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:274)
+12-30 18:45:46.559  1581  2786 E GoogleSettingsUtils: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:568)
+12-30 18:45:46.559  1581  2786 E GoogleSettingsUtils: 	at libcore.io.IoBridge.open(IoBridge.java:560)
+12-30 18:45:46.844  2954  3037 I ProTest : lenses [{key=1, front=true, hidden=false, inner=false, ratio=1.0, focal35=26.859779357910156, aperture=1.7300000190734863, level=full, manual=true, minIso=100, maxIso=1000, minNs=13611.0, maxNs=1.0319000832E10, near=10.204081535339355, kelvin=true, flat=true, raw=true, ten=true, steady=false, optical=false, torch=true, minEv=-4.0, maxEv=4.0, minZoom=1.0, 
+12-30 18:45:46.913  2954  4761 I ProTest : {kind=ready, lens=10, width=1280, height=960, photoWidth=1280, photoHeight=960, photo=true, raw=false}
+12-30 18:45:47.546  2954  3037 I ProTest : photo 1280 x 960
+12-30 18:45:49.911  2407  2777 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-30 18:45:49.925  2954  4761 I ProTest : {kind=ready, lens=10, width=1280, height=960, photoWidth=1280, photoHeight=960, photo=true, raw=false}
+12-30 18:45:49.925  2407  2777 W libc    : Access denied finding property "service.adb.tls.port"
+12-30 18:45:52.919  2954  3037 I ProTest : lenses [{key=1, front=true, hidden=false, inner=false, ratio=1.0, focal35=26.859779357910156, aperture=1.7300000190734863, level=full, manual=true, minIso=100, maxIso=1000, minNs=13611.0, maxNs=1.0319000832E10, near=10.204081535339355, kelvin=true, flat=true, raw=true, ten=true, steady=false, optical=false, torch=true, minEv=-4.0, maxEv=4.0, minZoom=1.0, 
+12-30 18:45:52.960  2954  4803 I ProTest : {kind=ready, lens=10, width=1280, height=720, photoWidth=1280, photoHeight=720, photo=true, raw=false}
+12-30 18:46:01.702  5003  5003 D nativeloader: InitLlndkLibrariesProduct: libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libRS.so:libandroid_net.so:libapexsupport.so:libavf.so:libbinder_ndk.so:libc.so:libcgrouprc.so:libclang_rt.asan-x86_64-android.so:libcom.android.tethering.connectivity_native.so:libdl.so:libft2.so:liblog.so:libm.so:libmediandk.so:libnativewindow.so:libneuralnetworks.so:libs
+12-30 18:46:01.863  2407  2733 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-30 18:46:01.863  2407  2733 W libc    : Access denied finding property "service.adb.tls.port"
+12-30 18:46:03.500  5003  5180 W libc    : Access denied finding property "vendor.mesa.log"
+12-30 18:46:03.500  5003  5180 W libc    : Access denied finding property "vendor.mesa.log.file"
+12-30 18:46:03.572  5003  5180 W libc    : Access denied finding property "vendor.mesa.vk.trace.per.submit"
+12-30 18:46:03.572  5003  5180 W libc    : Access denied finding property "vendor.mesa.gallium.print.optio"
+12-30 18:46:03.572  5003  5180 W libc    : Access denied finding property "vendor.mesa.vk.trace.frame"
+12-30 18:46:03.624  5003  5180 W libc    : Access denied finding property "vendor.mesa.vk.wsi.headless.swa"
+12-30 18:46:03.942  5003  5029 D nativeloader: Load /data/user_de/0/com.google.android.gms/app_chimera/m/00000001/CronetDynamite.apk!/lib/x86_64/libcronet.139.0.7205.3.so using isolated ns clns-13 (caller=/data/user_de/0/com.google.android.gms/app_chimera/m/00000001/CronetDynamite.apk): ok
+12-30 18:46:04.319  2954  3037 I ProTest : film 5462 ms 1280x720 turn 90 sound true frames 39
+12-30 18:46:04.561  2909  2909 I AndroidRuntime: VM exiting with result code 0.
+12-30 18:46:12.409  5331  5331 D nativeloader: Load /data/app/~~aLxBbuFkhR9GEtqOPwzeEw==/com.yai.procamera-C3bMWnGCvNDswD7fjkH4yA==/base.apk!/lib/x86_64/libc++_shared.so using class loader ns clns-9 (caller=/data/app/~~aLxBbuFkhR9GEtqOPwzeEw==/com.yai.procamera-C3bMWnGCvNDswD7fjkH4yA==/base.apk): ok
+12-30 18:46:12.737  5331  5349 I ReactNativeJS: Running "main"
+12-30 18:46:21.146  5402  5402 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 18:46:21.150  5402  5402 I AndroidRuntime: Using default boot image
+12-30 18:46:21.150  5402  5402 I AndroidRuntime: Leaving lock profiling enabled
+12-30 18:46:21.243  5402  5402 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libs
+12-30 18:46:21.314  5402  5402 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-30 18:46:21.331  5402  5402 I AconfigPackage: com.android.libcore.readonly is mapped to system
+12-30 18:46:21.342  5402  5402 I AconfigPackage: com.android.libcore is mapped to com.android.art
+12-30 18:46:22.038  5402  5402 I AndroidRuntime: VM exiting with result code 0.
+12-30 18:46:23.286  5440  5440 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 18:46:23.291  5440  5440 I AndroidRuntime: Using default boot image
+12-30 18:46:23.292  5440  5440 I AndroidRuntime: Leaving lock profiling enabled
+12-30 18:46:23.398  5440  5440 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libs
+12-30 18:46:23.456  5440  5440 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-30 18:46:23.460  5440  5440 I AconfigPackage: com.android.libcore.readonly is mapped to system
+12-30 18:46:23.462  5440  5440 I AconfigPackage: com.android.libcore is mapped to com.android.art
+12-30 18:46:24.080  5440  5440 I AndroidRuntime: VM exiting with result code 0.
+12-30 18:46:30.257  5501  5501 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 18:46:30.261  5501  5501 I AndroidRuntime: Using default boot image
+12-30 18:46:30.261  5501  5501 I AndroidRuntime: Leaving lock profiling enabled
+12-30 18:46:30.332  5501  5501 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libs
+12-30 18:46:30.364  5501  5501 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-30 18:46:30.366  5501  5501 I AconfigPackage: com.android.libcore.readonly is mapped to system
+12-30 18:46:30.367  5501  5501 I AconfigPackage: com.android.libcore is mapped to com.android.art
+12-30 18:46:31.125  5501  5501 I AndroidRuntime: VM exiting with result code 0.
+12-30 18:46:33.308  5546  5546 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 18:46:33.313  5546  5546 I AndroidRuntime: Using default boot image
+12-30 18:46:33.313  5546  5546 I AndroidRuntime: Leaving lock profiling enabled
+12-30 18:46:33.393  5546  5546 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libs
+12-30 18:46:33.433  5546  5546 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-30 18:46:33.442  5546  5546 I AconfigPackage: com.android.libcore.readonly is mapped to system
+12-30 18:46:33.443  5546  5546 I AconfigPackage: com.android.libcore is mapped to com.android.art
+12-30 18:46:34.408  5546  5546 I AndroidRuntime: VM exiting with result code 0.
+12-30 18:46:35.827  5583  5583 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 18:46:35.831  5583  5583 I AndroidRuntime: Using default boot image
+12-30 18:46:35.831  5583  5583 I AndroidRuntime: Leaving lock profiling enabled
+12-30 18:46:35.904  5583  5583 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libs
+12-30 18:46:35.938  5583  5583 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-30 18:46:35.941  5583  5583 I AconfigPackage: com.android.libcore.readonly is mapped to system
+12-30 18:46:35.942  5583  5583 I AconfigPackage: com.android.libcore is mapped to com.android.art
+12-30 18:46:36.591  5583  5583 I AndroidRuntime: VM exiting with result code 0.
+12-30 18:46:38.173  5636  5636 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 18:46:38.177  5636  5636 I AndroidRuntime: Using default boot image
+12-30 18:46:38.177  5636  5636 I AndroidRuntime: Leaving lock profiling enabled
+12-30 18:46:38.294  5636  5636 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libs
+12-30 18:46:38.397  5636  5636 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-30 18:46:38.406  5636  5636 I AconfigPackage: com.android.libcore.readonly is mapped to system
+12-30 18:46:38.410  5636  5636 I AconfigPackage: com.android.libcore is mapped to com.android.art
+12-30 18:46:39.316  5665  5665 D nativeloader: InitLlndkLibrariesProduct: libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libRS.so:libandroid_net.so:libapexsupport.so:libavf.so:libbinder_ndk.so:libc.so:libcgrouprc.so:libclang_rt.asan-x86_64-android.so:libcom.android.tethering.connectivity_native.so:libdl.so:libft2.so:liblog.so:libm.so:libmediandk.so:libnativewindow.so:libneuralnetworks.so:libs
+12-30 18:46:39.952  5636  5636 I AndroidRuntime: VM exiting with result code 0.
+12-30 18:46:41.993  5727  5727 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 18:46:42.084  5727  5727 I AndroidRuntime: Using default boot image
+12-30 18:46:42.084  5727  5727 I AndroidRuntime: Leaving lock profiling enabled
+12-30 18:46:42.275  5727  5727 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libs
+12-30 18:46:42.362  5727  5727 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-30 18:46:42.367  5727  5727 I AconfigPackage: com.android.libcore.readonly is mapped to system
+12-30 18:46:42.368  5727  5727 I AconfigPackage: com.android.libcore is mapped to com.android.art
+12-30 18:46:43.877  5727  5727 I AndroidRuntime: VM exiting with result code 0.
+12-30 18:46:44.185  5331  5977 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+12-30 18:46:45.983  6013  6013 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 18:46:45.990  6013  6013 I AndroidRuntime: Using default boot image
+12-30 18:46:45.990  6013  6013 I AndroidRuntime: Leaving lock profiling enabled
+12-30 18:46:46.176  6013  6013 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libs
+12-30 18:46:46.395  6013  6013 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-30 18:46:46.410  6013  6013 I AconfigPackage: com.android.libcore.readonly is mapped to system
+12-30 18:46:46.413  6013  6013 I AconfigPackage: com.android.libcore is mapped to com.android.art
+12-30 18:46:49.099  6013  6013 I AndroidRuntime: VM exiting with result code 0.
+12-30 18:46:53.558  6215  6215 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 18:46:53.561  6215  6215 I AndroidRuntime: Using default boot image
+12-30 18:46:53.561  6215  6215 I AndroidRuntime: Leaving lock profiling enabled
+12-30 18:46:53.770  6215  6215 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libs
+12-30 18:46:54.054  6215  6215 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-30 18:46:54.066  6215  6215 I AconfigPackage: com.android.libcore.readonly is mapped to system
+12-30 18:46:54.073  6215  6215 I AconfigPackage: com.android.libcore is mapped to com.android.art
+12-30 18:46:55.350  6215  6215 I AndroidRuntime: VM exiting with result code 0.
+12-30 18:46:57.048  6335  6335 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 18:46:57.052  6335  6335 I AndroidRuntime: Using default boot image
+12-30 18:46:57.054  6335  6335 I AndroidRuntime: Leaving lock profiling enabled
+12-30 18:46:57.196  6335  6335 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libs
+12-30 18:46:57.292  6335  6335 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-30 18:46:57.296  6335  6335 I AconfigPackage: com.android.libcore.readonly is mapped to system
+12-30 18:46:57.296  6335  6335 I AconfigPackage: com.android.libcore is mapped to com.android.art
+12-30 18:46:58.216  6335  6335 I AndroidRuntime: VM exiting with result code 0.
+12-30 18:46:59.923  6394  6394 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 18:46:59.927  6394  6394 I AndroidRuntime: Using default boot image
+12-30 18:46:59.927  6394  6394 I AndroidRuntime: Leaving lock profiling enabled
+12-30 18:47:00.088  6394  6394 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libs
+12-30 18:47:00.199  6394  6394 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-30 18:47:00.205  6394  6394 I AconfigPackage: com.android.libcore.readonly is mapped to system
+12-30 18:47:00.208  6394  6394 I AconfigPackage: com.android.libcore is mapped to com.android.art
+12-30 18:47:01.489  6394  6394 I AndroidRuntime: VM exiting with result code 0.
+12-30 18:47:05.334  6495  6495 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 18:47:05.359  6495  6495 I AndroidRuntime: Using default boot image
+12-30 18:47:05.359  6495  6495 I AndroidRuntime: Leaving lock profiling enabled
+12-30 18:47:05.747  6495  6495 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libs
+12-30 18:47:05.862  6495  6495 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-30 18:47:05.868  6495  6495 I AconfigPackage: com.android.libcore.readonly is mapped to system
+12-30 18:47:05.869  6495  6495 I AconfigPackage: com.android.libcore is mapped to com.android.art
+12-30 18:47:07.803  6495  6495 I AndroidRuntime: VM exiting with result code 0.
+12-30 18:47:09.347  6637  6637 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 18:47:09.349  6637  6637 I AndroidRuntime: Using default boot image
+12-30 18:47:09.349  6637  6637 I AndroidRuntime: Leaving lock profiling enabled
+12-30 18:47:09.406  6637  6637 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libs
+12-30 18:47:09.430  6637  6637 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-30 18:47:09.433  6637  6637 I AconfigPackage: com.android.libcore.readonly is mapped to system
+12-30 18:47:09.434  6637  6637 I AconfigPackage: com.android.libcore is mapped to com.android.art
+12-30 18:47:09.834  6637  6637 I AndroidRuntime: VM exiting with result code 0.
+12-30 18:47:11.111  6685  6685 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 18:47:11.115  6685  6685 I AndroidRuntime: Using default boot image
+12-30 18:47:11.115  6685  6685 I AndroidRuntime: Leaving lock profiling enabled
+12-30 18:47:11.205  6685  6685 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libs
+12-30 18:47:11.325  6685  6685 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-30 18:47:11.335  6685  6685 I AconfigPackage: com.android.libcore.readonly is mapped to system
+12-30 18:47:11.335  6685  6685 I AconfigPackage: com.android.libcore is mapped to com.android.art
+12-30 18:47:12.092  6714  6714 D nativeloader: InitLlndkLibrariesProduct: libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libRS.so:libandroid_net.so:libapexsupport.so:libavf.so:libbinder_ndk.so:libc.so:libcgrouprc.so:libclang_rt.asan-x86_64-android.so:libcom.android.tethering.connectivity_native.so:libdl.so:libft2.so:liblog.so:libm.so:libmediandk.so:libnativewindow.so:libneuralnetworks.so:libs
+12-30 18:47:12.277  6685  6685 I AndroidRuntime: VM exiting with result code 0.
+12-30 18:47:12.663  6714  6749 D StrictMode: 	at libcore.io.BlockGuardOs.access(BlockGuardOs.java:74)
+12-30 18:47:12.663  6714  6749 D StrictMode: 	at libcore.io.ForwardingOs.access(ForwardingOs.java:128)
+12-30 18:47:12.743  6747  6747 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 18:47:12.747  6747  6747 I AndroidRuntime: Using default boot image
+12-30 18:47:12.747  6747  6747 I AndroidRuntime: Leaving lock profiling enabled
+12-30 18:47:12.926  6747  6747 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libs
+12-30 18:47:12.963  6714  6741 D nativeloader: Load /product/priv-app/Velvet/Velvet.apk!/lib/x86_64/libcronet.135.0.7012.3.so using class loader ns product-clns-10 (caller=/product/priv-app/Velvet/Velvet.apk!classes3.dex): ok
+12-30 18:47:13.021  6747  6747 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-30 18:47:13.029  6747  6747 I AconfigPackage: com.android.libcore.readonly is mapped to system
+12-30 18:47:13.030  6747  6747 I AconfigPackage: com.android.libcore is mapped to com.android.art
+12-30 18:47:14.130  6747  6747 I AndroidRuntime: VM exiting with result code 0.
+12-30 18:47:16.687  6835  6835 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 18:47:16.718  6835  6835 I AndroidRuntime: Using default boot image
+12-30 18:47:16.718  6835  6835 I AndroidRuntime: Leaving lock profiling enabled
+12-30 18:47:16.845  6835  6835 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libs
+12-30 18:47:16.890  6835  6835 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-30 18:47:16.894  6835  6835 I AconfigPackage: com.android.libcore.readonly is mapped to system
+12-30 18:47:16.896  6835  6835 I AconfigPackage: com.android.libcore is mapped to com.android.art
+12-30 18:47:18.428  6835  6835 I AndroidRuntime: VM exiting with result code 0.
+12-30 18:47:19.992  6872  6872 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 18:47:19.997  6872  6872 I AndroidRuntime: Using default boot image
+12-30 18:47:19.997  6872  6872 I AndroidRuntime: Leaving lock profiling enabled
+12-30 18:47:20.208  6872  6872 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libs
+12-30 18:47:20.238  6872  6872 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-30 18:47:20.241  6872  6872 I AconfigPackage: com.android.libcore.readonly is mapped to system
+12-30 18:47:20.243  6872  6872 I AconfigPackage: com.android.libcore is mapped to com.android.art
+12-30 18:47:25.668  6872  6872 I AndroidRuntime: VM exiting with result code 0.
+12-30 18:47:26.025  2407  2427 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-30 18:47:26.025  2407  2427 W libc    : Access denied finding property "service.adb.tls.port"
+12-30 18:47:27.393  6922  6922 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 18:47:27.399  6922  6922 I AndroidRuntime: Using default boot image
+12-30 18:47:27.399  6922  6922 I AndroidRuntime: Leaving lock profiling enabled
+12-30 18:47:27.547  6922  6922 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libs
+12-30 18:47:27.644  6922  6922 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-30 18:47:27.666  6922  6922 I AconfigPackage: com.android.libcore.readonly is mapped to system
+12-30 18:47:27.666  6922  6922 I AconfigPackage: com.android.libcore is mapped to com.android.art
+12-30 18:47:38.630  6922  6922 I AndroidRuntime: VM exiting with result code 0.
+12-30 18:47:42.832  6976  6976 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 18:47:42.838  6976  6976 I AndroidRuntime: Using default boot image
+12-30 18:47:42.838  6976  6976 I AndroidRuntime: Leaving lock profiling enabled
+12-30 18:47:43.020  6976  6976 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libs
+12-30 18:47:43.099  6976  6976 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-30 18:47:43.115  6976  6976 I AconfigPackage: com.android.libcore.readonly is mapped to system
+12-30 18:47:43.116  6976  6976 I AconfigPackage: com.android.libcore is mapped to com.android.art
+12-30 18:47:52.677  6976  6976 I AndroidRuntime: VM exiting with result code 0.
+12-30 18:47:53.013  7010  7010 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 18:47:53.020  7010  7010 I AndroidRuntime: Using default boot image
+12-30 18:47:53.020  7010  7010 I AndroidRuntime: Leaving lock profiling enabled
+12-30 18:47:53.125  7010  7010 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libs
+12-30 18:47:53.187  7010  7010 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-30 18:47:53.196  7010  7010 I AconfigPackage: com.android.libcore.readonly is mapped to system
+12-30 18:47:53.196  7010  7010 I AconfigPackage: com.android.libcore is mapped to com.android.art
+12-30 18:48:05.511  7010  7010 I AndroidRuntime: VM exiting with result code 0.
+12-30 18:48:08.400  7057  7057 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 18:48:08.406  7057  7057 I AndroidRuntime: Using default boot image
+12-30 18:48:08.406  7057  7057 I AndroidRuntime: Leaving lock profiling enabled
+12-30 18:48:08.648  7057  7057 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libs
+12-30 18:48:08.708  7057  7057 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-30 18:48:08.734  7057  7057 I AconfigPackage: com.android.libcore.readonly is mapped to system
+12-30 18:48:08.735  7057  7057 I AconfigPackage: com.android.libcore is mapped to com.android.art
+12-30 18:48:15.509  7089  7089 D nativeloader: InitLlndkLibrariesProduct: libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libRS.so:libandroid_net.so:libapexsupport.so:libavf.so:libbinder_ndk.so:libc.so:libcgrouprc.so:libclang_rt.asan-x86_64-android.so:libcom.android.tethering.connectivity_native.so:libdl.so:libft2.so:liblog.so:libm.so:libmediandk.so:libnativewindow.so:libneuralnetworks.so:libs
+12-30 18:48:15.770  7089  7097 W libc    : Access denied finding property "ro.debuggable"
+12-30 18:48:19.792  7057  7057 I AndroidRuntime: VM exiting with result code 0.
+12-30 18:48:20.061  7144  7144 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 18:48:20.067  7144  7144 I AndroidRuntime: Using default boot image
+12-30 18:48:20.076  7144  7144 I AndroidRuntime: Leaving lock profiling enabled
+12-30 18:48:20.192  7144  7144 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libs
+12-30 18:48:20.265  7144  7144 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-30 18:48:20.272  7144  7144 I AconfigPackage: com.android.libcore.readonly is mapped to system
+12-30 18:48:20.274  7144  7144 I AconfigPackage: com.android.libcore is mapped to com.android.art
+12-30 18:48:34.788  7144  7144 I AndroidRuntime: VM exiting with result code 0.
+12-30 18:48:37.950  7188  7188 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 18:48:37.954  7188  7188 I AndroidRuntime: Using default boot image
+12-30 18:48:37.954  7188  7188 I AndroidRuntime: Leaving lock profiling enabled
+12-30 18:48:38.046  7188  7188 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libs
+12-30 18:48:38.099  7188  7188 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-30 18:48:38.122  7188  7188 I AconfigPackage: com.android.libcore.readonly is mapped to system
+12-30 18:48:38.135  7188  7188 I AconfigPackage: com.android.libcore is mapped to com.android.art
+12-30 18:48:47.321  7188  7188 I AndroidRuntime: VM exiting with result code 0.
+12-30 18:48:49.011  7230  7230 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 18:48:49.017  7230  7230 I AndroidRuntime: Using default boot image
+12-30 18:48:49.018  7230  7230 I AndroidRuntime: Leaving lock profiling enabled
+12-30 18:48:49.108  7230  7230 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libs
+12-30 18:48:49.256  7230  7230 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-30 18:48:49.269  7230  7230 I AconfigPackage: com.android.libcore.readonly is mapped to system
+12-30 18:48:49.272  7230  7230 I AconfigPackage: com.android.libcore is mapped to com.android.art
+12-30 18:48:49.976  7230  7230 I AndroidRuntime: VM exiting with result code 0.
+12-30 18:48:52.877  7273  7273 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 18:48:52.881  7273  7273 I AndroidRuntime: Using default boot image
+12-30 18:48:52.881  7273  7273 I AndroidRuntime: Leaving lock profiling enabled
+12-30 18:48:53.017  7273  7273 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libs
+12-30 18:48:53.071  7273  7273 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-30 18:48:53.080  7273  7273 I AconfigPackage: com.android.libcore.readonly is mapped to system
+12-30 18:48:53.081  7273  7273 I AconfigPackage: com.android.libcore is mapped to com.android.art
+12-30 18:48:54.593  7273  7273 I AndroidRuntime: VM exiting with result code 0.
+12-30 18:48:56.077  7318  7318 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 18:48:56.084  7318  7318 I AndroidRuntime: Using default boot image
+12-30 18:48:56.084  7318  7318 I AndroidRuntime: Leaving lock profiling enabled
+12-30 18:48:56.209  7318  7318 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libs
+12-30 18:48:56.245  7318  7318 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-30 18:48:56.247  7318  7318 I AconfigPackage: com.android.libcore.readonly is mapped to system
+12-30 18:48:56.248  7318  7318 I AconfigPackage: com.android.libcore is mapped to com.android.art
+12-30 18:48:57.170  7318  7318 I AndroidRuntime: VM exiting with result code 0.
+12-30 18:48:57.397  7348  7348 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 18:48:57.402  7348  7348 I AndroidRuntime: Using default boot image
+12-30 18:48:57.402  7348  7348 I AndroidRuntime: Leaving lock profiling enabled
+12-30 18:48:57.539  7348  7348 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libs
+12-30 18:48:57.624  7348  7348 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-30 18:48:57.631  7348  7348 I AconfigPackage: com.android.libcore.readonly is mapped to system
+12-30 18:48:57.637  7348  7348 I AconfigPackage: com.android.libcore is mapped to com.android.art
+12-30 18:48:58.494  7348  7348 I AndroidRuntime: VM exiting with result code 0.
+12-30 18:49:00.242  7388  7388 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 18:49:00.248  7388  7388 I AndroidRuntime: Using default boot image
+12-30 18:49:00.248  7388  7388 I AndroidRuntime: Leaving lock profiling enabled
+12-30 18:49:00.366  7388  7388 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libs
+12-30 18:49:00.458  7388  7388 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-30 18:49:00.461  7388  7388 I AconfigPackage: com.android.libcore.readonly is mapped to system
+12-30 18:49:00.461  7388  7388 I AconfigPackage: com.android.libcore is mapped to com.android.art
+12-30 18:49:01.747  7388  7388 I AndroidRuntime: VM exiting with result code 0.
+12-30 18:49:07.318  7426  7426 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 18:49:07.327  7426  7426 I AndroidRuntime: Using default boot image
+12-30 18:49:07.327  7426  7426 I AndroidRuntime: Leaving lock profiling enabled
+12-30 18:49:07.428  7426  7426 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libs
+12-30 18:49:07.482  7426  7426 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-30 18:49:07.490  7426  7426 I AconfigPackage: com.android.libcore.readonly is mapped to system
+12-30 18:49:07.492  7426  7426 I AconfigPackage: com.android.libcore is mapped to com.android.art
+12-30 18:49:10.058  7426  7426 I AndroidRuntime: VM exiting with result code 0.
+12-30 18:49:11.683  7502  7502 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 18:49:11.686  7502  7502 I AndroidRuntime: Using default boot image
+12-30 18:49:11.686  7502  7502 I AndroidRuntime: Leaving lock profiling enabled
+12-30 18:49:11.735  7502  7502 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libs
+12-30 18:49:11.756  7502  7502 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-30 18:49:11.759  7502  7502 I AconfigPackage: com.android.libcore.readonly is mapped to system
+12-30 18:49:11.760  7502  7502 I AconfigPackage: com.android.libcore is mapped to com.android.art
+12-30 18:49:12.058  7502  7502 I AndroidRuntime: VM exiting with result code 0.
+12-30 18:49:13.820  7550  7550 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 18:49:13.823  7550  7550 I AndroidRuntime: Using default boot image
+12-30 18:49:13.823  7550  7550 I AndroidRuntime: Leaving lock profiling enabled
+12-30 18:49:13.901  7550  7550 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libs
+12-30 18:49:13.924  7550  7550 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-30 18:49:13.927  7550  7550 I AconfigPackage: com.android.libcore.readonly is mapped to system
+12-30 18:49:13.928  7550  7550 I AconfigPackage: com.android.libcore is mapped to com.android.art
+12-30 18:49:14.248  7550  7550 I AndroidRuntime: VM exiting with result code 0.
+12-30 18:49:15.978  7594  7594 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 18:49:15.986  7594  7594 I AndroidRuntime: Using default boot image
+12-30 18:49:15.986  7594  7594 I AndroidRuntime: Leaving lock profiling enabled
+12-30 18:49:16.057  7594  7594 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libs
+12-30 18:49:16.080  7594  7594 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-30 18:49:16.082  7594  7594 I AconfigPackage: com.android.libcore.readonly is mapped to system
+12-30 18:49:16.082  7594  7594 I AconfigPackage: com.android.libcore is mapped to com.android.art
+12-30 18:49:16.455  7594  7594 I AndroidRuntime: VM exiting with result code 0.
+12-30 18:49:18.210  7634  7634 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 18:49:18.217  7634  7634 I AndroidRuntime: Using default boot image
+12-30 18:49:18.217  7634  7634 I AndroidRuntime: Leaving lock profiling enabled
+12-30 18:49:18.276  7634  7634 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libs
+12-30 18:49:18.297  7634  7634 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-30 18:49:18.300  7634  7634 I AconfigPackage: com.android.libcore.readonly is mapped to system
+12-30 18:49:18.301  7634  7634 I AconfigPackage: com.android.libcore is mapped to com.android.art
+12-30 18:49:18.680  7634  7634 I AndroidRuntime: VM exiting with result code 0.
+12-30 18:49:18.786  7664  7664 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 18:49:18.788  7664  7664 I AndroidRuntime: Using default boot image
+12-30 18:49:18.788  7664  7664 I AndroidRuntime: Leaving lock profiling enabled
+12-30 18:49:18.837  7664  7664 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libs
+12-30 18:49:18.858  7664  7664 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-30 18:49:18.861  7664  7664 I AconfigPackage: com.android.libcore.readonly is mapped to system
+12-30 18:49:18.861  7664  7664 I AconfigPackage: com.android.libcore is mapped to com.android.art
+12-30 18:49:19.173  7664  7664 I AndroidRuntime: VM exiting with result code 0.
+12-30 18:49:23.790  7750  7750 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 18:49:23.802  7750  7750 I AndroidRuntime: Using default boot image
+12-30 18:49:23.802  7750  7750 I AndroidRuntime: Leaving lock profiling enabled
+12-30 18:49:23.959  7750  7750 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libs
+12-30 18:49:23.987  7750  7750 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-30 18:49:23.996  7750  7750 I AconfigPackage: com.android.libcore.readonly is mapped to system
+12-30 18:49:23.996  7750  7750 I AconfigPackage: com.android.libcore is mapped to com.android.art
+12-30 18:49:25.326  7750  7750 I AndroidRuntime: VM exiting with result code 0.
+12-30 18:49:25.627  7782  7782 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 18:49:25.631  7782  7782 I AndroidRuntime: Using default boot image
+12-30 18:49:25.631  7782  7782 I AndroidRuntime: Leaving lock profiling enabled
+12-30 18:49:25.739  7782  7782 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libs
+12-30 18:49:25.804  7782  7782 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-30 18:49:25.808  7782  7782 I AconfigPackage: com.android.libcore.readonly is mapped to system
+12-30 18:49:25.809  7782  7782 I AconfigPackage: com.android.libcore is mapped to com.android.art
+12-30 18:49:28.379  7782  7782 I AndroidRuntime: VM exiting with result code 0.
+12-30 18:49:33.108  7849  7849 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 18:49:33.113  7849  7849 I AndroidRuntime: Using default boot image
+12-30 18:49:33.113  7849  7849 I AndroidRuntime: Leaving lock profiling enabled
+12-30 18:49:33.204  7849  7849 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libs
+12-30 18:49:33.243  7849  7849 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-30 18:49:33.251  7849  7849 I AconfigPackage: com.android.libcore.readonly is mapped to system
+12-30 18:49:33.256  7849  7849 I AconfigPackage: com.android.libcore is mapped to com.android.art
+12-30 18:49:34.448  7849  7849 I AndroidRuntime: VM exiting with result code 0.
+12-30 18:49:37.798  7903  7903 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 18:49:37.827  7903  7903 I AndroidRuntime: Using default boot image
+12-30 18:49:37.827  7903  7903 I AndroidRuntime: Leaving lock profiling enabled
+12-30 18:49:37.915  7903  7903 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libs
+12-30 18:49:37.948  7903  7903 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-30 18:49:37.953  7903  7903 I AconfigPackage: com.android.libcore.readonly is mapped to system
+12-30 18:49:37.954  7903  7903 I AconfigPackage: com.android.libcore is mapped to com.android.art
+12-30 18:49:39.224  7903  7903 I AndroidRuntime: VM exiting with result code 0.
