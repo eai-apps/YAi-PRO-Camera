@@ -1,7 +1,7 @@
 
 expo.modules.proengine.EngineTest:.......
 
-Time: 92.896
+Time: 83.414
 
 OK (7 tests)
 
