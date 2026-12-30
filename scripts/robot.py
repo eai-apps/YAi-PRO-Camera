@@ -42,10 +42,12 @@ if API >= 30:
     tap('Снять фото'); time.sleep(4); assert any(f.endswith('.jpg') for f in files()), files(); shot('02-taken')
 def reach(label, beside):
     """A button may stand beyond the edge of its row: the row is pulled until it comes."""
-    _, y = wait(beside); w = int(adb('shell', 'wm', 'size').decode().split()[-1].split('x')[0])
+    y = wait(beside)[1]; w = int(adb('shell', 'wm', 'size').decode().split()[-1].split('x')[0])
     for _ in range(9):
         if find(label): return tap(label)
-        adb('shell', 'input', 'swipe', str(w * 4 // 5), str(y), str(w // 4), str(y), '350'); time.sleep(.8)
+        y = (find(beside) or (0, y))[1]
+        # A quick pull is taken for a touch by the slow phone of the emulator.
+        adb('shell', 'input', 'swipe', str(w * 4 // 5), str(y), str(w // 4), str(y), '1200'); time.sleep(1)
     shot('lost'); raise AssertionError(f'not in the row: {label}')
 def taken(before, seconds, what):
     end = time.monotonic() + seconds
@@ -58,7 +60,7 @@ tap('Эффекты'); tap('Игрушечный мир'); time.sleep(1); shot('
 reach('Карандаш', 'Игрушечный мир'); time.sleep(1); shot('25-pencil'); tap('Рамки'); tap('Паспарту'); time.sleep(1); shot('26-frame'); tap('Без рамки'); tap('Эффекты')
 for _ in range(4):
     if find('Без эффекта'): break
-    _, y = wait('Карандаш'); adb('shell', 'input', 'swipe', '200', str(y), '900', str(y), '300'); time.sleep(.8)
+    _, y = wait('Карандаш'); adb('shell', 'input', 'swipe', '200', str(y), '900', str(y), '1000'); time.sleep(.8)
 tap('Без эффекта'); tap('Фильтры')
 tap('Позы'); tap('Рука на поясе'); time.sleep(1); shot('27-pose'); tap('Без подсказки'); tap('Позы')
 tap('Сцены'); time.sleep(1); shot('19-scenes'); reach('Предмет', 'Авто'); time.sleep(6); shot('20-object')
@@ -67,7 +69,7 @@ reach('Вода', 'Предмет'); wait('Видоискатель', 40); time.
 _, y = wait('Вода')
 for _ in range(5):
     if find('Авто'): break
-    adb('shell', 'input', 'swipe', '200', str(y), '900', str(y), '300'); time.sleep(.8)
+    adb('shell', 'input', 'swipe', '200', str(y), '900', str(y), '1000'); time.sleep(.8)
 tap('Авто'); wait('Видоискатель', 40); tap('Сцены')
 if find('Увеличение 50'): tap('Увеличение 50'); time.sleep(2); shot('23-ultra'); tap('Увеличение 1')
 tap('Видео'); wait('Видоискатель', 40); shot('04-video')

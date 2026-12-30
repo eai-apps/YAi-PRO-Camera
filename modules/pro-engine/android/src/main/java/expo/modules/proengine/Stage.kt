@@ -70,7 +70,7 @@ internal class Stage(private val context: Context, private val screen: SurfaceTe
     private fun use(s: EGLSurface) = check(EGL14.eglMakeCurrent(display, s, s, gl)) { "Видеочип потерян" }
 
     // ---- wishes of the person
-    fun set(value: Setup) = hand.post { guard { setup = value; if (value.shapeKey != shape) reopen() } }
+    fun set(value: Setup) = hand.post { guard { setup = value; if (value.shapeKey != shape) reopen() else eye?.takeIf { ready }?.let(::hello) } }
     fun set(value: Hand) = hand.post { guard { wish = value; for (e in listOfNotNull(eye, second)) e.wish = if (e === eye) value else Hand(emptyMap()); eye?.repeat() } }
     fun set(value: Look) { look = value }
     fun hear(value: Hears) = hand.post { guard { hears = value; listen() } }

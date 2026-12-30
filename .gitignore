@@ -8,3 +8,4 @@ dist*/
 build/
 __pycache__/
 modules/pro-engine/ios/model/
+modules/pro-engine/ios/runtime/

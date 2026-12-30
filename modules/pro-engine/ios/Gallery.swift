@@ -87,7 +87,7 @@ final class Join {
     let mix = AVMutableAudioMix(); if let sound { let p = AVMutableAudioMixInputParameters(track: sound); p.setVolume(own, at: .zero); mix.inputParameters.append(p) }
     if !tune.isEmpty, let url = tune.contains(":") ? URL(string: tune) : Join.own(tune), let line = film.addMutableTrack(withMediaType: .audio, preferredTrackID: kCMPersistentTrackID_Invalid) {
       let song = AVURLAsset(url: url); guard let t = try await song.loadTracks(withMediaType: .audio).first else { throw Trouble("Склейка не удалась") }; let whole = try await t.load(.timeRange); var here = CMTime.zero
-      while here < at, whole.duration > .zero { let part = min(whole.duration, at - here); try line.insertTimeRange(CMTimeRange(start: whole.start, duration: part), of: t, at: here); here = here + part }
+      while here < at && whole.duration > CMTime.zero { let part = min(whole.duration, at - here); try line.insertTimeRange(CMTimeRange(start: whole.start, duration: part), of: t, at: here); here = here + part }
       let p = AVMutableAudioMixInputParameters(track: line), end = CMTime(seconds: min(1.2, at.seconds / 4), preferredTimescale: 600); p.setVolume(loud, at: .zero); p.setVolumeRamp(fromStartVolume: loud, toEndVolume: 0, timeRange: CMTimeRange(start: at - end, duration: end)); mix.inputParameters.append(p)
     }
     if !mix.inputParameters.isEmpty { out.audioMix = mix }; running = out; defer { running = nil }

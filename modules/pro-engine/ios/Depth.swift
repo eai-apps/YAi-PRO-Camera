@@ -2,9 +2,6 @@ import CoreVideo
 import Foundation
 import Metal
 import Vision
-#if canImport(onnxruntime_objc)
-import onnxruntime_objc
-#endif
 
 /// Tells how near every point of a picture is. The rules are those of Depth.kt: change both.
 /// Without the model (the engine test is built without pods) people stand near and everything else far.
@@ -14,17 +11,15 @@ final class Depth {
   struct Found { let map: MTLTexture, focus: Float }
   private let finder = VNGeneratePersonSegmentationRequest()
   private var near: [Float] = [], low: Float = 0, high: Float = 1, first = true
-  #if canImport(onnxruntime_objc)
-  private let world: ORTEnv, brain: ORTSession
+  #if PRO_BRAIN
+  private let brain: ProBrain
   init() throws {
     let bundle = Bundle(for: Depth.self), inner = bundle.url(forResource: "ProEngineModel", withExtension: "bundle").flatMap(Bundle.init(url:))
     guard let path = (inner ?? bundle).path(forResource: "depth", ofType: "onnx") else { throw Trouble("Телефон не справился с размытием фона") }
-    let o = try ORTSessionOptions(); try o.setIntraOpNumThreads(4); try o.setGraphOptimizationLevel(.all); world = try ORTEnv(loggingLevel: .warning); brain = try ORTSession(env: world, modelPath: path, sessionOptions: o)
+    brain = try ProBrain(path: path, threads: 4)
   }
   private func think(_ input: [Float], _ side: Int, _ mask: [Float]) throws -> [Float] {
-    let data = input.withUnsafeBufferPointer { NSMutableData(bytes: $0.baseAddress, length: $0.count * 4) }, n = NSNumber(value: side)
-    let out = try brain.run(withInputs: ["image": ORTValue(tensorData: data, elementType: .float, shape: [1, 3, n, n])], outputNames: ["depth"], runOptions: nil); guard let v = out["depth"] else { throw Trouble("Телефон не справился с размытием фона") }
-    let d = try v.tensorData() as Data; return d.withUnsafeBytes { Array($0.bindMemory(to: Float.self)) }
+    let d = try brain.think(input.withUnsafeBufferPointer { Data(buffer: $0) }, side: side); return d.withUnsafeBytes { Array($0.bindMemory(to: Float.self)) }
   }
   #else
   init() throws {}

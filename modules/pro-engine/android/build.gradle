@@ -3,7 +3,7 @@ group = 'expo.modules.proengine'
 version = '0.1.0'
 android {
     namespace "expo.modules.proengine"
-    defaultConfig { minSdkVersion 29; versionCode 1; versionName "0.1.0"; testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner" }
+    defaultConfig { minSdkVersion 29; versionCode 1; versionName "0.1.0"; consumerProguardFiles "consumer-rules.pro"; testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner" }
     androidResources { noCompress += ['tflite', 'onnx'] }
     lintOptions { abortOnError false }
 }
