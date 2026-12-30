@@ -1,8 +1,57 @@
 
-expo.modules.proengine.EngineTest:.......
+expo.modules.proengine.EngineTest:....
+Error in nightSeriesAndUltraZoom(expo.modules.proengine.EngineTest):
+java.lang.IllegalStateException: no 'ready', got [{kind=stats, iso=200, ns=1.0E7, focus=2.0, sharp=0, tele=, levels=[], sound=[], mic=, heat=0}]
+	at expo.modules.proengine.EngineTest.await(EngineTest.kt:36)
+	at expo.modules.proengine.EngineTest.await$default(EngineTest.kt:36)
+	at expo.modules.proengine.EngineTest.setup(EngineTest.kt:37)
+	at expo.modules.proengine.EngineTest.setup$default(EngineTest.kt:37)
+	at expo.modules.proengine.EngineTest.nightSeriesAndUltraZoom(EngineTest.kt:88)
+..
+Error in photosAndFilters(expo.modules.proengine.EngineTest):
+java.lang.AssertionError: photo in time
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at expo.modules.proengine.EngineTest.photo(EngineTest.kt:41)
+	at expo.modules.proengine.EngineTest.photo$default(EngineTest.kt:41)
+	at expo.modules.proengine.EngineTest.photosAndFilters(EngineTest.kt:65)
 
-Time: 57.839
+Error in longExposure(expo.modules.proengine.EngineTest):
+java.lang.AssertionError: Видеочипу не хватило памяти
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertNotNull(Assert.java:713)
+	at expo.modules.proengine.EngineTest.photo(EngineTest.kt:41)
+	at expo.modules.proengine.EngineTest.photo$default(EngineTest.kt:41)
+	at expo.modules.proengine.EngineTest.longExposure(EngineTest.kt:84)
+..
 
-OK (7 tests)
+Time: 154.384
+There were 3 failures:
+1) nightSeriesAndUltraZoom(expo.modules.proengine.EngineTest)
+java.lang.IllegalStateException: no 'ready', got [{kind=stats, iso=200, ns=1.0E7, focus=2.0, sharp=0, tele=, levels=[], sound=[], mic=, heat=0}]
+	at expo.modules.proengine.EngineTest.await(EngineTest.kt:36)
+	at expo.modules.proengine.EngineTest.await$default(EngineTest.kt:36)
+	at expo.modules.proengine.EngineTest.setup(EngineTest.kt:37)
+	at expo.modules.proengine.EngineTest.setup$default(EngineTest.kt:37)
+	at expo.modules.proengine.EngineTest.nightSeriesAndUltraZoom(EngineTest.kt:88)
+2) photosAndFilters(expo.modules.proengine.EngineTest)
+java.lang.AssertionError: photo in time
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at expo.modules.proengine.EngineTest.photo(EngineTest.kt:41)
+	at expo.modules.proengine.EngineTest.photo$default(EngineTest.kt:41)
+	at expo.modules.proengine.EngineTest.photosAndFilters(EngineTest.kt:65)
+3) longExposure(expo.modules.proengine.EngineTest)
+java.lang.AssertionError: Видеочипу не хватило памяти
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertNotNull(Assert.java:713)
+	at expo.modules.proengine.EngineTest.photo(EngineTest.kt:41)
+	at expo.modules.proengine.EngineTest.photo$default(EngineTest.kt:41)
+	at expo.modules.proengine.EngineTest.longExposure(EngineTest.kt:84)
+
+FAILURES!!!
+Tests run: 11,  Failures: 3
 
 
