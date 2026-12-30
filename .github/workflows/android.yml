@@ -14,6 +14,7 @@ jobs:
     timeout-minutes: 70
     steps:
       - uses: actions/checkout@v4
+      - run: echo "EXPO_PUBLIC_UPDATE_URL=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/download/beta" >> "$GITHUB_ENV"
       - run: echo "ANDROID_VERSION_CODE=$((100 + GITHUB_RUN_NUMBER))" >> "$GITHUB_ENV"
       - uses: actions/setup-node@v4
         with: { node-version: '22', cache: npm }
@@ -81,5 +82,6 @@ jobs:
           version=$(node -p "require('./src/release.json').version")
           sha256sum YAi-Pro-Camera.apk > SHA256SUMS.txt
           node -e "const r=require('./src/release.json');console.log(r.notes.map(n=>'- '+n).join('\n')+'\n\nAndroid 10 и новее.')" > /tmp/notes.md
+          node -e "const r=require('./src/release.json'),sum=require('fs').readFileSync('SHA256SUMS.txt','utf8').split(' ')[0];console.log(JSON.stringify({code:100+Number(process.env.GITHUB_RUN_NUMBER),version:r.version,notes:r.notes,apk:'YAi-Pro-Camera.apk',sha256:sum}))" > update.json
           gh release delete beta --yes --cleanup-tag 2>/dev/null || true
-          gh release create beta YAi-Pro-Camera.apk SHA256SUMS.txt --target "$GITHUB_SHA" --prerelease --title "Бета $version" --notes-file /tmp/notes.md
+          gh release create beta YAi-Pro-Camera.apk SHA256SUMS.txt update.json --target "$GITHUB_SHA" --prerelease --title "Бета $version" --notes-file /tmp/notes.md

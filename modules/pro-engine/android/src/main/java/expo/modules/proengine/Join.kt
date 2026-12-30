@@ -20,6 +20,7 @@ import java.io.File
 internal object Join {
     class Piece(val uri: String, val from: Long, val to: Long, val mute: Boolean)
     private val main = Handler(Looper.getMainLooper()); private var running: Transformer? = null; private var stopped: (() -> Unit)? = null
+    val busy get() = running != null
     fun start(context: Context, pieces: List<Piece>, progress: (Int) -> Unit, give: (String?, String) -> Unit) = main.post {
         if (running != null) { give(null, "Склейка уже идёт"); return@post }
         val temp = File(context.cacheDir, "join.mp4"); temp.delete(); var over = false

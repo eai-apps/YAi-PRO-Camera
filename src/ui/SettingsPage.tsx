@@ -3,6 +3,7 @@ import { Linking, Pressable, TextInput, View } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { engine, LensFacts, PhoneFacts } from '../../modules/pro-engine';
 import { langs, tr } from '../i18n';
+import { canUpdate, check, install, useUpdate } from '../update';
 import { autoMbps, mainLens, minutesLeft, pairOf, videoFor, zoomName } from '../logic';
 import { Settings, snapshot } from '../settings';
 import { Button, Choice, color, Group, Page, Round, T, Toggle, touch } from './kit';
@@ -35,11 +36,15 @@ export function PhonePage({ phone, bad, onClose }: { phone: PhoneFacts; bad: str
 }
 
 export function SettingsPage({ s, patch, phone, onClose, onPhone }: { s: Settings; patch: (p: Partial<Settings>) => void; phone: PhoneFacts; onClose: () => void; onPhone: () => void }) {
+    const update = useUpdate();
     const lens = mainLens(phone, s.front), [mics, setMics] = useState<string[]>([]), [name, setName] = useState('');
     useEffect(() => { engine.microphones().then(setMics).catch(() => undefined); }, []);
     const real = videoFor(lens, s.height, s.fps, s.codec), rates = [...new Set(lens.videos.filter(v => v.h === real.h).map(v => v.fps))].sort((a, b) => a - b), heights = [...new Set(lens.videos.map(v => v.h))].sort((a, b) => a - b);
     const auto = autoMbps(real.w, real.h, real.fps, real.codec === 'hevc'), bits = s.mbps || auto, minutes = minutesLeft(engine.freeBytes(), bits);
     const micName = (m: string) => m === 'phone' ? tr('Телефон') : m === 'wired' ? tr('Проводной') : m === 'bluetooth' ? 'Bluetooth' : m.replace('usb:', 'USB: ');
+    const updateLabel = update.step === 'checking' ? tr('Ищу новую версию…') : update.step === 'loading' ? tr('Скачиваю: {}%', Math.round(update.part * 100))
+        : update.step === 'ready' ? tr('Установить версию {}', update.info?.version ?? '') : update.step === 'latest' ? tr('Стоит последняя версия')
+        : update.step === 'error' ? tr('Не получилось: {}. Нажми ещё раз', tr(update.error)) : tr('Проверить обновление');
     return <Page title="Настройки" onClose={onClose}>
         <Group title="Видео" hint={tr('Сейчас: {}, около {} МБ в минуту. Места хватит примерно на {} мин.', `${real.h === 2160 ? '4K' : real.h} · ${real.fps} · ${real.codec === 'hevc' ? 'HEVC' : 'H.264'}`, Math.round(bits * 60 / 8), minutes)}>
             <Choice label="Размер" value={real.h} options={heights.map(h => ({ value: h, name: h === 2160 ? '4K' : h === 1440 ? '2K' : String(h), raw: true }))} onChange={height => patch({ height })}/>
@@ -77,6 +82,7 @@ export function SettingsPage({ s, patch, phone, onClose, onPhone }: { s: Setting
             <Link label="Что умеет этот телефон" onPress={onPhone}/>
             <Link label="YAi Retro Camera: плёнка и кассеты" onPress={() => { void Linking.openURL(RETRO).catch(() => undefined); }}/>
             <Row name="Версия" value={release.version}/>
+            {canUpdate && <Link label={updateLabel} onPress={() => { if (update.step === 'ready') install(); else void check(true); }}/>}
         </Group>
     </Page>;
 }

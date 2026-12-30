@@ -16,7 +16,7 @@ class ProEngineModule : Module() {
 
     override fun definition() = ModuleDefinition {
         Name("ProEngine")
-        Events("onKey", "onJoin")
+        Events("onKey", "onJoin", "onUpdate")
 
         View(ProCameraView::class) {
             Events("onStage")
@@ -29,8 +29,11 @@ class ProEngineModule : Module() {
             // Last: by now every wish above has reached the view.
             Prop("active") { v: ProCameraView, on: Boolean -> v.post { v.active = on } }
         }
-        OnActivityEntersBackground { ProCameraView.last?.get()?.away = true }
-        OnActivityEntersForeground { ProCameraView.last?.get()?.away = false }
+        OnActivityEntersBackground {
+            ProCameraView.last?.get()?.away = true
+            Update.left(context, { Join.busy }, { sendEvent("onUpdate", mapOf("error" to it)) })
+        }
+        OnActivityEntersForeground { Update.back(); ProCameraView.last?.get()?.away = false }
 
         AsyncFunction("ask") { what: List<String>, promise: Promise -> Permissions.askForPermissionsWithPermissionsManager(appContext.permissions, promise, *what.map { "android.permission.$it" }.toTypedArray()) }
         Function("granted") { what: String -> context.checkSelfPermission("android.permission.$what") == android.content.pm.PackageManager.PERMISSION_GRANTED }
@@ -54,6 +57,10 @@ class ProEngineModule : Module() {
         Function("joinStop") { Join.cancel(); Unit }
         Function("freeBytes") { StatFs(context.getExternalFilesDir(null)!!.path).availableBytes.toDouble() }
         AsyncFunction("keys") { on: Boolean -> keys.listen(on, appContext.currentActivity) }.runOnQueue(Queues.MAIN)
+        Function("versionCode") { Update.code(context).toDouble() }
+        AsyncFunction("updateGet") { url: String, sum: String, promise: Promise ->
+            Update.get(context, url, sum, { sendEvent("onUpdate", mapOf("progress" to it)) }) { words -> promise.give(if (words.isEmpty()) true else null, words) }; Unit }
+        AsyncFunction("updateInstall") { Update.install(context) { sendEvent("onUpdate", mapOf("error" to it)) } }
         AsyncFunction("load") { file: String -> val f = java.io.File(context.filesDir, "$file.json"); if (f.isFile) f.readText() else "" }
         AsyncFunction("save") { file: String, text: String -> require(file.matches(Regex("[a-z]+"))); val t = java.io.File(context.filesDir, "$file.tmp"); t.writeText(text); t.renameTo(java.io.File(context.filesDir, "$file.json")) }
     }

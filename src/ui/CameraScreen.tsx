@@ -17,7 +17,7 @@ const wait = (ms: number) => new Promise<void>(r => setTimeout(r, ms));
 const wordsOf = (e: unknown) => e instanceof Error ? e.message.replace(/^.*?: (?=[А-ЯЁ])/s, '') : String(e);
 export interface Shared { s: Settings; patch: (p: Partial<Settings>) => void; latest: { current: Settings }; phone: PhoneFacts }
 
-export function CameraScreen({ s, patch, latest, phone: whole, shown, onShots, onSettings, last, onTaken }: Shared & { shown: boolean; onShots: () => void; onSettings: () => void; last: string; onTaken: (uris: string[]) => void }) {
+export function CameraScreen({ s, patch, latest, phone: whole, shown, onShots, onSettings, last, onTaken, onBusy }: Shared & { onBusy: (busy: boolean) => void; shown: boolean; onShots: () => void; onSettings: () => void; last: string; onTaken: (uris: string[]) => void }) {
     useKeepAwake();
     const insets = useSafeAreaInsets(), size = useWindowDimensions(), wide = size.width > size.height && size.height > 500;
     const [front, setFront] = useState(true), [again, setAgain] = useState(0), [granted, setGranted] = useState(() => ({ camera: engine.granted('CAMERA'), sound: engine.granted('RECORD_AUDIO') }));
@@ -26,6 +26,7 @@ export function CameraScreen({ s, patch, latest, phone: whole, shown, onShots, o
     const [zoom, setZoom] = useState(1), [lensKey, setLensKey] = useState(''), [spot, setSpot] = useState<{ x: number; y: number; locked: boolean; id: number } | null>(null);
     const [area, setArea] = useState({ w: 0, h: 0 }), [free, setFree] = useState(() => engine.freeBytes());
     const filming = state === 'on' || state === 'paused', cancel = useRef(false), flash = useRef(new Animated.Value(0)).current;
+    useEffect(() => { onBusy(state !== 'idle' || shooting || counting > 0); }, [state, shooting, counting, onBusy]);
     const say = useCallback((words: string) => { setNotice(words); setTimeout(() => setNotice(n => n === words ? '' : n), 3500); }, []);
 
     // ---- what the phone is asked for

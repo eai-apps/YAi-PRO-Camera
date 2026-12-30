@@ -49,6 +49,9 @@ interface Engine {
     list(limit: number): Promise<Item[]>; thumb(uri: string, side: number): Promise<string>; remove(uris: string[]): Promise<number>;
     view(uri: string): Promise<void>; share(uris: string[]): Promise<void>; join(pieces: Piece[]): Promise<string>; joinStop(): void;
     freeBytes(): number; keys(on: boolean): Promise<void>; load(file: string): Promise<string>; save(file: string, text: string): Promise<void>;
+    /** Android only: the app replaces itself. iPhone does not allow it. */
+    versionCode(): number; updateGet(url: string, sha256: string): Promise<boolean>; updateInstall(): Promise<void>;
+    addListener(name: 'onUpdate', f: (e: { progress?: number; error?: string }) => void): { remove(): void };
     addListener(name: 'onKey', f: (e: { key: string }) => void): { remove(): void };
     addListener(name: 'onJoin', f: (e: { progress: number }) => void): { remove(): void };
 }
