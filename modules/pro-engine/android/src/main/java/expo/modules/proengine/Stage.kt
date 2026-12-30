@@ -254,7 +254,8 @@ internal class Stage(private val context: Context, private val screen: SurfaceTe
                     listOf(tiny, levels, small, soft).forEach { it?.free() }; if (::painter.isInitialized) painter.free()
                     EGL14.eglMakeCurrent(display, EGL14.EGL_NO_SURFACE, EGL14.EGL_NO_SURFACE, EGL14.EGL_NO_CONTEXT); EGL14.eglDestroySurface(display, window); EGL14.eglDestroyContext(display, gl); EGL14.eglReleaseThread() }
             } catch (x: Throwable) { Log.w(TAG, "close", x) } finally { closed = true; gate.countDown() }
-            thinker.execute { people?.close(); people = null }; thinker.shutdown(); lab.shutdown(); thread.quitSafely()
+            // close() can come twice (the surface goes, then the view): the second time there is nothing left to hand over.
+            if (!thinker.isShutdown) { thinker.execute { people?.close(); people = null }; thinker.shutdown(); lab.shutdown(); thread.quitSafely() }
         }
         // The screen takes its surface back right after this call.
         gate.await(3, TimeUnit.SECONDS)
