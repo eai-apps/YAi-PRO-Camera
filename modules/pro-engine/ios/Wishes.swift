@@ -4,16 +4,18 @@ struct Trouble: LocalizedError { let words: String; init(_ words: String) { self
 
 /// What the person wants. The names, units and rules are those of Setup.kt; the shared contract is modules/pro-engine/index.ts.
 struct Setup {
-  private(set) var lens = "", second = "", mode = "photo", width = 1920, height = 1080, fps = 30, hevc = false, mbps = 0.0, shape = 4.0 / 3, every = 1.0, trace = "", seconds = 4.0
+  private(set) var lens = "", second = "", mode = "photo", width = 1920, height = 1080, fps = 30, hevc = false, mbps = 0.0, shape = 4.0 / 3, every = 1.0, trace = "", seconds = 4.0, series = 1, lift: Float = 0
   private(set) var steady = false, raw = false, sound = false, soft = false, mirror = false
   init(_ m: [String: Any] = [:]) {
     func n(_ k: String, _ d: Double) -> Double { (m[k] as? NSNumber)?.doubleValue ?? d }
     func b(_ k: String) -> Bool { m[k] as? Bool ?? false }
     lens = m["lens"] as? String ?? ""; second = m["second"] as? String ?? ""; mode = m["mode"] as? String ?? "photo"
-    width = Int(n("width", 1920)); height = Int(n("height", 1080)); fps = max(1, Int(n("fps", 30))); hevc = m["codec"] as? String == "hevc"; mbps = n("mbps", 0); shape = n("shape", 4.0 / 3); every = max(0.05, n("every", 1)); trace = m["trace"] as? String ?? ""; seconds = min(60, max(0.5, n("seconds", 4)))
+    width = Int(n("width", 1920)); height = Int(n("height", 1080)); fps = max(1, Int(n("fps", 30))); hevc = m["codec"] as? String == "hevc"; mbps = n("mbps", 0); shape = n("shape", 4.0 / 3); every = max(0.05, n("every", 1)); trace = m["trace"] as? String ?? ""; seconds = min(60, max(0.5, n("seconds", 4))); series = min(12, max(1, Int(n("series", 1)))); lift = Float(min(3, max(0, n("lift", 0))))
     steady = b("steady"); raw = b("raw"); sound = b("sound"); soft = b("soft"); mirror = b("mirror")
   }
   var film: Bool { mode != "photo" }
+  /// Painted from the running picture; "together" takes two photos and makes one.
+  var live: Bool { !trace.isEmpty && trace != "together" }
   var key: String { [lens, second, mode, "\(width)x\(height)", "\(fps)", "\(steady)"].joined(separator: "|") }
 }
 struct Hand {

@@ -62,25 +62,36 @@ final class Join {
   static let shared = Join(); private var running: AVAssetExportSession?
   func start(_ ids: [String], style: [String: Any] = [:], progress: @escaping (Int) -> Void) async throws -> String {
     guard running == nil else { throw Trouble("Склейка уже идёт") }; guard !ids.isEmpty else { throw Trouble("Выбери хотя бы одно видео") }
-    let film = AVMutableComposition(), video = film.addMutableTrack(withMediaType: .video, preferredTrackID: kCMPersistentTrackID_Invalid)!; var sound: AVMutableCompositionTrack?, at = CMTime.zero, size = CGSize.zero, rate: Float = 30, steps: [AVMutableVideoCompositionInstruction] = []
-    let cut = style["cut"] as? String ?? "", tune = style["music"] as? String ?? "", loud = (style["loud"] as? NSNumber)?.floatValue ?? 1, own = (style["own"] as? NSNumber)?.floatValue ?? 1
+    var films: [AVAsset] = []
     for id in ids {
       let a = try Gallery.asset(id), how = PHVideoRequestOptions(); how.version = .current; how.isNetworkAccessAllowed = true
       let found: AVAsset? = await withCheckedContinuation { c in PHImageManager.default().requestAVAsset(forVideo: a, options: how) { v, _, _ in c.resume(returning: v) } }
-      guard let v = found, let t = try await v.loadTracks(withMediaType: .video).first else { throw Trouble("Склейка не удалась") }
+      guard let v = found else { throw Trouble("Склейка не удалась") }; films.append(v)
+    }
+    return try await Gallery.save(film: try await join(films, style: style, progress: progress))
+  }
+  /// The films themselves become one file.
+  func join(_ films: [AVAsset], style: [String: Any], progress: @escaping (Int) -> Void) async throws -> URL {
+    let film = AVMutableComposition(), video = film.addMutableTrack(withMediaType: .video, preferredTrackID: kCMPersistentTrackID_Invalid)!; var sound: AVMutableCompositionTrack?, at = CMTime.zero, size = CGSize.zero, rate: Float = 30, steps: [AVMutableVideoCompositionInstruction] = []
+    let cut = style["cut"] as? String ?? "", tune = style["music"] as? String ?? "", loud = (style["loud"] as? NSNumber)?.floatValue ?? 1, own = (style["own"] as? NSNumber)?.floatValue ?? 1
+    // "white", "whip", "spin" and "glitch" are painted by the app itself, see Splice.swift.
+    let kind = (Splice.kinds.firstIndex(of: cut) ?? -1) + 1, painted = films.count > 1 && ["white", "whip", "spin", "glitch"].contains(cut); var splices: [(CMTimeRange, CGAffineTransform, CGSize)] = []
+    for (n, v) in films.enumerated() {
+      guard let t = try await v.loadTracks(withMediaType: .video).first else { throw Trouble("Склейка не удалась") }
       let (range, natural, turn, fps) = try await t.load(.timeRange, .naturalSize, .preferredTransform, .nominalFrameRate); try video.insertTimeRange(range, of: t, at: at)
       if let s = try await v.loadTracks(withMediaType: .audio).first { if sound == nil { sound = film.addMutableTrack(withMediaType: .audio, preferredTrackID: kCMPersistentTrackID_Invalid) }; let own = try await s.load(.timeRange); try sound?.insertTimeRange(CMTimeRange(start: own.start, duration: min(own.duration, range.duration)), of: s, at: at) }
       let box = CGRect(origin: .zero, size: natural).applying(turn), shown = CGSize(width: abs(box.width), height: abs(box.height)); if size == .zero { size = shown }; rate = max(rate, fps)
       let k = min(size.width / shown.width, size.height / shown.height), move = turn.concatenating(CGAffineTransform(translationX: -box.minX, y: -box.minY)).concatenating(CGAffineTransform(scaleX: k, y: k)).concatenating(CGAffineTransform(translationX: (size.width - shown.width * k) / 2, y: (size.height - shown.height * k) / 2))
       let step = AVMutableVideoCompositionInstruction(), layer = AVMutableVideoCompositionLayerInstruction(assetTrack: video); layer.setTransform(move, at: at)
       // The last and first third of a second around a splice.
-      let half = CMTime(seconds: min(0.33, range.duration.seconds / 3), preferredTimescale: 600), into = CMTimeRange(start: at, duration: half), away = CMTimeRange(start: at + range.duration - half, duration: half), enters = id != ids.first || at > .zero, leaves = id != ids.last
+      let half = CMTime(seconds: min(0.33, range.duration.seconds / 3), preferredTimescale: 600), into = CMTimeRange(start: at, duration: half), away = CMTimeRange(start: at + range.duration - half, duration: half), enters = n > 0, leaves = n < films.count - 1
       func near(_ z: CGFloat) -> CGAffineTransform { move.concatenating(CGAffineTransform(translationX: -size.width / 2, y: -size.height / 2)).concatenating(CGAffineTransform(scaleX: z, y: z)).concatenating(CGAffineTransform(translationX: size.width / 2, y: size.height / 2)) }
       if cut == "black" { if enters { layer.setOpacityRamp(fromStartOpacity: 0, toEndOpacity: 1, timeRange: into) }; if leaves { layer.setOpacityRamp(fromStartOpacity: 1, toEndOpacity: 0, timeRange: away) } }
       if cut == "zoom" { if enters { layer.setTransformRamp(fromStart: near(1.5), toEnd: move, timeRange: into) }; if leaves { layer.setTransformRamp(fromStart: move, toEnd: near(1.9), timeRange: away) } }
-      step.timeRange = CMTimeRange(start: at, duration: range.duration); step.layerInstructions = [layer]; steps.append(step); at = at + range.duration
+      step.timeRange = CMTimeRange(start: at, duration: range.duration); step.layerInstructions = [layer]; steps.append(step); splices.append((step.timeRange, move, natural)); at = at + range.duration
     }
     let plan = AVMutableVideoComposition(); plan.renderSize = CGSize(width: (size.width / 2).rounded() * 2, height: (size.height / 2).rounded() * 2); plan.frameDuration = CMTime(value: 1, timescale: CMTimeScale(min(60, rate.rounded()))); plan.instructions = steps
+    if painted { plan.customVideoCompositorClass = Splice.self; plan.instructions = splices.enumerated().map { n, s in Splice.Step(s.0, track: video.trackID, move: s.1, natural: s.2, kind: kind, enters: n > 0, leaves: n < splices.count - 1) } }
     guard let out = AVAssetExportSession(asset: film, presetName: AVAssetExportPresetHighestQuality) else { throw Trouble("Склейка не удалась") }
     let to = FileManager.default.temporaryDirectory.appendingPathComponent("join-\(UUID().uuidString).mp4"); out.outputURL = to; out.outputFileType = .mp4; out.videoComposition = plan
     // The tune starts again until the film is over and fades away at its end.
@@ -93,7 +104,7 @@ final class Join {
     if !mix.inputParameters.isEmpty { out.audioMix = mix }; running = out; defer { running = nil }
     let look = Task { while !Task.isCancelled { progress(Int(out.progress * 100)); try? await Task.sleep(nanoseconds: 300_000_000) } }; await out.export(); look.cancel()
     if out.status == .cancelled { throw Trouble("Остановлено") }; guard out.status == .completed else { throw Trouble("Склейка не удалась") }
-    return try await Gallery.save(film: to)
+    return to
   }
   private static func own(_ name: String) -> URL? { let b = Bundle(for: Join.self), inner = b.url(forResource: "ProEngineModel", withExtension: "bundle").flatMap(Bundle.init(url:)); return (inner ?? b).url(forResource: name, withExtension: "m4a") }
   func cancel() { running?.cancelExport() }

@@ -28,7 +28,7 @@ public final class ProEngineModule: Module {
 
     AsyncFunction("ask") { (what: [String]) async in for w in what { _ = await AVCaptureDevice.requestAccess(for: ProEngineModule.kind(w)) } }
     Function("granted") { (what: String) in AVCaptureDevice.authorizationStatus(for: ProEngineModule.kind(what)) == .authorized }
-    AsyncFunction("report") { () in Lens.report().merging(["skills": ["trace", "over"]]) { $1 } }.runOnQueue(.main)
+    AsyncFunction("report") { () in Lens.report().merging(["skills": ["trace", "over", "series", "pano", "together", "cuts"]]) { $1 } }.runOnQueue(.main)
     AsyncFunction("microphones") { () -> [String] in Array(NSOrderedSet(array: (AVAudioSession.sharedInstance().availableInputs ?? []).map(Stage.title))) as? [String] ?? [] }
     Function("focus") { (x: Double, y: Double, hold: Bool) in DispatchQueue.main.async { if let v = ProCameraView.current { v.stage?.touch(x, y, hold, view: v.bounds.size) } } }
     Function("focusFree") { ProCameraView.current?.stage?.focusFree() }

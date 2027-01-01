@@ -32,4 +32,34 @@ for (hevc, slow, want) in [(false, 1.0, 2.0), (true, 1.0, 2.0), (false, 4.0, 8.0
 let d = NSMutableData(), (px, _, _) = turned(world(1200, 1600), 1200, 1600, 0); var data = px
 let context = CGContext(data: &data, width: 1200, height: 1600, bitsPerComponent: 8, bytesPerRow: 4800, space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: CGImageAlphaInfo.noneSkipFirst.rawValue | CGBitmapInfo.byteOrder32Little.rawValue)!, to = CGImageDestinationCreateWithData(d, "public.jpeg" as CFString, 1, nil)!; CGImageDestinationAddImage(to, context.makeImage()!, nil); CGImageDestinationFinalize(to)
 for (shape, w, h) in [(4.0 / 3, 1200, 1600), (1.0, 1200, 1200), (16.0 / 9, 900, 1600)] { let i = UIImage(data: try Darkroom.develop(d as Data, Look(["melt": 0.7, "grade": [1, 1, 1, 0, 0, 0, 1, 0.5, 1.1, 0.2, 0]]), shape: shape))!; check(Int(i.size.width) == w && Int(i.size.height) == h, "photo \(Int(i.size.width)) x \(Int(i.size.height))") }
+// A series of one picture gives the same picture; a shaken series is laid back on the first frame.
+func jpeg(_ a: [UInt8], _ w: Int, _ h: Int) -> Data { var a = a; let c = CGContext(data: &a, width: w, height: h, bitsPerComponent: 8, bytesPerRow: w * 4, space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: CGImageAlphaInfo.noneSkipFirst.rawValue | CGBitmapInfo.byteOrder32Little.rawValue)!, d = NSMutableData(), to = CGImageDestinationCreateWithData(d, "public.jpeg" as CFString, 1, nil)!; CGImageDestinationAddImage(to, c.makeImage()!, [kCGImageDestinationLossyCompressionQuality: 0.95] as CFDictionary); CGImageDestinationFinalize(to); return d as Data }
+/// A wall of blocks of different brightness, seen from `left`, `top`.
+func wall(_ w: Int, _ h: Int, _ left: Int, _ top: Int) -> [UInt8] { var a = [UInt8](repeating: 255, count: w * h * 4); for y in 0..<h { for x in 0..<w { let u = (x + left + 4000) / 12, v = (y + top + 4000) / 12, k = UInt32(truncatingIfNeeded: u &* 374761393 &+ v &* 668265263), n = (k ^ (k >> 13)) &* 1274126177, i = (y * w + x) * 4; let g = UInt8(40 + (n >> 24) % 176); a[i] = g; a[i + 1] = g; a[i + 2] = g } }; return a }
+func pixels(_ d: Data) -> ([UInt8], Int, Int) { let i = UIImage(data: d)!.cgImage!; var a = [UInt8](repeating: 0, count: i.width * i.height * 4); let c = CGContext(data: &a, width: i.width, height: i.height, bitsPerComponent: 8, bytesPerRow: i.width * 4, space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: CGImageAlphaInfo.noneSkipFirst.rawValue | CGBitmapInfo.byteOrder32Little.rawValue)!; c.draw(i, in: CGRect(x: 0, y: 0, width: i.width, height: i.height)); return (a, i.width, i.height) }
+func apart(_ a: Data, _ b: Data) -> Double { let (x, w, h) = pixels(a), (y, _, _) = pixels(b); var far = 0, n = 0; for row in h / 10..<h * 9 / 10 { for col in w / 10..<w * 9 / 10 { far += abs(Int(x[(row * w + col) * 4 + 1]) - Int(y[(row * w + col) * 4 + 1])); n += 1 } }; return Double(far) / Double(n) }
+let still = jpeg(wall(960, 1280, 0, 0), 960, 1280), alone = try Darkroom.develop(still, Look(), shape: 4.0 / 3)
+for (words, others) in [("same", [still, still, still]), ("shaken", [jpeg(wall(960, 1280, 9, -6), 960, 1280), jpeg(wall(960, 1280, -14, 11), 960, 1280)])] {
+  let made = try Darkroom.develop(still, Look(), shape: 4.0 / 3, others: others), far = apart(made, alone); check(far < 6, "series \(words): difference \(far)")
+}
+let night = try Darkroom.develop(still, Look(), shape: 4.0 / 3, others: [still, still], lift: 1.1); check(UIImage(data: night)!.size == CGSize(width: 960, height: 1280), "night picture")
+do { _ = try Darkroom.develop(still, Look(), shape: 4.0 / 3, others: [still], together: true); check(false, "together of two equal photos must refuse") } catch { check((error as? Trouble)?.words.hasPrefix("Не вижу") == true, "together: nobody new, \((error as? Trouble)?.words ?? "\(error)")") }
+check(try Blend.ghost(still, mirror: true).hasPrefix("ghost:file://"), "ghost of the first photo")
+// The phone turns to the right: the wall goes left in the frame.
+for way in [1, -1] {
+  let sweep = try Sweep(painter, Plate(y: texture(wall(480, 640, 0, 0), 480, 640), c: nil, turn: 0, own: false), hold: 0, look: Look()) { _ in }
+  for i in 0..<60 { try autoreleasepool { try sweep.add(Plate(y: texture(wall(480, 640, way * i * 14, 0), 480, 640), c: nil, turn: 0, own: false)) } }
+  let (p, w, h) = pixels(try sweep.picture()); check(w > 900 && h > 560, "panorama \(way): \(w) x \(h)")
+  let from = way > 0 ? 14 : 480 - 14 - w, want = wall(w, h, from, 0); var far = 0; for i in stride(from: 1, to: p.count, by: 4) { far += abs(Int(p[i]) - Int(want[i])) }; check(Double(far) / Double(w * h) < 20, "panorama \(way) shows the wall: difference \(Double(far) / Double(w * h))")
+}
+// Films pass into each other in every way.
+let one = try await film(false, 1), two = try await film(false, 1)
+for cut in ["", "black", "zoom", "white", "whip", "spin", "glitch"] {
+  let url = try await Join.shared.join([one, two], style: ["cut": cut]) { _ in }, made = AVURLAsset(url: url), length = try await made.load(.duration).seconds
+  let look = AVAssetImageGenerator(asset: made); look.appliesPreferredTrackTransform = true; look.requestedTimeToleranceBefore = .zero; look.requestedTimeToleranceAfter = .zero
+  func mean(_ t: Double) async throws -> Double { let i = try await look.image(at: CMTime(seconds: t, preferredTimescale: 600)).image, (p, w, h) = pixels(UIImage(cgImage: i).pngData()!); var sum = 0; for k in 0..<w * h { sum += Int(p[k * 4]) + Int(p[k * 4 + 1]) + Int(p[k * 4 + 2]) }; return Double(sum) / Double(w * h * 3) }
+  let first = try await one.load(.duration).seconds, middle = try await mean(1), splice = try await mean(first + 0.001); check(abs(length - 4) < 0.5, "joined \(cut.isEmpty ? "plain" : cut): \(length) s, light \(middle) and \(splice) at the splice")
+  if cut == "white" { check(splice > middle + 60, "the flash is bright") }
+  if cut == "black" { check(splice < middle - 40, "the splice goes dark") }
+}
 print("engine works")

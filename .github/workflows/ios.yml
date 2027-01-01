@@ -18,7 +18,7 @@ jobs:
       - name: Engine in a simulator
         run: |
           cd modules/pro-engine/ios && set -o pipefail
-          xcrun --sdk iphonesimulator swiftc -O -suppress-warnings -target arm64-apple-ios17.0-simulator -o /tmp/engine Wishes.swift Depth.swift Lens.swift Painter.swift Tape.swift Gallery.swift Stage.swift ../../../tools/ios/main.swift 2>&1 | tee /tmp/swift.log | grep -E 'error' -A6 | head -90 || true
+          xcrun --sdk iphonesimulator swiftc -O -suppress-warnings -target arm64-apple-ios17.0-simulator -o /tmp/engine Wishes.swift Depth.swift Lens.swift Painter.swift Tape.swift Gallery.swift Blend.swift Splice.swift Stage.swift ../../../tools/ios/main.swift 2>&1 | tee /tmp/swift.log | grep -E 'error' -A6 | head -90 || true
           test -x /tmp/engine
           id=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print([x['udid'] for k in sorted(d) if 'iOS' in k for x in d[k] if x['name'].startswith('iPhone')][-1])")
           xcrun simctl boot "$id" || true; xcrun simctl bootstatus "$id" -b >/dev/null; xcrun simctl spawn "$id" /tmp/engine | tee /tmp/engine.txt; grep -q 'engine works' /tmp/engine.txt

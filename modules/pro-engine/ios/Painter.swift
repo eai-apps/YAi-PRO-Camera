@@ -19,6 +19,7 @@ final class Painter {
   static let device = MTLCreateSystemDefaultDevice()
   let queue: MTLCommandQueue, cache: CVMetalTextureCache
   private let paintIt: MTLRenderPipelineState, blendIt: MTLRenderPipelineState, fieldIt: MTLRenderPipelineState, bokehIt: MTLRenderPipelineState, fineIt: MTLRenderPipelineState, settleIt: MTLRenderPipelineState, traceIt: MTLRenderPipelineState, white: MTLTexture
+  private let mergeIt: MTLRenderPipelineState, resolveIt: MTLRenderPipelineState, shiftIt: MTLRenderPipelineState, mixedIt: MTLRenderPipelineState, stripIt: MTLRenderPipelineState, spliceIt: MTLRenderPipelineState
   init() throws {
     guard let d = Painter.device, let q = d.makeCommandQueue() else { throw Trouble("Видеочип недоступен") }
     var c: CVMetalTextureCache?; CVMetalTextureCacheCreate(nil, nil, d, nil, &c); guard let c else { throw Trouble("Видеочип недоступен") }
@@ -30,6 +31,9 @@ final class Painter {
       return try d.makeRenderPipelineState(descriptor: p)
     }
     paintIt = try pipe("paint", .bgra8Unorm); blendIt = try pipe("paint", .bgra8Unorm, blend: true); fieldIt = try pipe("field", .rgba16Float); bokehIt = try pipe("bokeh", .rgba16Float); fineIt = try pipe("bokehFine", .rgba16Float); settleIt = try pipe("settle", .rgba16Float); traceIt = try pipe("trace", .rgba16Float)
+    resolveIt = try pipe("resolve", .bgra8Unorm); shiftIt = try pipe("shifted", .bgra8Unorm); mixedIt = try pipe("mixed", .bgra8Unorm); stripIt = try pipe("strip", .bgra8Unorm, blend: true); spliceIt = try pipe("splice", .bgra8Unorm)
+    // Frames of a series add up: colour times its weight, and the weight itself.
+    let add = MTLRenderPipelineDescriptor(); add.vertexFunction = library.makeFunction(name: "corner"); add.fragmentFunction = library.makeFunction(name: "merge"); let sum = add.colorAttachments[0]!; sum.pixelFormat = .rgba16Float; sum.isBlendingEnabled = true; sum.sourceRGBBlendFactor = .one; sum.destinationRGBBlendFactor = .one; sum.sourceAlphaBlendFactor = .one; sum.destinationAlphaBlendFactor = .one; mergeIt = try d.makeRenderPipelineState(descriptor: add)
     let w = MTLTextureDescriptor.texture2DDescriptor(pixelFormat: .r8Unorm, width: 1, height: 1, mipmapped: false); white = d.makeTexture(descriptor: w)!; var one: UInt8 = 255; white.replace(region: MTLRegionMake2D(0, 0, 1, 1), mipmapLevel: 0, withBytes: &one, bytesPerRow: 1)
   }
   func texture(_ b: CVPixelBuffer, _ plane: Int, _ format: MTLPixelFormat) -> MTLTexture? {
@@ -72,6 +76,28 @@ final class Painter {
   }
   /// One more frame of a long exposure: `past` and the picture make `next`.
   func trace(_ b: MTLCommandBuffer, _ plate: Plate, past: MTLTexture, next: MTLTexture, how: Float, count: Int) { var u = uniforms(Stroke(plate: plate, whole: true), next.width, next.height); u.how = SIMD2(how, Float(count)); draw(b, traceIt, next, clear: true, u, [plate.y, plate.c, past]) }
+  private func same(_ t: MTLTexture) -> Plate { Plate(y: t, c: nil, turn: 0, own: false) }
+  /// Adds one frame of a series to `sum`, moved by `shift` parts of its size.
+  func merge(_ b: MTLCommandBuffer, _ frame: MTLTexture, first: MTLTexture, shift: SIMD2<Float>, strict: Float, sum: MTLTexture, clear: Bool) {
+    var u = uniforms(Stroke(plate: same(frame), whole: true), sum.width, sum.height); u.how = shift; u.step = SIMD2(2 / Float(sum.width), 2 / Float(sum.height)); u.power = strict
+    if clear { let p = MTLRenderPassDescriptor(); p.colorAttachments[0].texture = sum; p.colorAttachments[0].loadAction = .clear; p.colorAttachments[0].clearColor = MTLClearColorMake(0, 0, 0, 0); p.colorAttachments[0].storeAction = .store; b.makeRenderCommandEncoder(descriptor: p)?.endEncoding() }
+    draw(b, mergeIt, sum, clear: false, u, [frame, nil, first])
+  }
+  /// `around` is a very small copy of the picture.
+  func resolve(_ b: MTLCommandBuffer, _ sum: MTLTexture, around: MTLTexture, lift: Float, colour: Float, sharp: Float, on target: MTLTexture) {
+    var u = uniforms(Stroke(plate: same(sum), whole: true), target.width, target.height); u.lift = SIMD4(lift, colour, sharp, 0); u.step = SIMD2(1 / Float(sum.width), 1 / Float(sum.height)); draw(b, resolveIt, target, clear: true, u, [sum, nil, around])
+  }
+  func shifted(_ b: MTLCommandBuffer, _ picture: MTLTexture, by: SIMD2<Float>, on target: MTLTexture) { var u = uniforms(Stroke(plate: same(picture), whole: true), target.width, target.height); u.how = by; draw(b, shiftIt, target, clear: true, u, [picture]) }
+  /// The masked part of `other` steps into `first`; the mask lies upright.
+  func mixed(_ b: MTLCommandBuffer, _ first: Plate, other: MTLTexture, mask: MTLTexture, gain: SIMD3<Float>, on target: MTLTexture) { var u = uniforms(Stroke(plate: first, whole: true), target.width, target.height); u.gain = SIMD4(gain.x, gain.y, gain.z, 0); draw(b, mixedIt, target, clear: true, u, [first.y, nil, mask, other]) }
+  /// One strip of a panorama laid over what is there already.
+  func strip(_ b: MTLCommandBuffer, _ s: Stroke, way: Float, on sheet: MTLTexture) { var u = uniforms(s, sheet.width, sheet.height); u.how = SIMD2(way, 0); draw(b, stripIt, sheet, clear: false, u, [s.plate.y, s.plate.c]) }
+  /// A frame of a joined film near its splice; `move` turns and fits the source into the target, in points from the upper left corner.
+  func splice(_ b: MTLCommandBuffer, _ source: MTLTexture, move: CGAffineTransform, natural: CGSize, kind: Int, part: Float, way: Float, on target: MTLTexture) {
+    var u = uniforms(Stroke(plate: same(source), whole: true), target.width, target.height); let back = move.inverted()
+    u.shade = SIMD4(Float(back.a), Float(back.b), Float(back.c), Float(back.d)); u.shine = SIMD4(Float(back.tx), Float(back.ty), Float(natural.width), Float(natural.height))
+    u.filmA = SIMD4(Float(kind), part, way, Float(target.width) / Float(target.height)); u.filmB = SIMD4(Float(target.width), Float(target.height), 0, 0); draw(b, spliceIt, target, clear: true, u, [source])
+  }
   static let source = """
 #include <metal_stdlib>
 using namespace metal;
@@ -166,5 +192,36 @@ fragment float4 trace(V v [[stage_in]], constant U &u [[buffer(0)]], texture2d<f
   float3 c = pic(y, k, v.tex, u.yuv), p = past.sample(smooth_, v.up).rgb; float n = u.how.y, q = 1.0 / n; if (n < 1.5) return float4(c, 1.0); if (u.how.x < 1.5) return float4(mix(p, c, q), 1.0);
   if (u.how.x < 2.5) { float up = max(c.r, max(c.g, c.b)) - max(p.r, max(p.g, p.b)); return float4(mix(mix(p, c, q), max(p, c), smoothstep(0.03, 0.12, up)), 1.0); }
   float3 s = float3(max(0.35 / n, 0.004)); return float4(n < 8.0 ? mix(p, c, q) : p + clamp(c - p, -s, s), 1.0); }
+static float3 around(texture2d<float> t, float2 p, float2 s) { return (t.sample(smooth_, p).rgb * 2.0 + t.sample(smooth_, p + s).rgb + t.sample(smooth_, p - s).rgb + t.sample(smooth_, p + float2(s.x, -s.y)).rgb + t.sample(smooth_, p + float2(-s.x, s.y)).rgb) / 6.0; }
+// Night: many frames become one. What moved since the first frame weighs little and leaves no ghosts.
+fragment float4 merge(V v [[stage_in]], constant U &u [[buffer(0)]], texture2d<float> from [[texture(0)]], texture2d<float> first [[texture(2)]]) {
+  float2 p = v.tex + u.how; float3 c = from.sample(smooth_, p).rgb, d = around(from, p, u.step) - around(first, v.tex, u.step); float w = exp(-dot(d, d) * u.power); if (p.x < 0.0 || p.y < 0.0 || p.x > 1.0 || p.y > 1.0) w = 0.0; return float4(c * w, w); }
+static float3 share(texture2d<float> t, float2 p) { float4 s = t.sample(smooth_, p); return s.rgb / max(s.a, 0.001); }
+// Shadows are lifted by the light around the point, not by the point itself: details keep their contrast.
+fragment float4 resolve(V v [[stage_in]], constant U &u [[buffer(0)]], texture2d<float> sum [[texture(0)]], texture2d<float> small [[texture(2)]]) {
+  float3 c = share(sum, v.tex); float3 soft = (share(sum, v.tex + float2(u.step.x, 0.0)) + share(sum, v.tex - float2(u.step.x, 0.0)) + share(sum, v.tex + float2(0.0, u.step.y)) + share(sum, v.tex - float2(0.0, u.step.y))) * 0.25; c += (c - soft) * u.lift.z;
+  float l = dot(share(small, v.tex), float3(0.3, 0.59, 0.11)); float g = 1.0 + u.lift.x * pow(1.0 - clamp(l, 0.0, 1.0), 3.0); c = max(c, 0.0) * g; float k = dot(c, float3(0.3, 0.59, 0.11)); c = mix(float3(k), c, 1.0 + u.lift.y); c = c / (1.0 + max(c - 0.8, 0.0)); return float4(clamp(c, 0.0, 1.0), 1.0); }
+fragment float4 shifted(V v [[stage_in]], constant U &u [[buffer(0)]], texture2d<float> from [[texture(0)]]) { return float4(from.sample(smooth_, v.tex + u.how).rgb, 1.0); }
+// One more person steps into the first photo.
+fragment float4 mixed(V v [[stage_in]], constant U &u [[buffer(0)]], texture2d<float> first [[texture(0)]], texture2d<float> mask [[texture(2)]], texture2d<float> other [[texture(3)]]) {
+  float3 a = first.sample(smooth_, v.tex).rgb, b = clamp(other.sample(smooth_, v.tex).rgb * u.gain.rgb, 0.0, 1.0); return float4(mix(a, b, smoothstep(0.1, 0.9, mask.sample(smooth_, v.up).r)), 1.0); }
+fragment float4 strip(V v [[stage_in]], constant U &u [[buffer(0)]], texture2d<float> y [[texture(0)]], texture2d<float> k [[texture(1)]]) {
+  float x = u.how.x < 0.0 ? 1.0 - v.local.x : v.local.x; return float4(pic(y, k, v.tex, u.yuv), u.how.x == 0.0 ? 1.0 : smoothstep(0.44, 0.56, x)); }
+// A point of the joined picture, counted from the lower left corner as in Cut.kt; beyond the edge it is mirrored.
+static float3 shot(constant U &u, texture2d<float> from, float2 p) { p = abs(fmod_(p + 1.0, 2.0) - 1.0); float2 at = float2(p.x, 1.0 - p.y) * u.filmB.xy; float2 s = float2(u.shade.x * at.x + u.shade.z * at.y + u.shine.x, u.shade.y * at.x + u.shade.w * at.y + u.shine.y) / u.shine.zw;
+  if (s.x < 0.0 || s.y < 0.0 || s.x > 1.0 || s.y > 1.0) return float3(0.0); return from.sample(smooth_, s).rgb; }
+fragment float4 splice(V v [[stage_in]], constant U &u [[buffer(0)]], texture2d<float> from [[texture(0)]]) {
+  float k = u.filmA.x, p = u.filmA.y, way = u.filmA.z, wide = u.filmA.w; float e = p * p * (3.0 - 2.0 * p); float2 at = v.local, c = at - 0.5; float3 o;
+  if (p <= 0.0) return float4(shot(u, from, at), 1.0);
+  if (k < 1.5) o = shot(u, from, at) * (1.0 - e);
+  else if (k < 2.5) o = mix(shot(u, from, at), float3(1.0, 0.98, 0.95), p * p);
+  else { o = float3(0.0);
+    for (int i = 0; i < 12; i++) { float f = float(i) / 11.0 - 0.5; float2 q;
+      if (k < 3.5) q = 0.5 + c * (way > 0.0 ? 1.0 - 0.55 * e : 1.0 + 0.5 * e) * (1.0 + f * 0.35 * p);
+      else if (k < 4.5) q = at + float2(way * e * 0.9 + f * 0.5 * p, 0.0);
+      else if (k < 5.5) { float a = way * e * 1.3 + f * 0.7 * p; float2 d = float2(c.x * wide, c.y); d = float2(cos(a) * d.x - sin(a) * d.y, sin(a) * d.x + cos(a) * d.y) * (1.0 - 0.25 * e); q = float2(d.x / wide, d.y) + 0.5; }
+      else { float row = floor(at.y * 26.0); float n = noise(float2(row, floor(p * 9.0))); q = at + float2((n - 0.5) * 0.35 * p * step(0.45, n), 0.0); }
+      if (k > 5.5) { float s = 0.03 * p; o = float3(shot(u, from, q + float2(s, 0.0)).r, shot(u, from, q).g, shot(u, from, q - float2(s, 0.0)).b); break; } o += shot(u, from, q) / 12.0; } }
+  return float4(o, 1.0); }
 """
 }
