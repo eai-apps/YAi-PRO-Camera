@@ -1,0 +1,22 @@
+name: Android to iPhone queue
+on:
+  push:
+    branches: [main]
+    paths: ['modules/pro-engine/android/**']
+permissions: { contents: read }
+jobs:
+  queue:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - name: A changed Android engine is written into PARITY.md
+        env: { BEFORE: '${{ github.event.before }}' }
+        run: |
+          git cat-file -e "$BEFORE^{commit}" 2>/dev/null || BEFORE=HEAD~1
+          git diff --name-only "$BEFORE" HEAD | grep -qx PARITY.md && exit 0
+          missed=0
+          for c in $(git rev-list --no-merges "$BEFORE"..HEAD -- modules/pro-engine/android); do
+            git log -1 --format=%B "$c" | grep -qF '[без iOS]' || { git log -1 --format='%h %s' "$c"; missed=1; }
+          done
+          [ $missed = 0 ] || { echo '::error::Android engine changed: add a line to PARITY.md, or mark the commit [без iOS]'; exit 1; }
