@@ -35,7 +35,7 @@ for (shape, w, h) in [(4.0 / 3, 1200, 1600), (1.0, 1200, 1200), (16.0 / 9, 900, 
 // A series of one picture gives the same picture; a shaken series is laid back on the first frame.
 func jpeg(_ a: [UInt8], _ w: Int, _ h: Int) -> Data { var a = a; let c = CGContext(data: &a, width: w, height: h, bitsPerComponent: 8, bytesPerRow: w * 4, space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: CGImageAlphaInfo.noneSkipFirst.rawValue | CGBitmapInfo.byteOrder32Little.rawValue)!, d = NSMutableData(), to = CGImageDestinationCreateWithData(d, "public.jpeg" as CFString, 1, nil)!; CGImageDestinationAddImage(to, c.makeImage()!, [kCGImageDestinationLossyCompressionQuality: 0.95] as CFDictionary); CGImageDestinationFinalize(to); return d as Data }
 /// A wall of blocks of different brightness, seen from `left`, `top`.
-func wall(_ w: Int, _ h: Int, _ left: Int, _ top: Int) -> [UInt8] { var a = [UInt8](repeating: 255, count: w * h * 4); for y in 0..<h { for x in 0..<w { let u = (x + left + 4000) / 12, v = (y + top + 4000) / 12, k = UInt32(truncatingIfNeeded: u &* 374761393 &+ v &* 668265263), n = (k ^ (k >> 13)) &* 1274126177, i = (y * w + x) * 4; let g = UInt8(40 + (n >> 24) % 176); a[i] = g; a[i + 1] = g; a[i + 2] = g } }; return a }
+func wall(_ w: Int, _ h: Int, _ left: Int, _ top: Int, _ block: Int = 12) -> [UInt8] { var a = [UInt8](repeating: 255, count: w * h * 4); for y in 0..<h { for x in 0..<w { let u = (x + left + 4000) / block, v = (y + top + 4000) / block, k = UInt32(truncatingIfNeeded: u &* 374761393 &+ v &* 668265263), n = (k ^ (k >> 13)) &* 1274126177, i = (y * w + x) * 4; let g = UInt8(40 + (n >> 24) % 176); a[i] = g; a[i + 1] = g; a[i + 2] = g } }; return a }
 func pixels(_ d: Data) -> ([UInt8], Int, Int) { let i = UIImage(data: d)!.cgImage!; var a = [UInt8](repeating: 0, count: i.width * i.height * 4); let c = CGContext(data: &a, width: i.width, height: i.height, bitsPerComponent: 8, bytesPerRow: i.width * 4, space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: CGImageAlphaInfo.noneSkipFirst.rawValue | CGBitmapInfo.byteOrder32Little.rawValue)!; c.draw(i, in: CGRect(x: 0, y: 0, width: i.width, height: i.height)); return (a, i.width, i.height) }
 func apart(_ a: Data, _ b: Data) -> Double { let (x, w, h) = pixels(a), (y, _, _) = pixels(b); var far = 0, n = 0; for row in h / 10..<h * 9 / 10 { for col in w / 10..<w * 9 / 10 { far += abs(Int(x[(row * w + col) * 4 + 1]) - Int(y[(row * w + col) * 4 + 1])); n += 1 } }; return Double(far) / Double(n) }
 let still = jpeg(wall(960, 1280, 0, 0), 960, 1280), alone = try Darkroom.develop(still, Look(), shape: 4.0 / 3)
@@ -45,12 +45,13 @@ for (words, others) in [("same", [still, still, still]), ("shaken", [jpeg(wall(9
 let night = try Darkroom.develop(still, Look(), shape: 4.0 / 3, others: [still, still], lift: 1.1); check(UIImage(data: night)!.size == CGSize(width: 960, height: 1280), "night picture")
 do { _ = try Darkroom.develop(still, Look(), shape: 4.0 / 3, others: [still], together: true); check(false, "together of two equal photos must refuse") } catch { check((error as? Trouble)?.words.hasPrefix("Не вижу") == true, "together: nobody new, \((error as? Trouble)?.words ?? "\(error)")") }
 check(try Blend.ghost(still, mirror: true).hasPrefix("ghost:file://"), "ghost of the first photo")
-// The phone turns to the right: the wall goes left in the frame.
+// The phone turns to the right: the wall goes left in the frame. Blocks of an odd size: every second point is measured,
+// and blocks laid exactly on even rows would fit one row off just as well.
 for way in [1, -1] {
-  let sweep = try Sweep(painter, Plate(y: texture(wall(480, 640, 0, 0), 480, 640), c: nil, turn: 0, own: false), hold: 0, look: Look()) { _ in }
-  for i in 0..<60 { try autoreleasepool { try sweep.add(Plate(y: texture(wall(480, 640, way * i * 14, 0), 480, 640), c: nil, turn: 0, own: false)) } }
+  let sweep = try Sweep(painter, Plate(y: texture(wall(480, 640, 0, 0, 13), 480, 640), c: nil, turn: 0, own: false), hold: 0, look: Look()) { _ in }
+  for i in 0..<60 { try autoreleasepool { try sweep.add(Plate(y: texture(wall(480, 640, way * i * 14, 0, 13), 480, 640), c: nil, turn: 0, own: false)) } }
   let (p, w, h) = pixels(try sweep.picture()); check(w > 900 && h > 560, "panorama \(way): \(w) x \(h)")
-  let from = way > 0 ? 14 : 480 - 14 - w, want = wall(w, h, from, 0); var far = 0; for i in stride(from: 1, to: p.count, by: 4) { far += abs(Int(p[i]) - Int(want[i])) }; check(Double(far) / Double(w * h) < 20, "panorama \(way) shows the wall: difference \(Double(far) / Double(w * h))")
+  let from = way > 0 ? 14 : 480 - 14 - w, want = wall(w, h, from, 0, 13); var far = 0; for i in stride(from: 1, to: p.count, by: 4) { far += abs(Int(p[i]) - Int(want[i])) }; check(Double(far) / Double(w * h) < 20, "panorama \(way) shows the wall: difference \(Double(far) / Double(w * h))")
 }
 // Films pass into each other in every way.
 let one = try await film(false, 1), two = try await film(false, 1)
