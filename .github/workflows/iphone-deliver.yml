@@ -1,0 +1,33 @@
+name: iPhone for the MacBook
+# Takes the device build of the last green "iPhone and iPad" run, adds the signing project and puts it behind a permanent link. Then a Mac tries that project without a signature.
+on:
+  workflow_dispatch:
+  workflow_run: { workflows: ['iPhone and iPad'], types: [completed], branches: [main] }
+permissions: { contents: read }
+concurrency: { group: iphone-deliver }
+jobs:
+  deliver:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-24.04
+    permissions: { contents: write, actions: read }
+    env: { GH_TOKEN: '${{ github.token }}', GH_REPO: '${{ github.repository }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          run=$(gh run list --workflow ios.yml --branch main --status success -L1 --json databaseId --jq '.[0].databaseId'); echo "build $run"
+          gh run download "$run" -n ios-device -D got; mkdir -p box/app; unzip -q got/app.zip -d box/app; test -d box/app/YAiProCamera.app
+          cp tools/ios/mac/Stub.swift box/; sudo gem install xcodeproj --no-document >/dev/null
+          read -r version lowest < <(python3 -c "import plistlib; p=plistlib.load(open('box/app/YAiProCamera.app/Info.plist','rb')); print(p['CFBundleShortVersionString'],p['MinimumOSVersion'])")
+          ruby tools/ios/mac/make-project.rb box "$version" "$lowest"; (cd box && zip -qry ../YAi-Pro-iPhone.zip .); ls -l YAi-Pro-iPhone.zip; ls box/app/YAiProCamera.app/Frameworks || true
+          gh release view iphone-beta >/dev/null 2>&1 || gh release create iphone-beta --prerelease --latest=false --target "$GITHUB_SHA" --title "iPhone" --notes ""
+          gh release upload iphone-beta YAi-Pro-iPhone.zip --clobber
+          gh release edit iphone-beta --prerelease --latest=false --title "YAi Pro Camera $version для iPhone и iPad" --notes "Ставится с MacBook, см. HANDOFF.md, раздел «Установка на iPhone». Файл без подписи: просто скачать его на iPhone нельзя."
+  try:
+    needs: deliver
+    runs-on: xcode-27
+    timeout-minutes: 20
+    steps:
+      - run: |
+          curl -fsSL -o app.zip "https://github.com/$GITHUB_REPOSITORY/releases/download/iphone-beta/YAi-Pro-iPhone.zip"; mkdir new; ditto -x -k app.zip new
+          xcodebuild -project new/YAi.xcodeproj -scheme iPhone -configuration Release -destination 'generic/platform=iOS' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build > log.txt 2>&1 || { tail -40 log.txt; exit 1; }
+          a=build/Build/Products/Release-iphoneos/YAiProCamera.app; plutil -p $a/Info.plist | grep -E "BundleIdentifier|ShortVersion|Executable"; cmp $a/YAiProCamera new/app/YAiProCamera.app/YAiProCamera; du -sh $a; echo "the project works"
